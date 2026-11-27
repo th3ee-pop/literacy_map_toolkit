@@ -12,12 +12,19 @@
 
 助手是一个带工具的循环：模型通过下面的工具查询 data/graph.json，再依据查到的内容作答。
 只用标准库，不需要安装依赖。
+
+公网模式：设置 PUBLIC_ORIGIN（如 https://example.com，多个用逗号分隔）后，接口改为只接受这些站点页面发来的请求，
+不再提供页面文件，并启用限额（见 .env.example）。进程仍只监听 127.0.0.1，要由 nginx 之类的反向代理转发，
+并由代理写入 X-Real-IP。
 """
 import argparse
+import hashlib
 import json
 import os
 import re
+import sys
 import threading
+import time
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict, deque
@@ -33,6 +40,9 @@ MAX_STEPS = 8          # 一次提问最多几轮"模型 → 工具"
 MAX_TOOL_CHARS = 12000  # 单次工具结果回传给模型的上限
 MAX_HISTORY = 40       # 每个会话保留的消息条数上限
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]"}
+PUBLIC_STEPS = 6       # 公网模式下的轮数、历史条数、问题长度上限
+PUBLIC_HISTORY = 16
+PUBLIC_QUESTION = 1000
 
 
 # ───────── 配置 ─────────
@@ -51,8 +61,17 @@ def config():
     def get(k, d=""):
         return os.environ.get(k) or env.get(k) or d
 
+    def num(k, d):
+        try:
+            return max(0, int(get(k) or d))
+        except ValueError:
+            return d
+
     return dict(key=get("DEEPSEEK_API_KEY"), base=get("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/"),
-                model=get("DEEPSEEK_MODEL"), thinking=get("DEEPSEEK_THINKING"))
+                model=get("DEEPSEEK_MODEL"), thinking=get("DEEPSEEK_THINKING"),
+                origins=[o.strip().rstrip("/") for o in get("PUBLIC_ORIGIN").split(",") if o.strip()],
+                per_ip=num("RATE_PER_IP_HOUR", 20), daily=num("DAILY_LIMIT", 300), conc=num("MAX_CONCURRENT", 4),
+                daily_tokens=num("DAILY_TOKEN_LIMIT", 0), max_tokens=num("PUBLIC_MAX_TOKENS", 8000))
 
 
 _model_cache = {}
@@ -390,9 +409,78 @@ class Upstream(Exception):
     pass
 
 
-def call_model(cfg, model, messages, emit):
-    """调用一次模型（流式），返回 (assistant 消息, 工具调用列表)。"""
+class Limiter:
+    """公网模式的限额：每个 IP 每小时的提问数、全站每天的提问数（和可选的 token 数）、同时进行的请求数。
+    每天的计数写在 $STATE_DIRECTORY/usage.json（systemd 的 StateDirectory），重启不清零；没有这个目录就只记在内存里。"""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.hits = defaultdict(deque)
+        self.active = 0
+        self.day, self.count, self.tokens = "", 0, 0
+        d = (os.environ.get("STATE_DIRECTORY") or "").split(":")[0]
+        self.file = Path(d) / "usage.json" if d else None
+        try:
+            j = json.loads(self.file.read_text(encoding="utf-8"))
+            self.day, self.count, self.tokens = str(j["day"]), int(j["count"]), int(j["tokens"])
+        except Exception:  # 没有文件、读不了或格式不对，都从零记起
+            pass
+
+    def _roll(self):
+        today = time.strftime("%Y-%m-%d")
+        if today != self.day:
+            self.day, self.count, self.tokens = today, 0, 0
+
+    def _save(self):
+        if not self.file:
+            return
+        try:
+            tmp = self.file.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"day": self.day, "count": self.count, "tokens": self.tokens}), encoding="utf-8")
+            tmp.replace(self.file)
+        except OSError:
+            pass
+
+    def enter(self, ip, cfg):
+        """放行返回 None，否则返回给提问者看的原因。"""
+        with self.lock:
+            self._roll()
+            if (cfg["daily"] and self.count >= cfg["daily"]) or (cfg["daily_tokens"] and self.tokens >= cfg["daily_tokens"]):
+                return "今天线上 AI 解读的额度用完了，明天再来；图谱的其他功能不受影响。"
+            now = time.time()
+            q = self.hits[ip]
+            while q and q[0] < now - 3600:
+                q.popleft()
+            if cfg["per_ip"] and len(q) >= cfg["per_ip"]:
+                return "这个网络一小时内提问太多了，过一会儿再试。"
+            if cfg["conc"] and self.active >= cfg["conc"]:
+                return "现在同时提问的人比较多，稍等几秒再试。"
+            q.append(now)
+            self.active += 1
+            self.count += 1
+            if len(self.hits) > 5000:
+                for k in [k for k, v in self.hits.items() if not v or v[-1] < now - 3600]:
+                    del self.hits[k]
+            self._save()
+            return None
+
+    def leave(self, tokens):
+        with self.lock:
+            self.active = max(0, self.active - 1)
+            self._roll()
+            self.tokens += tokens
+            self._save()
+            return self.count, self.tokens
+
+
+LIMITER = Limiter()
+
+
+def call_model(cfg, model, messages, emit, stats):
+    """调用一次模型（流式），返回 (assistant 消息, 工具调用列表)。用量累加到 stats["tokens"]。"""
     body = {"model": model, "messages": messages, "tools": TOOLS, "stream": True}
+    if cfg["origins"] and cfg["max_tokens"]:
+        body["max_tokens"] = cfg["max_tokens"]
     if cfg["thinking"]:
         body["thinking"] = {"type": cfg["thinking"]}
     req = urllib.request.Request(cfg["base"] + "/chat/completions", data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
@@ -418,6 +506,8 @@ def call_model(cfg, model, messages, emit):
                 continue
             if chunk.get("error"):
                 raise Upstream("DeepSeek 返回错误：" + json.dumps(chunk["error"], ensure_ascii=False)[:1500])
+            if isinstance(chunk.get("usage"), dict):  # 最后一块带整次请求的用量
+                stats["tokens"] += int(chunk["usage"].get("total_tokens") or 0)
             for ch in chunk.get("choices") or []:
                 d = ch.get("delta") or {}
                 if d.get("reasoning_content"):
@@ -443,8 +533,10 @@ def call_model(cfg, model, messages, emit):
     return msg, tool_calls
 
 
-def run_chat(cfg, session, text, ctx, emit):
+def run_chat(cfg, session, text, ctx, emit, stats):
     G.load()
+    pub = bool(cfg["origins"])
+    steps, keep = (PUBLIC_STEPS, PUBLIC_HISTORY) if pub else (MAX_STEPS, MAX_HISTORY)
     model = resolve_model(cfg)
     emit({"type": "meta", "model": model})
     with LOCK:
@@ -467,8 +559,9 @@ def run_chat(cfg, session, text, ctx, emit):
         where += f'；页面只显示“{str(scope.get("label", ""))[:60]}”周围 {scope.get("hops")} 步的邻域'
     turn = history + [{"role": "user", "content": f"〔页面状态：{where}；当前子图可见认知边 {len(ctx.get('edges', []))} 条。〕\n{text}"}]
     system = {"role": "system", "content": SYSTEM + G.catalogue()}
-    for _ in range(MAX_STEPS):
-        msg, calls = call_model(cfg, model, [system] + turn, emit)
+    for _ in range(steps):
+        stats["steps"] += 1
+        msg, calls = call_model(cfg, model, [system] + turn, emit, stats)
         turn.append(msg)
         if not calls:
             break
@@ -491,15 +584,15 @@ def run_chat(cfg, session, text, ctx, emit):
                 out = out[:MAX_TOOL_CHARS] + "…（结果过长已截断，请缩小查询范围）"
             turn.append({"role": "tool", "tool_call_id": c["id"], "content": out})
     else:
-        emit({"type": "error", "message": f"查询超过 {MAX_STEPS} 轮仍未得出回答，已停止。可以把问题问得更具体一些。"})
-    while len(turn) > MAX_HISTORY:  # 从最早的一问整段丢弃，不拆开工具调用
+        emit({"type": "error", "message": f"查询超过 {steps} 轮仍未得出回答，已停止。可以把问题问得更具体一些。"})
+    while len(turn) > keep:  # 从最早的一问整段丢弃，不拆开工具调用
         nxt = next((i for i in range(1, len(turn)) if turn[i]["role"] == "user"), None)
         if nxt is None:
             break
         turn = turn[nxt:]
     with LOCK:
         SESSIONS[session] = turn
-        while len(SESSIONS) > 50:
+        while len(SESSIONS) > (300 if pub else 50):
             SESSIONS.pop(next(iter(SESSIONS)))
 
 
@@ -517,6 +610,16 @@ class Handler(SimpleHTTPRequestHandler):
         origin = self.headers.get("Origin")
         return host in LOCAL_HOSTS and (not origin or re.sub(r"^https?://", "", origin).rsplit(":", 1)[0] in LOCAL_HOSTS)
 
+    def allowed(self, cfg, post=False):
+        """公网模式：只认配置里的站点。浏览器对 POST 一定带 Origin；同源 GET 不带，就看 Host。"""
+        if not cfg["origins"]:
+            return self.local()
+        origin = (self.headers.get("Origin") or "").rstrip("/")
+        if origin:
+            return origin in cfg["origins"]
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        return not post and host in {re.sub(r"^https?://", "", o).rsplit(":", 1)[0] for o in cfg["origins"]}
+
     def json(self, code, obj):
         data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
@@ -527,19 +630,22 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        cfg = config()
         if self.path.split("?")[0] == "/api/status":
-            if not self.local():
+            if not self.allowed(cfg):
                 return self.json(403, {"error": "forbidden"})
-            cfg = config()
-            return self.json(200, {"server": True, "ai": bool(cfg["key"]), "model": cfg["model"] or _model_cache.get((cfg["base"], cfg["key"]), "")})
-        if self.path.startswith("/api/"):
+            return self.json(200, {"server": True, "ai": bool(cfg["key"]), "public": bool(cfg["origins"]),
+                                   "model": cfg["model"] or _model_cache.get((cfg["base"], cfg["key"]), "")})
+        if self.path.startswith("/api/") or cfg["origins"]:  # 公网模式不提供页面文件
             return self.json(404, {"error": "not found"})
         super().do_GET()
 
     def do_POST(self):
         if self.path != "/api/chat":
             return self.json(404, {"error": "not found"})
-        if not self.local() or "application/json" not in (self.headers.get("Content-Type") or ""):
+        cfg = config()
+        pub = bool(cfg["origins"])
+        if not self.allowed(cfg, post=True) or "application/json" not in (self.headers.get("Content-Type") or ""):
             return self.json(403, {"error": "forbidden"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
@@ -553,31 +659,59 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError
         except (ValueError, KeyError, TypeError):
             return self.json(400, {"error": "请求格式不对"})
-        cfg = config()
         if not cfg["key"]:
-            return self.json(503, {"error": "还没有配置 DEEPSEEK_API_KEY"})
-        self.send_response(200)
-        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Accel-Buffering", "no")
-        self.end_headers()
+            return self.json(503, {"error": "线上的 AI 解读暂时没有开放" if pub else "还没有配置 DEEPSEEK_API_KEY"})
+        ip = ""
+        if pub:
+            if len(text) > PUBLIC_QUESTION:
+                return self.json(400, {"error": f"问题太长了（{len(text)} 字），线上版一次最多 {PUBLIC_QUESTION} 字。"})
+            ip = (self.headers.get("X-Real-IP") or self.client_address[0]).strip()[:64]
+            why = LIMITER.enter(ip, cfg)
+            if why:
+                return self.json(429, {"error": why})
+            session = ip + "|" + session
+        stats, t0 = {"tokens": 0, "steps": 0}, time.time()
+
+        def log(note):  # 只记次数和用量，不记提问内容；IP 只留摘要
+            if pub:
+                count, tokens = LIMITER.leave(stats["tokens"])
+                who = hashlib.sha256(ip.encode()).hexdigest()[:8]
+                print(f"chat {note} who={who} steps={stats['steps']} tokens={stats['tokens']} secs={time.time() - t0:.1f} today={count}/{tokens}",
+                      file=sys.stderr, flush=True)
 
         def emit(ev):
             self.wfile.write(("data: " + json.dumps(ev, ensure_ascii=False) + "\n\n").encode("utf-8"))
             self.wfile.flush()
 
+        note = "ok"
         try:
-            run_chat(cfg, session, text, ctx, emit)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Accel-Buffering", "no")
+            self.end_headers()
+            run_chat(cfg, session, text, ctx, emit, stats)
             emit({"type": "done"})
         except Upstream as err:
-            emit({"type": "error", "message": str(err)})
-        except (BrokenPipeError, ConnectionResetError):
-            pass  # 页面那边点了停止或关掉了
-        except Exception as err:
+            note = "upstream"
+            if pub:  # 上游的原话可能带账户信息，只写进日志
+                print(f"upstream error: {err}", file=sys.stderr, flush=True)
             try:
-                emit({"type": "error", "message": f"本地服务出错：{type(err).__name__}: {err}"})
+                emit({"type": "error", "message": "模型服务暂时不可用，请稍后再试。" if pub else str(err)})
             except OSError:
                 pass
+        except (BrokenPipeError, ConnectionResetError):
+            note = "closed"  # 页面那边点了停止或关掉了
+        except Exception as err:
+            note = "error"
+            if pub:
+                print(f"server error: {type(err).__name__}: {err}", file=sys.stderr, flush=True)
+            try:
+                emit({"type": "error", "message": "服务出错了，请稍后再试。" if pub else f"本地服务出错：{type(err).__name__}: {err}"})
+            except OSError:
+                pass
+        finally:
+            log(note)
 
 
 if __name__ == "__main__":
@@ -585,7 +719,12 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), partial(Handler, directory=str(APP)))
-    print(f"图谱页面：http://localhost:{a.port}   AI 解读：{'已配置密钥' if config()['key'] else '未配置密钥（见 .env.example）'}")
+    c = config()
+    if c["origins"]:
+        print(f"公网模式：只提供 /api/，监听 127.0.0.1:{a.port}，接受来自 {'、'.join(c['origins'])} 的请求；"
+              f"每 IP 每小时 {c['per_ip']} 次，全站每天 {c['daily']} 次，同时 {c['conc']} 个；密钥{'已' if c['key'] else '未'}配置", flush=True)
+    else:
+        print(f"图谱页面：http://localhost:{a.port}   AI 解读：{'已配置密钥' if c['key'] else '未配置密钥（见 .env.example）'}")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

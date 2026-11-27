@@ -3,7 +3,7 @@
 用图结构表示数学知识点、问题情境以及它们之间的关系，把核心素养放在"知识—情境"这条边上。
 目前只做了"函数"这一条主线（初中 → 高中）的试点，用来校准粒度和交互方式。
 
-在线版（不带 AI 解读）：<https://th3eepop.top/share/literacy-map/>
+在线版：<https://th3eepop.top/share/literacy-map/>（AI 解读在服务器配置了密钥时可用，有提问次数上限，见下文“在线开放 AI 解读”）
 
 ## 怎么打开
 
@@ -81,7 +81,26 @@ bash build/pack_static.sh
 
 会生成 `dist/`：`index.html`、`data.js` 和 `vendor/` 里的两个绘图库（版本固定，页面改为从同目录加载，不再依赖外部 CDN）。把这个目录原样放到任何静态服务器上即可；设置 `DEPLOY_TARGET=用户@主机:/目录` 再运行，会用 rsync 传上去（不删除目标目录里的其他文件）。
 
-`dist/` 里没有 `server.py` 和 `.env`，所以线上页面**不带 AI 解读**，AI 页签会说明这一点。`server.py` 只接受来自本机的请求，没有登录和限流，不要直接把它暴露到公网。
+`dist/` 里没有 `server.py` 和 `.env`，只放这个目录的话线上页面**不带 AI 解读**，AI 页签会说明这一点。
+
+### 在线开放 AI 解读（公网模式）
+
+默认情况下 `server.py` 只接受来自本机的请求，没有限流，不能直接暴露到公网。要让线上页面也能用 AI 解读，用它的**公网模式**：设置了 `PUBLIC_ORIGIN`（页面所在站点，如 `https://example.com`）就进入这个模式。此时它：
+
+- 仍然只监听 127.0.0.1，必须放在 nginx 这类反向代理后面，由代理加 HTTPS 并用 `X-Real-IP` 传来访者地址；
+- 只提供 `/api/status` 和 `/api/chat`，不提供页面文件；只接受来自 `PUBLIC_ORIGIN` 的请求（挡住别的网站借用，挡不住有人写脚本伪造请求头，所以下面的限额才是真正的防线）；
+- 有限额：每个 IP 每小时 20 次、全站每天 300 次、同时最多 4 个提问、一个问题最多 1000 字、一次提问最多 6 轮查询、输出有上限。可用环境变量调整，见 `.env.example`。同一间教室或同一个学校的人通常共用一个出口 IP，会共用“每 IP”的额度；
+- 日志只记次数、用量和来访地址的摘要，**不记提问内容**；当天的次数和用量存在 `$STATE_DIRECTORY/usage.json`，重启不清零；
+- 没有登录。任何打开页面的人都能用，花的是服务器上那把密钥的额度，建议单独建一把并在 DeepSeek 后台设好余额上限。
+
+`deploy/` 里是一套可以照抄的部署文件（systemd + nginx）：
+
+1. 把 `server.py` 和 `data/graph.json` 放到服务器的 `/opt/literacy-map/`（保持 `data/` 这一层），属主 root。
+2. `deploy/literacy-map.env.example` 复制为 `/etc/literacy-map.env`（权限 600），改好 `PUBLIC_ORIGIN`；`deploy/literacy-map.service` 放到 `/etc/systemd/system/`，然后 `systemctl enable --now literacy-map`。服务以临时的非 root 用户运行。
+3. 把 `deploy/nginx-location.conf` 里的那一段加进页面所在的 server 块，`nginx -t` 通过后重载。
+4. 把 `deploy/set-key.sh` 放到服务器上（如 `/usr/local/sbin/literacy-map-setkey`，权限 700），运行它填入密钥；密钥不回显、不进命令行参数。直接回车是清空密钥，线上 AI 解读随之关闭。
+
+页面不用改：它打开时会探测同目录下的 `api/status`，服务在且配了密钥就启用 AI 页签，否则显示“未开放”。更新图谱数据后记得把新的 `data/graph.json` 也传到服务器并重启服务。看用量：`journalctl -u literacy-map`。
 
 ## 目录
 
@@ -93,7 +112,8 @@ bash build/pack_static.sh
 | `build/pilot_function.py` | 试点图谱的数据，人工可读可改 |
 | `build/build_graph.py` | 校验并生成 `data/graph.json`、`app/data.js` |
 | `app/` | 交互页面（单个静态页面 + 数据文件） |
-| `server.py` | 本地服务：提供页面，并把 AI 解读的请求转给 DeepSeek |
+| `server.py` | 本地服务：提供页面，并把 AI 解读的请求转给 DeepSeek；设置 `PUBLIC_ORIGIN` 后是只提供接口、带限额的公网模式 |
+| `deploy/` | 公网模式的部署样例：systemd 单元、配置样例、nginx 转发片段、填密钥的脚本 |
 | `.env.example` | 密钥配置的样例，复制为 `.env` 后填写 |
 
 改完数据后运行 `python3 build/build_graph.py`，校验不通过不会生成文件。

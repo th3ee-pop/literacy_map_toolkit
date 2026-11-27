@@ -1,0 +1,24 @@
+# 数学素养图谱的 AI 解读服务（公网模式）。放到 /etc/systemd/system/，配合 nginx-location.conf 使用。
+# 代码放在 /opt/literacy-map/（server.py 和 data/graph.json），配置放在 /etc/literacy-map.env（仅 root 可读）。
+[Unit]
+Description=Literacy map AI explainer (public mode, loopback only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/literacy-map/server.py --port 8792
+EnvironmentFile=/etc/literacy-map.env
+Environment=PYTHONUNBUFFERED=1
+DynamicUser=yes
+StateDirectory=literacy-map
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+MemoryMax=300M
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
