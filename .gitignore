@@ -5,3 +5,6 @@ __pycache__/
 # 不随仓库公开：课标扫描件（体积大，出版社版本）和论文稿件
 curriculum_standard/*.pdf
 论文/
+
+# 静态打包的产物（build/pack_static.sh）
+dist/

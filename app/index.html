@@ -1708,10 +1708,12 @@ ul.items li:last-child{border-bottom:0}
     $('#aistate').innerHTML = ai.state === 'checking' ? '正在检查 AI 服务…'
       : ai.state === 'ready' ? (ai.model ? '模型 ' + esc(ai.model) + ' · ' : '') + '提问和相关图谱内容会发送到 DeepSeek'
       : ai.state === 'nokey' ? '本地服务已启动，但还没有配置密钥：在项目根目录的 <code>.env</code> 里写入 <code>DEEPSEEK_API_KEY=…</code>，保存后 <button type="button" class="link" id="airetry">重新检查</button>'
+      : ai.remote ? '线上页面没有开放 AI 解读（它要调用模型接口）。图谱的其他功能不受影响。想用 AI 解读，可以把项目下载到自己的电脑上运行，做法见<a href="https://github.com/th3ee-pop/literacy_map_toolkit#readme" target="_blank" rel="noreferrer">项目说明</a>。'
       : 'AI 解读需要本地服务：在项目目录运行 <code>python3 server.py</code>，再从 <code>http://localhost:8765</code> 打开本页。图谱的其他功能不受影响。';
   }
   function aiProbe(tries) {
     var h = location.hostname, local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(h) || /\.(localhost|test)$/.test(h) || /[?&]ai=1/.test(location.search);
+    ai.remote = !local && /^https?:$/.test(location.protocol);
     if (!local || !window.fetch || !window.AbortController) { ai.state = 'off'; return aiSync(); }
     tries = tries == null ? 2 : tries;
     if (ai.state !== 'ready') { ai.state = 'checking'; aiSync(); }
