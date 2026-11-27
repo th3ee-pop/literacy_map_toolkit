@@ -1,0 +1,4309 @@
+{
+ "meta": {
+  "title": "函数主线试点（初中 → 高中）",
+  "docs": {
+   "YW": {
+    "name": "义务教育数学课程标准（2022年版）",
+    "short": "义教课标"
+   },
+   "GZ": {
+    "name": "普通高中数学课程标准（2017年版2020年修订）",
+    "short": "高中课标"
+   }
+  },
+  "strands": [
+   {
+    "id": "abs",
+    "name": "抽象",
+    "sanhui": "数学眼光",
+    "c": "抽象能力",
+    "g": "数学抽象"
+   },
+   {
+    "id": "int",
+    "name": "直观",
+    "sanhui": "数学眼光",
+    "c": "几何直观",
+    "g": "直观想象"
+   },
+   {
+    "id": "inn",
+    "name": "创新",
+    "sanhui": "数学眼光",
+    "c": "创新意识",
+    "g": null
+   },
+   {
+    "id": "ope",
+    "name": "运算",
+    "sanhui": "数学思维",
+    "c": "运算能力",
+    "g": "数学运算"
+   },
+   {
+    "id": "rea",
+    "name": "推理",
+    "sanhui": "数学思维",
+    "c": "推理能力",
+    "g": "逻辑推理"
+   },
+   {
+    "id": "mod",
+    "name": "模型",
+    "sanhui": "数学语言",
+    "c": "模型观念",
+    "g": "数学建模"
+   },
+   {
+    "id": "dat",
+    "name": "数据",
+    "sanhui": "数学语言",
+    "c": "数据观念",
+    "g": "数据分析"
+   },
+   {
+    "id": "app",
+    "name": "应用",
+    "sanhui": "数学语言",
+    "c": "应用意识",
+    "g": null
+   }
+  ],
+  "cats": [
+   "现实",
+   "数学",
+   "科学"
+  ],
+  "kinds": {
+   "std": "课标明示",
+   "link": "课标关联",
+   "inf": "模型推断"
+  },
+  "levels": [
+   {
+    "id": "stage",
+    "name": "学段"
+   },
+   {
+    "id": "area",
+    "name": "领域"
+   },
+   {
+    "id": "unit",
+    "name": "单元"
+   },
+   {
+    "id": "sec",
+    "name": "小节"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "c_dsz",
+   "type": "K",
+   "name": "代数式",
+   "stage": "初中",
+   "unit": "数与式",
+   "desc": "用字母表示数和数量关系，是函数表达式的语言基础。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 62,
+    "quote": "能分析具体问题中的简单数量关系，并用代数式表示"
+   },
+   "parent": "h_c1u1s1"
+  },
+  {
+   "id": "c_fc1",
+   "type": "K",
+   "name": "一元一次方程",
+   "stage": "初中",
+   "unit": "方程与不等式",
+   "desc": "含一个未知数的一次等量关系及其解法。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 63,
+    "quote": "能解一元一次方程和可化为一元一次方程的分式方程"
+   },
+   "parent": "h_c1u2s1"
+  },
+  {
+   "id": "c_fcz",
+   "type": "K",
+   "name": "二元一次方程组",
+   "stage": "初中",
+   "unit": "方程与不等式",
+   "desc": "用消元法求两个未知数；待定系数法的运算基础。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 63,
+    "quote": "掌握消元法，能解二元一次方程组"
+   },
+   "parent": "h_c1u2s1"
+  },
+  {
+   "id": "c_fc2",
+   "type": "K",
+   "name": "一元二次方程",
+   "stage": "初中",
+   "unit": "方程与不等式",
+   "desc": "配方法、公式法、因式分解法求解。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 63,
+    "quote": "能用配方法、公式法、因式分解法解数字系数的一元二次方程"
+   },
+   "parent": "h_c1u2s1"
+  },
+  {
+   "id": "c_bds",
+   "type": "K",
+   "name": "一元一次不等式",
+   "stage": "初中",
+   "unit": "方程与不等式",
+   "desc": "不等关系的表达与求解，解集在数轴上的表示。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 63,
+    "quote": "能解数字系数的一元一次不等式"
+   },
+   "parent": "h_c1u2s2"
+  },
+  {
+   "id": "c_zbx",
+   "type": "K",
+   "name": "平面直角坐标系",
+   "stage": "初中",
+   "unit": "图形与坐标",
+   "desc": "用有序数对表示点的位置，是函数图象的载体。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 77,
+    "quote": "理解平面直角坐标系的有关概念"
+   },
+   "parent": "h_c2u2s1"
+  },
+  {
+   "id": "c_bl",
+   "type": "K",
+   "name": "常量与变量",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "在变化过程中区分保持不变的量与变化的量。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "了解常量、变量的意义"
+   },
+   "parent": "h_c1u3s1"
+  },
+  {
+   "id": "c_hsgn",
+   "type": "K",
+   "name": "函数的概念（变量依赖）",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "一个量随另一个量变化并被唯一确定，初中以“变量说”描述函数。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "了解函数的概念和表示法，能举出函数的实例"
+   },
+   "parent": "h_c1u3s1"
+  },
+  {
+   "id": "c_bsf",
+   "type": "K",
+   "name": "函数的表示法",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "用表格、图象、表达式刻画变量之间的关系，并在三者之间转换。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "能用适当的函数表示法刻画简单实际问题中变量之间的关系"
+   },
+   "parent": "h_c1u3s1"
+  },
+  {
+   "id": "c_txfx",
+   "type": "K",
+   "name": "函数图象的识读",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "结合图象分析实际问题中的函数关系，讨论变量的变化情况。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "能结合图象对简单实际问题中的函数关系进行分析"
+   },
+   "parent": "h_c1u3s1"
+  },
+  {
+   "id": "c_qzfw",
+   "type": "K",
+   "name": "自变量取值范围与函数值",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "由实际意义确定自变量范围，会求函数值。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "能确定简单实际问题中函数自变量的取值范围，会求函数值"
+   },
+   "parent": "h_c1u3s1"
+  },
+  {
+   "id": "c_zbl",
+   "type": "K",
+   "name": "正比例函数",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "两个量的比值不变，是最简单的一次函数。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "理解正比例函数"
+   },
+   "parent": "h_c1u3s2"
+  },
+  {
+   "id": "c_ycbds",
+   "type": "K",
+   "name": "一次函数的表达式与待定系数法",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "由已知条件确定一次函数表达式。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "会运用待定系数法确定一次函数的表达式"
+   },
+   "parent": "h_c1u3s2"
+  },
+  {
+   "id": "c_yctx",
+   "type": "K",
+   "name": "一次函数的图象与性质",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "直线图象及 k 的符号对升降的影响。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "能画一次函数的图象"
+   },
+   "parent": "h_c1u3s2"
+  },
+  {
+   "id": "c_ycfc",
+   "type": "K",
+   "name": "一次函数与二元一次方程",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "直线上的点与方程的解对应，交点与方程组的解对应。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "体会一次函数与二元一次方程的关系"
+   },
+   "parent": "h_c1u3s2"
+  },
+  {
+   "id": "c_ecbds",
+   "type": "K",
+   "name": "二次函数的表达式",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "从实际问题中得到二次函数，体会其意义。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "通过对实际问题的分析，体会二次函数的意义"
+   },
+   "parent": "h_c1u3s3"
+  },
+  {
+   "id": "c_ectx",
+   "type": "K",
+   "name": "二次函数的图象与性质",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "抛物线的开口、对称轴与系数的关系。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "知道二次函数系数与图象形状和对称轴的关系"
+   },
+   "parent": "h_c1u3s3"
+  },
+  {
+   "id": "c_eczz",
+   "type": "K",
+   "name": "顶点、对称轴与最值",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "配方得顶点，求最大值或最小值及相应自变量的值。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "会求二次函数的最大值或最小值，并能确定相应自变量的值"
+   },
+   "parent": "h_c1u3s3"
+  },
+  {
+   "id": "c_ecfc",
+   "type": "K",
+   "name": "二次函数与一元二次方程",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "抛物线与 x 轴的交点对应方程的根，可用图象求近似解。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "知道二次函数和一元二次方程之间的关系"
+   },
+   "parent": "h_c1u3s3"
+  },
+  {
+   "id": "c_fblbds",
+   "type": "K",
+   "name": "反比例函数的表达式",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "由乘积为定值的关系得到反比例函数。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "能根据已知条件确定反比例函数的表达式"
+   },
+   "parent": "h_c1u3s4"
+  },
+  {
+   "id": "c_fbltx",
+   "type": "K",
+   "name": "反比例函数的图象与性质",
+   "stage": "初中",
+   "unit": "函数",
+   "desc": "双曲线及 k 的符号对图象位置和增减的影响。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 65,
+    "quote": "能画反比例函数的图象"
+   },
+   "parent": "h_c1u3s4"
+  },
+  {
+   "id": "c_rjsj",
+   "type": "K",
+   "name": "锐角三角函数",
+   "stage": "初中",
+   "unit": "图形的变化",
+   "desc": "用直角三角形的边长之比刻画锐角大小，解直角三角形。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 76,
+    "quote": "利用相似的直角三角形，探索并认识锐角三角函数"
+   },
+   "parent": "h_c2u1s1"
+  },
+  {
+   "id": "g_jh",
+   "type": "K",
+   "name": "集合语言",
+   "stage": "高中",
+   "unit": "集合",
+   "desc": "用集合表达数学对象，是刻画函数概念和解集的语言。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 23,
+    "quote": "通过实例，了解集合的含义，理解元素与集合的属于关系"
+   },
+   "parent": "h_g1u1s1"
+  },
+  {
+   "id": "g_ecfc",
+   "type": "K",
+   "name": "从函数观点看一元二次方程",
+   "stage": "高中",
+   "unit": "从函数观点看一元二次方程和一元二次不等式",
+   "desc": "借助二次函数图象判断实根的存在性与个数。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "quote": "了解函数的零点与方程根的关系"
+   },
+   "parent": "h_g1u2s1"
+  },
+  {
+   "id": "g_ecbds",
+   "type": "K",
+   "name": "从函数观点看一元二次不等式",
+   "stage": "高中",
+   "unit": "从函数观点看一元二次方程和一元二次不等式",
+   "desc": "借助二次函数求解一元二次不等式并用集合表示解集。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "quote": "能借助一元二次函数求解一元二次不等式"
+   },
+   "parent": "h_g1u2s2"
+  },
+  {
+   "id": "g_hsgn",
+   "type": "K",
+   "name": "函数的概念（对应关系）",
+   "stage": "高中",
+   "unit": "函数概念与性质",
+   "desc": "用集合语言和对应关系刻画函数，高中以“对应说”建立完整概念。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "用集合语言和对应关系刻画函数，建立完整的函数概念"
+   },
+   "parent": "h_g2u1s1"
+  },
+  {
+   "id": "g_dyy",
+   "type": "K",
+   "name": "定义域与函数要素",
+   "stage": "高中",
+   "unit": "函数概念与性质",
+   "desc": "函数由定义域、对应关系、值域构成，会求简单函数的定义域。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "了解构成函数的要素，能求简单函数的定义域"
+   },
+   "parent": "h_g2u1s1"
+  },
+  {
+   "id": "g_bsf",
+   "type": "K",
+   "name": "函数的表示法（高中）",
+   "stage": "高中",
+   "unit": "函数概念与性质",
+   "desc": "按需要选择图象法、列表法、解析法，理解图象的作用。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "会根据不同的需要选择恰当的方法（如图象法、列表法、解析法）表示函数，理解函数图象的作用"
+   },
+   "parent": "h_g2u1s1"
+  },
+  {
+   "id": "g_fd",
+   "type": "K",
+   "name": "分段函数",
+   "stage": "高中",
+   "unit": "函数概念与性质",
+   "desc": "在定义域的不同部分用不同表达式表示的函数。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "了解简单的分段函数，并能简单应用"
+   },
+   "parent": "h_g2u1s1"
+  },
+  {
+   "id": "g_ddx",
+   "type": "K",
+   "name": "函数的单调性与最值",
+   "stage": "高中",
+   "unit": "函数概念与性质",
+   "desc": "用符号语言表达增减与最大、最小值。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "会用符号语言表达函数的单调性、最大值、最小值"
+   },
+   "parent": "h_g2u1s2"
+  },
+  {
+   "id": "g_jox",
+   "type": "K",
+   "name": "函数的奇偶性",
+   "stage": "高中",
+   "unit": "函数概念与性质",
+   "desc": "图象关于 y 轴或原点对称的代数刻画。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "了解奇偶性的概念和几何意义"
+   },
+   "parent": "h_g2u1s2"
+  },
+  {
+   "id": "g_zqx",
+   "type": "K",
+   "name": "函数的周期性",
+   "stage": "高中",
+   "unit": "函数概念与性质",
+   "desc": "函数值按固定间隔重复出现。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "了解周期性的概念和几何意义"
+   },
+   "parent": "h_g2u1s2"
+  },
+  {
+   "id": "g_mhs",
+   "type": "K",
+   "name": "幂函数",
+   "stage": "高中",
+   "unit": "幂函数、指数函数、对数函数",
+   "desc": "结合五个典型幂函数的图象理解变化规律。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "quote": "…图象，理解它们的变化规律，了解幂函数"
+   },
+   "parent": "h_g2u2s1"
+  },
+  {
+   "id": "g_zsm",
+   "type": "K",
+   "name": "指数幂及其运算",
+   "stage": "高中",
+   "unit": "幂函数、指数函数、对数函数",
+   "desc": "指数从整数拓展到有理数、实数，掌握运算性质。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "quote": "了解指数幂的拓展过程，掌握指数幂的运算性质"
+   },
+   "parent": "h_g2u2s2"
+  },
+  {
+   "id": "g_zshs",
+   "type": "K",
+   "name": "指数函数",
+   "stage": "高中",
+   "unit": "幂函数、指数函数、对数函数",
+   "desc": "概念、图象、单调性与特殊点。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "quote": "了解指数函数的实际意义，理解指数函数的概念"
+   },
+   "parent": "h_g2u2s2"
+  },
+  {
+   "id": "g_ds",
+   "type": "K",
+   "name": "对数及其运算",
+   "stage": "高中",
+   "unit": "幂函数、指数函数、对数函数",
+   "desc": "对数的概念、运算性质与换底公式。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "quote": "理解对数的概念和运算性质"
+   },
+   "parent": "h_g2u2s3"
+  },
+  {
+   "id": "g_dshs",
+   "type": "K",
+   "name": "对数函数",
+   "stage": "高中",
+   "unit": "幂函数、指数函数、对数函数",
+   "desc": "概念、图象、单调性与特殊点。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "quote": "通过具体实例，了解对数函数的概念"
+   },
+   "parent": "h_g2u2s3"
+  },
+  {
+   "id": "g_fhs",
+   "type": "K",
+   "name": "指数函数与对数函数互为反函数",
+   "stage": "高中",
+   "unit": "幂函数、指数函数、对数函数",
+   "desc": "同底的指数函数与对数函数互为反函数。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "quote": "…互为反函数"
+   },
+   "parent": "h_g2u2s3"
+  },
+  {
+   "id": "g_hd",
+   "type": "K",
+   "name": "任意角与弧度制",
+   "stage": "高中",
+   "unit": "三角函数",
+   "desc": "角的概念推广，用弧长度量角。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "quote": "了解任意角的概念和弧度制，能进行弧度与角度的互化"
+   },
+   "parent": "h_g2u3s1"
+  },
+  {
+   "id": "g_sjdy",
+   "type": "K",
+   "name": "三角函数的定义（单位圆）",
+   "stage": "高中",
+   "unit": "三角函数",
+   "desc": "借助单位圆定义正弦、余弦、正切。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "quote": "借助单位圆理解三角函数"
+   },
+   "parent": "h_g2u3s2"
+  },
+  {
+   "id": "g_ydgs",
+   "type": "K",
+   "name": "诱导公式",
+   "stage": "高中",
+   "unit": "三角函数",
+   "desc": "由单位圆的对称性和定义推导。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "quote": "借助单位圆的对称性，利用定义推导出诱导公式"
+   },
+   "parent": "h_g2u3s2"
+  },
+  {
+   "id": "g_sjtx",
+   "type": "K",
+   "name": "三角函数的图象与性质",
+   "stage": "高中",
+   "unit": "三角函数",
+   "desc": "正弦、余弦、正切函数的周期性、单调性、奇偶性、最值。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "quote": "能画出这些三角函数的图象，了解三角函数的周期性、单调性、奇偶性、最大（小）值"
+   },
+   "parent": "h_g2u3s2"
+  },
+  {
+   "id": "g_asin",
+   "type": "K",
+   "name": "函数 y=Asin(ωx+φ)",
+   "stage": "高中",
+   "unit": "三角函数",
+   "desc": "参数 A、ω、φ 的意义及其对图象的影响。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "quote": "了解参数的变化对函数图象的影响"
+   },
+   "parent": "h_g2u3s2"
+  },
+  {
+   "id": "g_tjgx",
+   "type": "K",
+   "name": "同角三角函数的基本关系式",
+   "stage": "高中",
+   "unit": "三角函数",
+   "desc": "平方关系与商数关系。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "quote": "理解同角三角函数的基本关系式"
+   },
+   "parent": "h_g2u3s3"
+  },
+  {
+   "id": "g_hdbh",
+   "type": "K",
+   "name": "三角恒等变换",
+   "stage": "高中",
+   "unit": "三角函数",
+   "desc": "两角和与差、二倍角公式及简单恒等变换。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "quote": "经历推导两角差余弦公式的过程"
+   },
+   "parent": "h_g2u3s4"
+  },
+  {
+   "id": "g_ld",
+   "type": "K",
+   "name": "函数的零点与方程的解",
+   "stage": "高中",
+   "unit": "函数应用",
+   "desc": "零点与方程解的关系，零点存在定理。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "quote": "了解函数零点与方程解的关系"
+   },
+   "parent": "h_g2u4s1"
+  },
+  {
+   "id": "g_eff",
+   "type": "K",
+   "name": "二分法求方程近似解",
+   "stage": "高中",
+   "unit": "函数应用",
+   "desc": "利用函数性质逐步缩小区间逼近零点。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "quote": "探索用二分法求方程近似解的思路"
+   },
+   "parent": "h_g2u4s1"
+  },
+  {
+   "id": "g_zzcy",
+   "type": "K",
+   "name": "不同函数增长的差异",
+   "stage": "高中",
+   "unit": "函数应用",
+   "desc": "对数增长、直线上升、指数爆炸的比较。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 31,
+    "quote": "比较对数函数、一元一次函数、指数函数增长速度的差异"
+   },
+   "parent": "h_g2u4s2"
+  },
+  {
+   "id": "g_mx",
+   "type": "K",
+   "name": "函数模型的选择与建立",
+   "stage": "高中",
+   "unit": "函数应用",
+   "desc": "选择合适的函数类型刻画现实问题的变化规律。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 31,
+    "quote": "会选择合适的函数类型刻画现实问题的变化规律"
+   },
+   "parent": "h_g2u4s2"
+  },
+  {
+   "id": "g_sl",
+   "type": "K",
+   "name": "数列的概念",
+   "stage": "高中",
+   "unit": "数列",
+   "desc": "数列是定义在正整数集上的特殊函数。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "quote": "了解数列是一种特殊函数"
+   },
+   "parent": "h_g3u1s1"
+  },
+  {
+   "id": "g_dc",
+   "type": "K",
+   "name": "等差数列",
+   "stage": "高中",
+   "unit": "数列",
+   "desc": "概念、通项公式及其与一次函数的关系。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "quote": "理解等差数列的概念和通项公式的意义"
+   },
+   "parent": "h_g3u1s2"
+  },
+  {
+   "id": "g_db",
+   "type": "K",
+   "name": "等比数列",
+   "stage": "高中",
+   "unit": "数列",
+   "desc": "概念、通项公式及其与指数函数的关系。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "quote": "理解等比数列的概念和通项公式的意义"
+   },
+   "parent": "h_g3u1s3"
+  },
+  {
+   "id": "g_qnh",
+   "type": "K",
+   "name": "数列的前 n 项和",
+   "stage": "高中",
+   "unit": "数列",
+   "desc": "等差、等比数列的求和公式及其与通项的关系。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "quote": "探索并掌握等差数列的前…"
+   },
+   "parent": "h_g3u1s2"
+  },
+  {
+   "id": "g_dsgn",
+   "type": "K",
+   "name": "导数的概念",
+   "stage": "高中",
+   "unit": "一元函数导数及其应用",
+   "desc": "由平均变化率过渡到瞬时变化率，体会极限思想。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "quote": "经历由平均变化率过渡到瞬时变化率的过程"
+   },
+   "parent": "h_g3u2s1"
+  },
+  {
+   "id": "g_dsjh",
+   "type": "K",
+   "name": "导数的几何意义",
+   "stage": "高中",
+   "unit": "一元函数导数及其应用",
+   "desc": "导数是函数图象在该点处切线的斜率。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "quote": "通过函数图象直观理解导数的几何意义"
+   },
+   "parent": "h_g3u2s1"
+  },
+  {
+   "id": "g_dsys",
+   "type": "K",
+   "name": "导数的运算",
+   "stage": "高中",
+   "unit": "一元函数导数及其应用",
+   "desc": "基本初等函数的导数公式与四则运算法则。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "quote": "求简单函数的导数"
+   },
+   "parent": "h_g3u2s2"
+  },
+  {
+   "id": "g_dsdd",
+   "type": "K",
+   "name": "导数与函数的单调性",
+   "stage": "高中",
+   "unit": "一元函数导数及其应用",
+   "desc": "用导数的符号研究函数的增减。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "quote": "能利用导数研究函数的单调性"
+   },
+   "parent": "h_g3u2s3"
+  },
+  {
+   "id": "g_dsjz",
+   "type": "K",
+   "name": "导数与极值、最值",
+   "stage": "高中",
+   "unit": "一元函数导数及其应用",
+   "desc": "用导数求极大值、极小值与闭区间上的最值。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "quote": "能利用导数求某些函数的极大值、极小值"
+   },
+   "parent": "h_g3u2s3"
+  },
+  {
+   "id": "s_jlsj",
+   "type": "S",
+   "name": "离家距离—时间图象",
+   "cat": "现实",
+   "desc": "给出距离随时间变化的折线图，想象图象所表示的行程。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 153,
+    "quote": "对于给定图象能够想象出图象所表示的函数关系",
+    "ref": "例68"
+   }
+  },
+  {
+   "id": "s_zsjmj",
+   "type": "S",
+   "name": "正三角形中的直角三角形面积",
+   "cat": "数学",
+   "desc": "正三角形一边上取动点作垂线，求所得直角三角形面积关于线段长的表达式。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 154,
+    "quote": "这是一个典型的用代数式表达几何结论的问题",
+    "ref": "例69"
+   }
+  },
+  {
+   "id": "s_wb",
+   "type": "S",
+   "name": "摄氏与华氏温标换算",
+   "cat": "科学",
+   "desc": "查阅两种温标的对应值，用函数表达它们的对应关系。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 154,
+    "quote": "分析两种温标计量值的对应关系，尝试用函数表达它们的对应关系",
+    "ref": "例70"
+   }
+  },
+  {
+   "id": "s_wl",
+   "type": "S",
+   "name": "靠墙围栏的最大面积",
+   "cat": "现实",
+   "desc": "定长的绳子靠墙围矩形，确定各边使面积最大。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 155,
+    "quote": "围一个矩形围栏，其中一边是墙",
+    "ref": "例71"
+   }
+  },
+  {
+   "id": "s_jx",
+   "type": "S",
+   "name": "面积一定的矩形的长与宽",
+   "cat": "数学",
+   "desc": "由长宽乘积不变的反比例关系过渡到反比例函数。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 156,
+    "quote": "反比例函数比反比例关系更为一般",
+    "ref": "例72"
+   }
+  },
+  {
+   "id": "s_xl",
+   "type": "S",
+   "name": "体育运动与心率",
+   "cat": "科学",
+   "desc": "研究运动类型、运动时间与心率的关系的跨学科项目学习。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 176,
+    "quote": "运动类型、运动时间与心率的关系",
+    "ref": "例89"
+   }
+  },
+  {
+   "id": "s_gdp",
+   "type": "S",
+   "name": "GDP 增长趋势",
+   "cat": "现实",
+   "desc": "调查国内生产总值数据，用图表表达经济增长与时间的关系。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 182,
+    "quote": "用统计图表表达经济增长与时间的关系",
+    "ref": "例91"
+   }
+  },
+  {
+   "id": "s_zb",
+   "type": "S",
+   "name": "叠放纸杯的总高度",
+   "cat": "现实",
+   "desc": "自行定义常量与变量，探究叠放杯子的总高度随数量的变化规律。",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 185,
+    "quote": "探究叠在一起的杯子的总高度随着杯子数量的变化规律",
+    "ref": "例92"
+   }
+  },
+  {
+   "id": "s_bdstx",
+   "type": "S",
+   "name": "一元二次不等式的图象解法",
+   "cat": "数学",
+   "desc": "给出二次函数图象，分析求解一元二次不等式的程序。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 115,
+    "quote": "分析求解的程序",
+    "ref": "案例1"
+   }
+  },
+  {
+   "id": "s_ysyd",
+   "type": "S",
+   "name": "匀速运动与单价总价",
+   "cat": "现实",
+   "desc": "路程随时间、总价随数量变化的两类典型正比例关系。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 117,
+    "quote": "路程是时间的函数",
+    "ref": "案例2"
+   }
+  },
+  {
+   "id": "s_hdz",
+   "type": "S",
+   "name": "角度制下的三角函数",
+   "cat": "数学",
+   "desc": "追问初中用直角三角形、高中用单位圆定义三角函数的理由。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 119,
+    "quote": "为什么初中数学通过直角三角形讲述，而高中数学要通过单位圆讲述",
+    "ref": "案例3"
+   }
+  },
+  {
+   "id": "s_jxzd",
+   "type": "S",
+   "name": "简谐振动、声波与交变电流",
+   "cat": "科学",
+   "desc": "用正弦函数刻画三种周期变化的现象。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 120,
+    "quote": "用正弦函数刻画三种周期变化的现象",
+    "ref": "案例4"
+   }
+  },
+  {
+   "id": "s_sj",
+   "type": "S",
+   "name": "三类初中函数图象的升降",
+   "cat": "数学",
+   "desc": "从一次、反比例、二次函数图象的升降出发抽象单调性。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "使学生经历函数单调性概念的抽象过程",
+    "ref": "案例5"
+   }
+  },
+  {
+   "id": "s_dwy",
+   "type": "S",
+   "name": "单位圆上的对称点",
+   "cat": "数学",
+   "desc": "借助单位圆的对称性探索正弦、余弦函数的对称性。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 123,
+    "quote": "探索正弦、余弦函数的对称性，得到三角函数的诱导公式",
+    "ref": "案例6"
+   }
+  },
+  {
+   "id": "s_tcjl",
+   "type": "S",
+   "name": "急刹车的停车距离",
+   "cat": "现实",
+   "desc": "建立停车距离的数学模型，理解系数的意义并提出行车安全建议。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 124,
+    "quote": "建立急刹车的停车距离数学模型",
+    "ref": "案例7"
+   }
+  },
+  {
+   "id": "s_zsbz",
+   "type": "S",
+   "name": "1.01 的 365 次方",
+   "cat": "数学",
+   "desc": "用工具计算并猜测幂的大小，感知指数爆炸。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 128,
+    "quote": "使用工具进行计算，感知“指数爆炸”的含义",
+    "ref": "案例8"
+   }
+  },
+  {
+   "id": "s_jtdj",
+   "type": "S",
+   "name": "阶梯电价",
+   "cat": "现实",
+   "desc": "对居民用电按用电量分档收费。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 138,
+    "quote": "对居民用电采用阶梯收费的方法",
+    "ref": "案例14"
+   }
+  },
+  {
+   "id": "s_cg",
+   "type": "S",
+   "name": "测量建筑物的高度",
+   "cat": "现实",
+   "desc": "实地测量教学楼、旗杆等不可直接到达顶部的物体的高度。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 141,
+    "quote": "测量本校的一座教学楼的高度",
+    "ref": "案例15"
+   }
+  },
+  {
+   "id": "s_wf",
+   "type": "S",
+   "name": "宿舍与办公室往返",
+   "cat": "现实",
+   "desc": "跑步、停留、步行返回，画出速度函数和路程函数的示意图。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 153,
+    "quote": "画出速度函数和路程函数的示意图",
+    "ref": "案例20"
+   }
+  },
+  {
+   "id": "s_xh",
+   "type": "S",
+   "name": "脚长与鞋号",
+   "cat": "现实",
+   "desc": "从网购鞋的脚长—鞋号对应表中寻找变化规律。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 161,
+    "quote": "脚长与鞋号对应表",
+    "ref": "案例26"
+   }
+  },
+  {
+   "id": "s_mb",
+   "type": "S",
+   "name": "动物体重与脉搏率",
+   "cat": "科学",
+   "desc": "依据生物学假设构建体重与脉搏率的比例模型并用数据检验。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 164,
+    "quote": "一些动物体重与脉搏率对应的数据",
+    "ref": "案例28"
+   }
+  },
+  {
+   "id": "s_nd",
+   "type": "S",
+   "name": "牛顿切线法与二分法",
+   "cat": "数学",
+   "desc": "用两种迭代方法求一元二次方程的近似解。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 175,
+    "quote": "求一元二次方程解的问题",
+    "ref": "案例34"
+   }
+  },
+  {
+   "id": "s_dk",
+   "type": "S",
+   "name": "购房贷款",
+   "cat": "现实",
+   "desc": "按期计息、分期偿还的贷款问题。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 48,
+    "quote": "如购房贷款、放射性物质的衰变、人口增长等",
+    "ref": "教学提示"
+   }
+  },
+  {
+   "id": "s_sb",
+   "type": "S",
+   "name": "放射性物质的衰变",
+   "cat": "科学",
+   "desc": "剩余量按固定比例随时间减少。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 48,
+    "quote": "如购房贷款、放射性物质的衰变、人口增长等",
+    "ref": "教学提示"
+   }
+  },
+  {
+   "id": "s_rk",
+   "type": "S",
+   "name": "人口增长",
+   "cat": "现实",
+   "desc": "人口按一定增长率逐年变化。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 48,
+    "quote": "如购房贷款、放射性物质的衰变、人口增长等",
+    "ref": "教学提示"
+   }
+  },
+  {
+   "id": "s_ssbh",
+   "type": "S",
+   "name": "速度、加速度与膨胀率",
+   "cat": "科学",
+   "desc": "物理与生活中的瞬时变化率实例。",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 48,
+    "quote": "斜率、增长率、膨胀率、效率、密度、速度、加速度",
+    "ref": "教学提示"
+   }
+  },
+  {
+   "id": "s_lr",
+   "type": "S",
+   "name": "销售利润最值",
+   "cat": "现实",
+   "desc": "售价变动引起销量变动，求使利润最大的定价。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_pwx",
+   "type": "S",
+   "name": "抛物线运动轨迹",
+   "cat": "科学",
+   "desc": "投篮、喷泉、抛掷物体等沿抛物线运动的轨迹问题。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_gg",
+   "type": "S",
+   "name": "杠杆、压强与电流",
+   "cat": "科学",
+   "desc": "动力×动力臂、压力÷受力面积、电压÷电阻等乘积为定值的物理关系。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_fa",
+   "type": "S",
+   "name": "两种收费方案的选择",
+   "cat": "现实",
+   "desc": "比较两种计费方式在不同用量下哪种更省。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_mtl",
+   "type": "S",
+   "name": "摩天轮的高度变化",
+   "cat": "现实",
+   "desc": "匀速转动的摩天轮上座舱离地高度随时间的变化。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_zj",
+   "type": "S",
+   "name": "地震震级与声音分贝",
+   "cat": "科学",
+   "desc": "用对数刻度表示跨越多个数量级的能量或强度。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_cs",
+   "type": "S",
+   "name": "茶水降温",
+   "cat": "科学",
+   "desc": "热茶在室温下逐渐冷却，寻找最佳饮用时间。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_xb",
+   "type": "S",
+   "name": "细胞分裂",
+   "cat": "科学",
+   "desc": "细胞每次分裂数量翻倍。",
+   "kind": "inf"
+  },
+  {
+   "id": "s_rq",
+   "type": "S",
+   "name": "容器用料最省",
+   "cat": "现实",
+   "desc": "容积一定的圆柱形容器，怎样设计尺寸使用料最少。",
+   "kind": "inf"
+  }
+ ],
+ "edges": [
+  {
+   "id": "p0",
+   "type": "P",
+   "source": "c_dsz",
+   "target": "c_fc1",
+   "kind": "inf"
+  },
+  {
+   "id": "p1",
+   "type": "P",
+   "source": "c_dsz",
+   "target": "c_bl",
+   "kind": "inf"
+  },
+  {
+   "id": "p2",
+   "type": "P",
+   "source": "c_fc1",
+   "target": "c_fcz",
+   "kind": "inf"
+  },
+  {
+   "id": "p3",
+   "type": "P",
+   "source": "c_fc1",
+   "target": "c_fc2",
+   "kind": "inf"
+  },
+  {
+   "id": "p4",
+   "type": "P",
+   "source": "c_fc1",
+   "target": "c_bds",
+   "kind": "inf"
+  },
+  {
+   "id": "p5",
+   "type": "P",
+   "source": "c_bl",
+   "target": "c_hsgn",
+   "kind": "inf"
+  },
+  {
+   "id": "p6",
+   "type": "P",
+   "source": "c_hsgn",
+   "target": "c_bsf",
+   "kind": "inf"
+  },
+  {
+   "id": "p7",
+   "type": "P",
+   "source": "c_zbx",
+   "target": "c_bsf",
+   "kind": "inf"
+  },
+  {
+   "id": "p8",
+   "type": "P",
+   "source": "c_bsf",
+   "target": "c_txfx",
+   "kind": "inf"
+  },
+  {
+   "id": "p9",
+   "type": "P",
+   "source": "c_hsgn",
+   "target": "c_qzfw",
+   "kind": "inf"
+  },
+  {
+   "id": "p10",
+   "type": "P",
+   "source": "c_hsgn",
+   "target": "c_zbl",
+   "kind": "inf"
+  },
+  {
+   "id": "p11",
+   "type": "P",
+   "source": "c_zbl",
+   "target": "c_ycbds",
+   "kind": "inf"
+  },
+  {
+   "id": "p12",
+   "type": "P",
+   "source": "c_fcz",
+   "target": "c_ycbds",
+   "kind": "inf"
+  },
+  {
+   "id": "p13",
+   "type": "P",
+   "source": "c_ycbds",
+   "target": "c_yctx",
+   "kind": "inf"
+  },
+  {
+   "id": "p14",
+   "type": "P",
+   "source": "c_txfx",
+   "target": "c_yctx",
+   "kind": "inf"
+  },
+  {
+   "id": "p15",
+   "type": "P",
+   "source": "c_yctx",
+   "target": "c_ycfc",
+   "kind": "inf"
+  },
+  {
+   "id": "p16",
+   "type": "P",
+   "source": "c_fcz",
+   "target": "c_ycfc",
+   "kind": "inf"
+  },
+  {
+   "id": "p17",
+   "type": "P",
+   "source": "c_ycbds",
+   "target": "c_ecbds",
+   "kind": "inf"
+  },
+  {
+   "id": "p18",
+   "type": "P",
+   "source": "c_ecbds",
+   "target": "c_ectx",
+   "kind": "inf"
+  },
+  {
+   "id": "p19",
+   "type": "P",
+   "source": "c_yctx",
+   "target": "c_ectx",
+   "kind": "inf"
+  },
+  {
+   "id": "p20",
+   "type": "P",
+   "source": "c_ectx",
+   "target": "c_eczz",
+   "kind": "inf"
+  },
+  {
+   "id": "p21",
+   "type": "P",
+   "source": "c_ectx",
+   "target": "c_ecfc",
+   "kind": "inf"
+  },
+  {
+   "id": "p22",
+   "type": "P",
+   "source": "c_fc2",
+   "target": "c_ecfc",
+   "kind": "inf"
+  },
+  {
+   "id": "p23",
+   "type": "P",
+   "source": "c_zbl",
+   "target": "c_fblbds",
+   "kind": "inf"
+  },
+  {
+   "id": "p24",
+   "type": "P",
+   "source": "c_fblbds",
+   "target": "c_fbltx",
+   "kind": "inf"
+  },
+  {
+   "id": "p25",
+   "type": "P",
+   "source": "c_txfx",
+   "target": "c_fbltx",
+   "kind": "inf"
+  },
+  {
+   "id": "p26",
+   "type": "P",
+   "source": "c_hsgn",
+   "target": "g_hsgn",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "在初中用变量之间的依赖关系描述函数的基础上"
+   }
+  },
+  {
+   "id": "p27",
+   "type": "P",
+   "source": "c_bsf",
+   "target": "g_bsf",
+   "kind": "inf"
+  },
+  {
+   "id": "p28",
+   "type": "P",
+   "source": "c_ecfc",
+   "target": "g_ecfc",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "quote": "通过梳理初中数学的相关内容，理解函数、方程和不等式之间的联系"
+   }
+  },
+  {
+   "id": "p29",
+   "type": "P",
+   "source": "c_ectx",
+   "target": "g_ecbds",
+   "kind": "inf"
+  },
+  {
+   "id": "p30",
+   "type": "P",
+   "source": "c_bds",
+   "target": "g_ecbds",
+   "kind": "inf"
+  },
+  {
+   "id": "p31",
+   "type": "P",
+   "source": "c_yctx",
+   "target": "g_ddx",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "已经初步了解一元一次函数、反比例函数、一元二次函数的图象具有单调性的特征"
+   }
+  },
+  {
+   "id": "p32",
+   "type": "P",
+   "source": "c_fbltx",
+   "target": "g_ddx",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "已经初步了解一元一次函数、反比例函数、一元二次函数的图象具有单调性的特征"
+   }
+  },
+  {
+   "id": "p33",
+   "type": "P",
+   "source": "c_ectx",
+   "target": "g_ddx",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "已经初步了解一元一次函数、反比例函数、一元二次函数的图象具有单调性的特征"
+   }
+  },
+  {
+   "id": "p34",
+   "type": "P",
+   "source": "c_eczz",
+   "target": "g_ddx",
+   "kind": "inf"
+  },
+  {
+   "id": "p35",
+   "type": "P",
+   "source": "c_rjsj",
+   "target": "g_sjdy",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "quote": "在用锐角三角函数刻画直角三角形中边角关系的基础上，借助单位圆建立一般三角函数的概念"
+   }
+  },
+  {
+   "id": "p36",
+   "type": "P",
+   "source": "c_fbltx",
+   "target": "g_mhs",
+   "kind": "inf"
+  },
+  {
+   "id": "p37",
+   "type": "P",
+   "source": "c_ectx",
+   "target": "g_mhs",
+   "kind": "inf"
+  },
+  {
+   "id": "p38",
+   "type": "P",
+   "source": "c_dsz",
+   "target": "g_zsm",
+   "kind": "inf"
+  },
+  {
+   "id": "p39",
+   "type": "P",
+   "source": "c_yctx",
+   "target": "g_dc",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "quote": "体会等差数列与一元一次函数的关系"
+   }
+  },
+  {
+   "id": "p40",
+   "type": "P",
+   "source": "g_jh",
+   "target": "g_hsgn",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "用集合语言和对应关系刻画函数"
+   }
+  },
+  {
+   "id": "p41",
+   "type": "P",
+   "source": "g_jh",
+   "target": "g_ecbds",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "quote": "并能用集合表示一元二次不等式的解集"
+   }
+  },
+  {
+   "id": "p42",
+   "type": "P",
+   "source": "g_ecfc",
+   "target": "g_ecbds",
+   "kind": "inf"
+  },
+  {
+   "id": "p43",
+   "type": "P",
+   "source": "g_ecfc",
+   "target": "g_ld",
+   "kind": "inf"
+  },
+  {
+   "id": "p44",
+   "type": "P",
+   "source": "g_sjdy",
+   "target": "g_zqx",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "quote": "结合三角函数，了解周期性的概念和几何意义"
+   }
+  },
+  {
+   "id": "p45",
+   "type": "P",
+   "source": "g_zshs",
+   "target": "g_fhs",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 32,
+    "quote": "应通过比较同底数的指数函数和对数函数…"
+   }
+  },
+  {
+   "id": "p46",
+   "type": "P",
+   "source": "g_dshs",
+   "target": "g_fhs",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 32,
+    "quote": "应通过比较同底数的指数函数和对数函数…"
+   }
+  },
+  {
+   "id": "p47",
+   "type": "P",
+   "source": "g_sjdy",
+   "target": "g_ydgs",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "quote": "借助单位圆的对称性，利用定义推导出诱导公式"
+   }
+  },
+  {
+   "id": "p48",
+   "type": "P",
+   "source": "g_hsgn",
+   "target": "g_sl",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "quote": "了解数列是一种特殊函数"
+   }
+  },
+  {
+   "id": "p49",
+   "type": "P",
+   "source": "g_zshs",
+   "target": "g_db",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "quote": "体会等比数列与指数函数的关系"
+   }
+  },
+  {
+   "id": "p50",
+   "type": "P",
+   "source": "g_ddx",
+   "target": "g_dsdd",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "quote": "借助几何直观了解函数的单调性与导数的关系"
+   }
+  },
+  {
+   "id": "p51",
+   "type": "P",
+   "source": "g_ydgs",
+   "target": "g_hdbh",
+   "kind": "inf"
+  },
+  {
+   "id": "p52",
+   "type": "P",
+   "source": "g_hsgn",
+   "target": "g_dyy",
+   "kind": "inf"
+  },
+  {
+   "id": "p53",
+   "type": "P",
+   "source": "g_hsgn",
+   "target": "g_bsf",
+   "kind": "inf"
+  },
+  {
+   "id": "p54",
+   "type": "P",
+   "source": "g_bsf",
+   "target": "g_fd",
+   "kind": "inf"
+  },
+  {
+   "id": "p55",
+   "type": "P",
+   "source": "g_bsf",
+   "target": "g_ddx",
+   "kind": "inf"
+  },
+  {
+   "id": "p56",
+   "type": "P",
+   "source": "g_bsf",
+   "target": "g_jox",
+   "kind": "inf"
+  },
+  {
+   "id": "p57",
+   "type": "P",
+   "source": "g_hsgn",
+   "target": "g_mhs",
+   "kind": "inf"
+  },
+  {
+   "id": "p58",
+   "type": "P",
+   "source": "g_zsm",
+   "target": "g_zshs",
+   "kind": "inf"
+  },
+  {
+   "id": "p59",
+   "type": "P",
+   "source": "g_ddx",
+   "target": "g_zshs",
+   "kind": "inf"
+  },
+  {
+   "id": "p60",
+   "type": "P",
+   "source": "g_zsm",
+   "target": "g_ds",
+   "kind": "inf"
+  },
+  {
+   "id": "p61",
+   "type": "P",
+   "source": "g_ds",
+   "target": "g_dshs",
+   "kind": "inf"
+  },
+  {
+   "id": "p62",
+   "type": "P",
+   "source": "g_zshs",
+   "target": "g_dshs",
+   "kind": "inf"
+  },
+  {
+   "id": "p63",
+   "type": "P",
+   "source": "g_hd",
+   "target": "g_sjdy",
+   "kind": "inf"
+  },
+  {
+   "id": "p64",
+   "type": "P",
+   "source": "g_sjdy",
+   "target": "g_tjgx",
+   "kind": "inf"
+  },
+  {
+   "id": "p65",
+   "type": "P",
+   "source": "g_ydgs",
+   "target": "g_sjtx",
+   "kind": "inf"
+  },
+  {
+   "id": "p66",
+   "type": "P",
+   "source": "g_zqx",
+   "target": "g_sjtx",
+   "kind": "inf"
+  },
+  {
+   "id": "p67",
+   "type": "P",
+   "source": "g_jox",
+   "target": "g_sjtx",
+   "kind": "inf"
+  },
+  {
+   "id": "p68",
+   "type": "P",
+   "source": "g_sjtx",
+   "target": "g_asin",
+   "kind": "inf"
+  },
+  {
+   "id": "p69",
+   "type": "P",
+   "source": "g_tjgx",
+   "target": "g_hdbh",
+   "kind": "inf"
+  },
+  {
+   "id": "p70",
+   "type": "P",
+   "source": "g_ld",
+   "target": "g_eff",
+   "kind": "inf"
+  },
+  {
+   "id": "p71",
+   "type": "P",
+   "source": "g_zshs",
+   "target": "g_zzcy",
+   "kind": "inf"
+  },
+  {
+   "id": "p72",
+   "type": "P",
+   "source": "g_dshs",
+   "target": "g_zzcy",
+   "kind": "inf"
+  },
+  {
+   "id": "p73",
+   "type": "P",
+   "source": "g_zzcy",
+   "target": "g_mx",
+   "kind": "inf"
+  },
+  {
+   "id": "p74",
+   "type": "P",
+   "source": "g_fd",
+   "target": "g_mx",
+   "kind": "inf"
+  },
+  {
+   "id": "p75",
+   "type": "P",
+   "source": "g_sl",
+   "target": "g_dc",
+   "kind": "inf"
+  },
+  {
+   "id": "p76",
+   "type": "P",
+   "source": "g_sl",
+   "target": "g_db",
+   "kind": "inf"
+  },
+  {
+   "id": "p77",
+   "type": "P",
+   "source": "g_dc",
+   "target": "g_qnh",
+   "kind": "inf"
+  },
+  {
+   "id": "p78",
+   "type": "P",
+   "source": "g_db",
+   "target": "g_qnh",
+   "kind": "inf"
+  },
+  {
+   "id": "p79",
+   "type": "P",
+   "source": "g_ddx",
+   "target": "g_dsgn",
+   "kind": "inf"
+  },
+  {
+   "id": "p80",
+   "type": "P",
+   "source": "g_dsgn",
+   "target": "g_dsjh",
+   "kind": "inf"
+  },
+  {
+   "id": "p81",
+   "type": "P",
+   "source": "g_dsgn",
+   "target": "g_dsys",
+   "kind": "inf"
+  },
+  {
+   "id": "p82",
+   "type": "P",
+   "source": "g_mhs",
+   "target": "g_dsys",
+   "kind": "inf"
+  },
+  {
+   "id": "p83",
+   "type": "P",
+   "source": "g_dsys",
+   "target": "g_dsdd",
+   "kind": "inf"
+  },
+  {
+   "id": "p84",
+   "type": "P",
+   "source": "g_dsjh",
+   "target": "g_dsdd",
+   "kind": "inf"
+  },
+  {
+   "id": "p85",
+   "type": "P",
+   "source": "g_dsdd",
+   "target": "g_dsjz",
+   "kind": "inf"
+  },
+  {
+   "id": "c0",
+   "type": "C",
+   "source": "c_txfx",
+   "target": "s_jlsj",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能从距离—时间图象读出快慢、停留与折返，想象出图象所表示的行程",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "能结合图象对简单实际问题中的函数关系进行分析（例 68）"
+   }
+  },
+  {
+   "id": "c1",
+   "type": "C",
+   "source": "c_txfx",
+   "target": "s_jlsj",
+   "strand": "rea",
+   "literacy": "推理能力",
+   "stage": "初中",
+   "perf": "能依据图象的升降与陡缓推断变量的变化情况并说明理由",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 69,
+    "quote": "要关注基于代数的逻辑推理，如代数运算规律的论证（例 66）、韦达定理的论证（例 67）、基于图象的函数想象（例68）"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "C",
+   "source": "c_hsgn",
+   "target": "s_jlsj",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能把一段行程抽象为距离随时间变化的函数关系",
+   "kind": "inf"
+  },
+  {
+   "id": "c3",
+   "type": "C",
+   "source": "c_bsf",
+   "target": "s_zsjmj",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能借助图形分析线段之间的关系，用表达式表示面积随线段长度的变化",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 154,
+    "quote": "有利于培养学生的几何直观和推理能力"
+   }
+  },
+  {
+   "id": "c4",
+   "type": "C",
+   "source": "c_bsf",
+   "target": "s_zsjmj",
+   "strand": "rea",
+   "literacy": "推理能力",
+   "stage": "初中",
+   "perf": "能依据勾股定理等几何事实逐步推出面积的函数表达式",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 154,
+    "quote": "有利于培养学生的几何直观和推理能力"
+   }
+  },
+  {
+   "id": "c5",
+   "type": "C",
+   "source": "c_qzfw",
+   "target": "s_zsjmj",
+   "strand": "rea",
+   "literacy": "推理能力",
+   "stage": "初中",
+   "perf": "能根据图形的约束条件确定自变量的取值范围",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 154,
+    "quote": "首先确定自变量"
+   }
+  },
+  {
+   "id": "c6",
+   "type": "C",
+   "source": "c_ycbds",
+   "target": "s_wb",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能由对应数据判断两种温标之间是一次函数关系，并确定表达式",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "结合具体情境体会一次函数的意义，能根据已知条件确定一次函数的表达式（例 70）"
+   }
+  },
+  {
+   "id": "c7",
+   "type": "C",
+   "source": "c_bsf",
+   "target": "s_wb",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能从对应表中发现两个变量的对应规律并用函数表达",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 154,
+    "quote": "尝试用函数表达它们的对应关系"
+   }
+  },
+  {
+   "id": "c8",
+   "type": "C",
+   "source": "c_fcz",
+   "target": "s_wb",
+   "strand": "ope",
+   "literacy": "运算能力",
+   "stage": "初中",
+   "perf": "能代入两组对应值列方程组求出待定的系数",
+   "kind": "inf"
+  },
+  {
+   "id": "c9",
+   "type": "C",
+   "source": "c_eczz",
+   "target": "s_wl",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能把“围出面积最大”转化为求二次函数的最大值",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "quote": "会求二次函数的最大值或最小值，并能确定相应自变量的值，能解决相应的实际问题（例 71）"
+   }
+  },
+  {
+   "id": "c10",
+   "type": "C",
+   "source": "c_ecbds",
+   "target": "s_wl",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能设出边长并用二次函数表示围栏的面积",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 155,
+    "quote": "围一个矩形围栏，其中一边是墙"
+   }
+  },
+  {
+   "id": "c11",
+   "type": "C",
+   "source": "c_eczz",
+   "target": "s_wl",
+   "strand": "ope",
+   "literacy": "运算能力",
+   "stage": "初中",
+   "perf": "能用配方法求出顶点并确定最大面积",
+   "kind": "inf"
+  },
+  {
+   "id": "c12",
+   "type": "C",
+   "source": "c_qzfw",
+   "target": "s_wl",
+   "strand": "app",
+   "literacy": "应用意识",
+   "stage": "初中",
+   "perf": "能结合绳长与墙长检验自变量的取值是否符合实际",
+   "kind": "inf"
+  },
+  {
+   "id": "c13",
+   "type": "C",
+   "source": "c_fblbds",
+   "target": "s_jx",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能从“乘积不变”的反比例关系过渡到一个量随另一个量变化的函数关系",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 156,
+    "quote": "让学生感知由反比例关系过渡到反比例函数的过程"
+   }
+  },
+  {
+   "id": "c14",
+   "type": "C",
+   "source": "c_fbltx",
+   "target": "s_jx",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能用图象说明长增大时宽随之减小的变化趋势",
+   "kind": "inf"
+  },
+  {
+   "id": "c15",
+   "type": "C",
+   "source": "g_mhs",
+   "target": "s_jx",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把反比例函数纳入幂函数的框架重新认识",
+   "kind": "inf"
+  },
+  {
+   "id": "c16",
+   "type": "C",
+   "source": "c_hsgn",
+   "target": "s_xl",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能分析运动时间与心率之间的关系并尝试建立表达式",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 176,
+    "quote": "发展模型观念"
+   }
+  },
+  {
+   "id": "c17",
+   "type": "C",
+   "source": "c_bl",
+   "target": "s_xl",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能从运动情境中识别哪些量在变、哪些量可视为不变",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 176,
+    "quote": "数学的角度就是分析变量与变量之间的关系、建立表达式"
+   }
+  },
+  {
+   "id": "c18",
+   "type": "C",
+   "source": "c_bsf",
+   "target": "s_xl",
+   "strand": "dat",
+   "literacy": "数据观念",
+   "stage": "初中",
+   "perf": "能用表格和图象整理实测心率数据并描述变化趋势",
+   "kind": "inf"
+  },
+  {
+   "id": "c19",
+   "type": "C",
+   "source": "c_hsgn",
+   "target": "s_xl",
+   "strand": "app",
+   "literacy": "应用意识",
+   "stage": "初中",
+   "perf": "能主动用函数的眼光研究体育与健康中的问题",
+   "kind": "inf"
+  },
+  {
+   "id": "c20",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_xl",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能为运动后心率的恢复过程选择函数模型并说明理由",
+   "kind": "inf"
+  },
+  {
+   "id": "c21",
+   "type": "C",
+   "source": "c_bsf",
+   "target": "s_gdp",
+   "strand": "dat",
+   "literacy": "数据观念",
+   "stage": "初中",
+   "perf": "能用图表表达经济总量随时间的变化并读出趋势",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 183,
+    "quote": "用数学的语言（函数、统计图表）表达现实世界的规律"
+   }
+  },
+  {
+   "id": "c22",
+   "type": "C",
+   "source": "c_txfx",
+   "target": "s_gdp",
+   "strand": "app",
+   "literacy": "应用意识",
+   "stage": "初中",
+   "perf": "能借助图象解释现实中增长的快慢",
+   "kind": "inf"
+  },
+  {
+   "id": "c23",
+   "type": "C",
+   "source": "g_zzcy",
+   "target": "s_gdp",
+   "strand": "dat",
+   "literacy": "数据分析",
+   "stage": "高中",
+   "perf": "能用数据判断增长更接近直线上升还是指数型增长",
+   "kind": "inf"
+  },
+  {
+   "id": "c24",
+   "type": "C",
+   "source": "c_bl",
+   "target": "s_zb",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能自行定义常量与变量，把叠杯情境抽象为数学问题",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 185,
+    "quote": "核心素养的主要表现为抽象能力和运算能力"
+   }
+  },
+  {
+   "id": "c25",
+   "type": "C",
+   "source": "c_ycbds",
+   "target": "s_zb",
+   "strand": "ope",
+   "literacy": "运算能力",
+   "stage": "初中",
+   "perf": "能写出总高度关于杯子数量的表达式并据此计算",
+   "kind": "std",
+   "src": {
+    "doc": "YW",
+    "page": 185,
+    "quote": "核心素养的主要表现为抽象能力和运算能力"
+   }
+  },
+  {
+   "id": "c26",
+   "type": "C",
+   "source": "c_hsgn",
+   "target": "s_zb",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能用函数描述总高度随杯子数量的变化规律",
+   "kind": "link",
+   "src": {
+    "doc": "YW",
+    "page": 185,
+    "quote": "利用函数描述杯子的总高度随杯子数量的变化规律"
+   }
+  },
+  {
+   "id": "c27",
+   "type": "C",
+   "source": "c_dsz",
+   "target": "s_zb",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能用含字母的式子表示 n 个杯子的总高度",
+   "kind": "inf"
+  },
+  {
+   "id": "c28",
+   "type": "C",
+   "source": "g_sl",
+   "target": "s_zb",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把杯子数量与总高度的对应看作一个数列",
+   "kind": "inf"
+  },
+  {
+   "id": "c29",
+   "type": "C",
+   "source": "g_dc",
+   "target": "s_zb",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用等差数列的通项公式表示 n 个杯子的总高度",
+   "kind": "inf"
+  },
+  {
+   "id": "c30",
+   "type": "C",
+   "source": "g_ecbds",
+   "target": "s_bdstx",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能借助二次函数图象与 x 轴的位置关系读出不等式的解集",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 115,
+    "quote": "提升直观想象与数学运算素养"
+   }
+  },
+  {
+   "id": "c31",
+   "type": "C",
+   "source": "g_ecbds",
+   "target": "s_bdstx",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能归纳出用二次函数解一元二次不等式的一般程序",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 115,
+    "quote": "提升直观想象与数学运算素养"
+   }
+  },
+  {
+   "id": "c32",
+   "type": "C",
+   "source": "g_ecfc",
+   "target": "s_bdstx",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能说明方程的根、函数的零点与不等式解集的端点是同一对象",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "quote": "借助一元二次函数的图象，了解一元二次不等式与相应函数、方程的联系（参见案例1）"
+   }
+  },
+  {
+   "id": "c33",
+   "type": "C",
+   "source": "g_jh",
+   "target": "s_bdstx",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能用集合表示不等式的解集",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "quote": "能借助一元二次函数求解一元二次不等式，并能用集合表示一元二次不等式的解集"
+   }
+  },
+  {
+   "id": "c34",
+   "type": "C",
+   "source": "c_zbl",
+   "target": "s_ysyd",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能从匀速运动、单价总价中抽象出正比例关系",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 117,
+    "quote": "路程是时间的函数"
+   }
+  },
+  {
+   "id": "c35",
+   "type": "C",
+   "source": "c_hsgn",
+   "target": "s_ysyd",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能用“一个量随另一个量变化且唯一确定”描述一个变化过程",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 117,
+    "quote": "它强调的是用函数描述一个变化过程"
+   }
+  },
+  {
+   "id": "c36",
+   "type": "C",
+   "source": "g_hsgn",
+   "target": "s_ysyd",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能说明为什么要把函数进一步抽象为实数集合之间的对应关系",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 116,
+    "quote": "感悟函数概念进一步抽象的必要性"
+   }
+  },
+  {
+   "id": "c37",
+   "type": "C",
+   "source": "g_hd",
+   "target": "s_hdz",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能解释弧度制如何使三角函数成为实数到实数的对应",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 119,
+    "quote": "理解弧度制的本质是用线段长度度量角的大小"
+   }
+  },
+  {
+   "id": "c38",
+   "type": "C",
+   "source": "g_sjdy",
+   "target": "s_hdz",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能比较直角三角形定义与单位圆定义，说明推广的必要性",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 119,
+    "quote": "为什么初中数学通过直角三角形讲述，而高中数学要通过单位圆讲述"
+   }
+  },
+  {
+   "id": "c39",
+   "type": "C",
+   "source": "g_asin",
+   "target": "s_jxzd",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用正弦型函数刻画振动、声波等周期现象",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "quote": "体会可以利用三角函数构建刻画事物周期变化的数学模型（参见案例4）"
+   }
+  },
+  {
+   "id": "c40",
+   "type": "C",
+   "source": "g_asin",
+   "target": "s_jxzd",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能说出 A、ω、φ 在具体现象中对应的物理量",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 120,
+    "quote": "体会三角函数在表达和解决实际问题中的作用"
+   }
+  },
+  {
+   "id": "c41",
+   "type": "C",
+   "source": "g_zqx",
+   "target": "s_jxzd",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能从重复出现的现象中抽象出周期性",
+   "kind": "inf"
+  },
+  {
+   "id": "c42",
+   "type": "C",
+   "source": "g_hdbh",
+   "target": "s_jxzd",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能把同频率的正弦、余弦叠加化为一个正弦型函数",
+   "kind": "inf"
+  },
+  {
+   "id": "c43",
+   "type": "C",
+   "source": "g_ddx",
+   "target": "s_sj",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把“图象上升”的直观描述抽象为用任意两点表达的符号定义",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "经历从具体的直观描述到形式的符号表达的抽象过程"
+   }
+  },
+  {
+   "id": "c44",
+   "type": "C",
+   "source": "g_ddx",
+   "target": "s_sj",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能由三类函数的图象说出各自的增减区间",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "已经初步了解一元一次函数、反比例函数、一元二次函数的图象具有单调性的特征"
+   }
+  },
+  {
+   "id": "c45",
+   "type": "C",
+   "source": "g_ddx",
+   "target": "s_sj",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能用单调性的定义证明具体函数在某区间上的增减",
+   "kind": "inf"
+  },
+  {
+   "id": "c46",
+   "type": "C",
+   "source": "c_yctx",
+   "target": "s_sj",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能由直线的升降说出 y 随 x 增大而增大或减小",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "已经初步了解一元一次函数、反比例函数、一元二次函数的图象具有单调性的特征"
+   }
+  },
+  {
+   "id": "c47",
+   "type": "C",
+   "source": "c_fbltx",
+   "target": "s_sj",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能分象限说出双曲线上 y 随 x 的变化情况",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "已经初步了解一元一次函数、反比例函数、一元二次函数的图象具有单调性的特征"
+   }
+  },
+  {
+   "id": "c48",
+   "type": "C",
+   "source": "c_ectx",
+   "target": "s_sj",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能以对称轴为界说出抛物线两侧的增减",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 121,
+    "quote": "已经初步了解一元一次函数、反比例函数、一元二次函数的图象具有单调性的特征"
+   }
+  },
+  {
+   "id": "c49",
+   "type": "C",
+   "source": "g_ydgs",
+   "target": "s_dwy",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能借助单位圆上对称点的坐标关系发现诱导公式",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 123,
+    "quote": "提升直观想象和逻辑推理素养"
+   }
+  },
+  {
+   "id": "c50",
+   "type": "C",
+   "source": "g_ydgs",
+   "target": "s_dwy",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能由三角函数的定义推导出诱导公式",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 123,
+    "quote": "提升直观想象和逻辑推理素养"
+   }
+  },
+  {
+   "id": "c51",
+   "type": "C",
+   "source": "g_sjtx",
+   "target": "s_dwy",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能把函数图象的对称性与单位圆的对称性对应起来",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 123,
+    "quote": "探索正弦、余弦函数的对称性"
+   }
+  },
+  {
+   "id": "c52",
+   "type": "C",
+   "source": "g_jox",
+   "target": "s_dwy",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把正弦、余弦函数的对称性概括为奇偶性",
+   "kind": "inf"
+  },
+  {
+   "id": "c53",
+   "type": "C",
+   "source": "g_tjgx",
+   "target": "s_dwy",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能由单位圆上点的坐标推出平方关系",
+   "kind": "inf"
+  },
+  {
+   "id": "c54",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_tcjl",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能经历确定变量、探寻关系、建立模型、计算系数、分析结论的全过程",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 124,
+    "quote": "形成和发展数学建模素养"
+   }
+  },
+  {
+   "id": "c55",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_tcjl",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能解释模型中各系数的现实意义",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 124,
+    "quote": "理解数学模型中系数的意义"
+   }
+  },
+  {
+   "id": "c56",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_tcjl",
+   "strand": "dat",
+   "literacy": "数据分析",
+   "stage": "高中",
+   "perf": "能用实测数据估计模型中的系数并检验拟合效果",
+   "kind": "inf"
+  },
+  {
+   "id": "c57",
+   "type": "C",
+   "source": "c_ecbds",
+   "target": "s_tcjl",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能认出制动距离与车速之间的二次函数关系",
+   "kind": "inf"
+  },
+  {
+   "id": "c58",
+   "type": "C",
+   "source": "g_zzcy",
+   "target": "s_zsbz",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能用“指数爆炸”解释微小增长率长期累积的结果",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 127,
+    "quote": "体会幂函数、指数函数、对数函数增长速度的差异"
+   }
+  },
+  {
+   "id": "c59",
+   "type": "C",
+   "source": "g_zsm",
+   "target": "s_zsbz",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能借助计算工具估算幂的大小并作比较",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 128,
+    "quote": "使用工具进行计算"
+   }
+  },
+  {
+   "id": "c60",
+   "type": "C",
+   "source": "g_zshs",
+   "target": "s_zsbz",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能由底数大于 1 或小于 1 直观判断幂随指数变化的方向",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 128,
+    "quote": "建立对指数函数变化的直观认识"
+   }
+  },
+  {
+   "id": "c61",
+   "type": "C",
+   "source": "g_fd",
+   "target": "s_jtdj",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用分段函数表示阶梯电价下电费与用电量的关系",
+   "kind": "inf"
+  },
+  {
+   "id": "c62",
+   "type": "C",
+   "source": "g_fd",
+   "target": "s_jtdj",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能分段计算给定用电量的电费",
+   "kind": "inf"
+  },
+  {
+   "id": "c63",
+   "type": "C",
+   "source": "c_rjsj",
+   "target": "s_cg",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能把测量高度的问题转化为解直角三角形",
+   "kind": "inf"
+  },
+  {
+   "id": "c64",
+   "type": "C",
+   "source": "c_rjsj",
+   "target": "s_cg",
+   "strand": "ope",
+   "literacy": "运算能力",
+   "stage": "初中",
+   "perf": "能选用合适的三角函数关系式计算高度",
+   "kind": "inf"
+  },
+  {
+   "id": "c65",
+   "type": "C",
+   "source": "c_rjsj",
+   "target": "s_cg",
+   "strand": "app",
+   "literacy": "应用意识",
+   "stage": "初中",
+   "perf": "能设计可实施的测量方案并评估误差",
+   "kind": "inf"
+  },
+  {
+   "id": "c66",
+   "type": "C",
+   "source": "g_bsf",
+   "target": "s_wf",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把往返过程抽象为速度函数与路程函数并画出示意图",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 153,
+    "quote": "说明数学抽象素养的表现和水平"
+   }
+  },
+  {
+   "id": "c67",
+   "type": "C",
+   "source": "g_fd",
+   "target": "s_wf",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能用分段的图象整体反映跑、停、走三个阶段",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 153,
+    "quote": "在实际情境中能够用图象揭示函数性质"
+   }
+  },
+  {
+   "id": "c68",
+   "type": "C",
+   "source": "c_txfx",
+   "target": "s_wf",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能读懂分段的路程—时间图象中每一段的含义",
+   "kind": "inf"
+  },
+  {
+   "id": "c69",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_xh",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能从脚长与鞋号的对应表中寻找变化规律并建立函数模型",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 161,
+    "quote": "说明数学建模素养的表现和水平"
+   }
+  },
+  {
+   "id": "c70",
+   "type": "C",
+   "source": "c_ycbds",
+   "target": "s_xh",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能由对应表判断一次函数关系并确定表达式",
+   "kind": "inf"
+  },
+  {
+   "id": "c71",
+   "type": "C",
+   "source": "g_dc",
+   "target": "s_xh",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能发现鞋号随脚长等间隔变化的等差特征",
+   "kind": "inf"
+  },
+  {
+   "id": "c72",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_mb",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能依据生物学假设构建体重与脉搏率的比例模型并用数据检验",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 164,
+    "quote": "数学建模素养水平二、水平三的表现"
+   }
+  },
+  {
+   "id": "c73",
+   "type": "C",
+   "source": "g_mhs",
+   "target": "s_mb",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把若干“成正比”的假设复合为幂函数关系",
+   "kind": "inf"
+  },
+  {
+   "id": "c74",
+   "type": "C",
+   "source": "g_ds",
+   "target": "s_mb",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能通过取对数把幂函数关系化为线性关系来检验",
+   "kind": "inf"
+  },
+  {
+   "id": "c75",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_mb",
+   "strand": "dat",
+   "literacy": "数据分析",
+   "stage": "高中",
+   "perf": "能用散点数据判断模型是否合理",
+   "kind": "inf"
+  },
+  {
+   "id": "c76",
+   "type": "C",
+   "source": "g_eff",
+   "target": "s_nd",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能设计并执行二分法的迭代程序求近似解",
+   "kind": "std",
+   "src": {
+    "doc": "GZ",
+    "page": 175,
+    "quote": "说明数学运算素养水平三的表现"
+   }
+  },
+  {
+   "id": "c77",
+   "type": "C",
+   "source": "g_dsjh",
+   "target": "s_nd",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能用切线与 x 轴的交点解释牛顿切线法的每一步",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 176,
+    "quote": "…处作抛物线的切线交…"
+   }
+  },
+  {
+   "id": "c78",
+   "type": "C",
+   "source": "g_ld",
+   "target": "s_nd",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能依据零点存在定理说明近似解所在的区间",
+   "kind": "inf"
+  },
+  {
+   "id": "c79",
+   "type": "C",
+   "source": "g_dsys",
+   "target": "s_nd",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能求出切线方程并写出迭代公式",
+   "kind": "inf"
+  },
+  {
+   "id": "c80",
+   "type": "C",
+   "source": "g_db",
+   "target": "s_dk",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用等比数列刻画按期计息的还款过程",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 48,
+    "quote": "如购房贷款、放射性物质的衰变、人口增长等"
+   }
+  },
+  {
+   "id": "c81",
+   "type": "C",
+   "source": "g_dc",
+   "target": "s_dk",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用等差数列刻画等额本金还款的逐期变化",
+   "kind": "inf"
+  },
+  {
+   "id": "c82",
+   "type": "C",
+   "source": "g_qnh",
+   "target": "s_dk",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能用前 n 项和公式计算等额还款的每期金额",
+   "kind": "inf"
+  },
+  {
+   "id": "c83",
+   "type": "C",
+   "source": "g_db",
+   "target": "s_sb",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用等比数列表示每经过一个周期后的剩余量",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 48,
+    "quote": "如购房贷款、放射性物质的衰变、人口增长等"
+   }
+  },
+  {
+   "id": "c84",
+   "type": "C",
+   "source": "g_zshs",
+   "target": "s_sb",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能由半衰期确定指数函数模型的底数",
+   "kind": "inf"
+  },
+  {
+   "id": "c85",
+   "type": "C",
+   "source": "g_ds",
+   "target": "s_sb",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能用对数求衰变到给定比例所需的时间",
+   "kind": "inf"
+  },
+  {
+   "id": "c86",
+   "type": "C",
+   "source": "g_db",
+   "target": "s_rk",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用等比数列表示按固定增长率变化的逐年人口",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 48,
+    "quote": "如购房贷款、放射性物质的衰变、人口增长等"
+   }
+  },
+  {
+   "id": "c87",
+   "type": "C",
+   "source": "g_zshs",
+   "target": "s_rk",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把“每年按固定比率增长”抽象为指数函数",
+   "kind": "inf"
+  },
+  {
+   "id": "c88",
+   "type": "C",
+   "source": "g_zzcy",
+   "target": "s_rk",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能比较线性增长与指数增长两种假设下预测结果的差异",
+   "kind": "inf"
+  },
+  {
+   "id": "c89",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_rk",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能根据数据特征在多种函数模型中作出选择并说明理由",
+   "kind": "inf"
+  },
+  {
+   "id": "c90",
+   "type": "C",
+   "source": "g_dsgn",
+   "target": "s_ssbh",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能从平均速度逼近瞬时速度的过程中抽象出导数概念",
+   "kind": "link",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "quote": "经历由平均变化率过渡到瞬时变化率的过程"
+   }
+  },
+  {
+   "id": "c91",
+   "type": "C",
+   "source": "g_dsjh",
+   "target": "s_ssbh",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能把瞬时变化率与图象上切线的斜率对应起来",
+   "kind": "inf"
+  },
+  {
+   "id": "c92",
+   "type": "C",
+   "source": "g_dsys",
+   "target": "s_ssbh",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能对位移函数求导得到速度，再求导得到加速度",
+   "kind": "inf"
+  },
+  {
+   "id": "c93",
+   "type": "C",
+   "source": "c_eczz",
+   "target": "s_lr",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能把利润最大问题转化为二次函数的最值问题",
+   "kind": "inf"
+  },
+  {
+   "id": "c94",
+   "type": "C",
+   "source": "c_ecbds",
+   "target": "s_lr",
+   "strand": "abs",
+   "literacy": "抽象能力",
+   "stage": "初中",
+   "perf": "能从单价与销量的变化关系中列出利润的二次函数表达式",
+   "kind": "inf"
+  },
+  {
+   "id": "c95",
+   "type": "C",
+   "source": "c_qzfw",
+   "target": "s_lr",
+   "strand": "app",
+   "literacy": "应用意识",
+   "stage": "初中",
+   "perf": "能根据定价的现实限制确定自变量范围并解释结果",
+   "kind": "inf"
+  },
+  {
+   "id": "c96",
+   "type": "C",
+   "source": "g_dsjz",
+   "target": "s_lr",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能对三次利润函数用导数求最大利润",
+   "kind": "inf"
+  },
+  {
+   "id": "c97",
+   "type": "C",
+   "source": "c_ectx",
+   "target": "s_pwx",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能把运动轨迹与抛物线的开口、顶点、对称轴对应起来",
+   "kind": "inf"
+  },
+  {
+   "id": "c98",
+   "type": "C",
+   "source": "c_ecbds",
+   "target": "s_pwx",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能建立坐标系并用已知点确定轨迹的表达式",
+   "kind": "inf"
+  },
+  {
+   "id": "c99",
+   "type": "C",
+   "source": "c_zbx",
+   "target": "s_pwx",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能选择合适的原点和坐标轴使表达式简洁",
+   "kind": "inf"
+  },
+  {
+   "id": "c100",
+   "type": "C",
+   "source": "c_ecfc",
+   "target": "s_pwx",
+   "strand": "rea",
+   "literacy": "推理能力",
+   "stage": "初中",
+   "perf": "能说明轨迹与地面的交点对应方程的根",
+   "kind": "inf"
+  },
+  {
+   "id": "c101",
+   "type": "C",
+   "source": "c_fc2",
+   "target": "s_pwx",
+   "strand": "ope",
+   "literacy": "运算能力",
+   "stage": "初中",
+   "perf": "能解一元二次方程求出落地点的位置",
+   "kind": "inf"
+  },
+  {
+   "id": "c102",
+   "type": "C",
+   "source": "g_ecbds",
+   "target": "s_pwx",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能把“高度超过某值的时间段”转化为一元二次不等式",
+   "kind": "inf"
+  },
+  {
+   "id": "c103",
+   "type": "C",
+   "source": "c_fblbds",
+   "target": "s_gg",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能识别乘积为定值的两个量并用反比例函数表示",
+   "kind": "inf"
+  },
+  {
+   "id": "c104",
+   "type": "C",
+   "source": "c_fbltx",
+   "target": "s_gg",
+   "strand": "rea",
+   "literacy": "推理能力",
+   "stage": "初中",
+   "perf": "能依据图象所在象限与增减性推断量的变化范围",
+   "kind": "inf"
+  },
+  {
+   "id": "c105",
+   "type": "C",
+   "source": "c_ycbds",
+   "target": "s_fa",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能分别写出两种收费方案的一次函数表达式",
+   "kind": "inf"
+  },
+  {
+   "id": "c106",
+   "type": "C",
+   "source": "c_yctx",
+   "target": "s_fa",
+   "strand": "int",
+   "literacy": "几何直观",
+   "stage": "初中",
+   "perf": "能在同一坐标系中画出两种方案的图象并比较高低",
+   "kind": "inf"
+  },
+  {
+   "id": "c107",
+   "type": "C",
+   "source": "c_ycfc",
+   "target": "s_fa",
+   "strand": "rea",
+   "literacy": "推理能力",
+   "stage": "初中",
+   "perf": "能由交点坐标推断何时两种方案费用相同",
+   "kind": "inf"
+  },
+  {
+   "id": "c108",
+   "type": "C",
+   "source": "c_fc1",
+   "target": "s_fa",
+   "strand": "ope",
+   "literacy": "运算能力",
+   "stage": "初中",
+   "perf": "能解方程求出两种方案费用相等的临界值",
+   "kind": "inf"
+  },
+  {
+   "id": "c109",
+   "type": "C",
+   "source": "c_bds",
+   "target": "s_fa",
+   "strand": "mod",
+   "literacy": "模型观念",
+   "stage": "初中",
+   "perf": "能列不等式判断在什么条件下某种方案更省",
+   "kind": "inf"
+  },
+  {
+   "id": "c110",
+   "type": "C",
+   "source": "g_fd",
+   "target": "s_fa",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能把含起步价的收费方案写成分段函数",
+   "kind": "inf"
+  },
+  {
+   "id": "c111",
+   "type": "C",
+   "source": "g_asin",
+   "target": "s_mtl",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能建立座舱高度关于时间的正弦型函数",
+   "kind": "inf"
+  },
+  {
+   "id": "c112",
+   "type": "C",
+   "source": "g_sjdy",
+   "target": "s_mtl",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能借助圆周上点的位置理解高度的周期变化",
+   "kind": "inf"
+  },
+  {
+   "id": "c113",
+   "type": "C",
+   "source": "g_hd",
+   "target": "s_mtl",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能把转速换算为角速度并确定 ω",
+   "kind": "inf"
+  },
+  {
+   "id": "c114",
+   "type": "C",
+   "source": "g_dshs",
+   "target": "s_zj",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用对数函数表示能量与震级的关系",
+   "kind": "inf"
+  },
+  {
+   "id": "c115",
+   "type": "C",
+   "source": "g_ds",
+   "target": "s_zj",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能用对数运算比较两次地震的能量倍数",
+   "kind": "inf"
+  },
+  {
+   "id": "c116",
+   "type": "C",
+   "source": "g_fhs",
+   "target": "s_zj",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能在指数式与对数式之间互化并解释含义",
+   "kind": "inf"
+  },
+  {
+   "id": "c117",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_cs",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能用实测数据在指数型等备选模型中选择并求出参数",
+   "kind": "inf"
+  },
+  {
+   "id": "c118",
+   "type": "C",
+   "source": "g_zshs",
+   "target": "s_cs",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把温差按固定比例衰减抽象为指数函数",
+   "kind": "inf"
+  },
+  {
+   "id": "c119",
+   "type": "C",
+   "source": "g_mx",
+   "target": "s_cs",
+   "strand": "dat",
+   "literacy": "数据分析",
+   "stage": "高中",
+   "perf": "能设计测量方案并比较不同模型的拟合优劣",
+   "kind": "inf"
+  },
+  {
+   "id": "c120",
+   "type": "C",
+   "source": "g_zshs",
+   "target": "s_xb",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能由逐次翻倍的过程抽象出指数函数",
+   "kind": "inf"
+  },
+  {
+   "id": "c121",
+   "type": "C",
+   "source": "g_db",
+   "target": "s_xb",
+   "strand": "abs",
+   "literacy": "数学抽象",
+   "stage": "高中",
+   "perf": "能把分裂次数与细胞个数的关系看作等比数列",
+   "kind": "inf"
+  },
+  {
+   "id": "c122",
+   "type": "C",
+   "source": "g_dsjz",
+   "target": "s_rq",
+   "strand": "mod",
+   "literacy": "数学建模",
+   "stage": "高中",
+   "perf": "能把用料最省问题转化为求函数的最小值",
+   "kind": "inf"
+  },
+  {
+   "id": "c123",
+   "type": "C",
+   "source": "g_dsjz",
+   "target": "s_rq",
+   "strand": "ope",
+   "literacy": "数学运算",
+   "stage": "高中",
+   "perf": "能求导、解方程并检验极值点",
+   "kind": "inf"
+  },
+  {
+   "id": "c124",
+   "type": "C",
+   "source": "g_dyy",
+   "target": "s_rq",
+   "strand": "rea",
+   "literacy": "逻辑推理",
+   "stage": "高中",
+   "perf": "能根据实际约束确定定义域并说明最值的存在",
+   "kind": "inf"
+  },
+  {
+   "id": "c125",
+   "type": "C",
+   "source": "g_dsdd",
+   "target": "s_rq",
+   "strand": "int",
+   "literacy": "直观想象",
+   "stage": "高中",
+   "perf": "能借助导数的符号画出函数的大致图象",
+   "kind": "inf"
+  }
+ ],
+ "groups": [
+  {
+   "id": "h_c",
+   "name": "初中",
+   "level": "stage",
+   "parent": null,
+   "stage": "初中"
+  },
+  {
+   "id": "h_c1",
+   "name": "数与代数",
+   "level": "area",
+   "parent": "h_c",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 61,
+    "mark": "数与代数"
+   }
+  },
+  {
+   "id": "h_c1u1",
+   "name": "数与式",
+   "level": "unit",
+   "parent": "h_c1",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 61,
+    "mark": "数与式"
+   }
+  },
+  {
+   "id": "h_c1u1s1",
+   "name": "代数式",
+   "level": "sec",
+   "parent": "h_c1u1",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 62,
+    "mark": "代数式"
+   }
+  },
+  {
+   "id": "h_c1u2",
+   "name": "方程与不等式",
+   "level": "unit",
+   "parent": "h_c1",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 63,
+    "mark": "方程与不等式"
+   }
+  },
+  {
+   "id": "h_c1u2s1",
+   "name": "方程与方程组",
+   "level": "sec",
+   "parent": "h_c1u2",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 63,
+    "mark": "方程与方程组"
+   }
+  },
+  {
+   "id": "h_c1u2s2",
+   "name": "不等式与不等式组",
+   "level": "sec",
+   "parent": "h_c1u2",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 63,
+    "mark": "不等式与不等式组"
+   }
+  },
+  {
+   "id": "h_c1u3",
+   "name": "函数",
+   "level": "unit",
+   "parent": "h_c1",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "mark": "函数"
+   }
+  },
+  {
+   "id": "h_c1u3s1",
+   "name": "函数的概念",
+   "level": "sec",
+   "parent": "h_c1u3",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "mark": "函数的概念"
+   }
+  },
+  {
+   "id": "h_c1u3s2",
+   "name": "一次函数",
+   "level": "sec",
+   "parent": "h_c1u3",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "mark": "一次函数"
+   }
+  },
+  {
+   "id": "h_c1u3s3",
+   "name": "二次函数",
+   "level": "sec",
+   "parent": "h_c1u3",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "mark": "二次函数"
+   }
+  },
+  {
+   "id": "h_c1u3s4",
+   "name": "反比例函数",
+   "level": "sec",
+   "parent": "h_c1u3",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 64,
+    "mark": "反比例函数"
+   }
+  },
+  {
+   "id": "h_c2",
+   "name": "图形与几何",
+   "level": "area",
+   "parent": "h_c",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 69,
+    "mark": "图形与几何"
+   }
+  },
+  {
+   "id": "h_c2u1",
+   "name": "图形的变化",
+   "level": "unit",
+   "parent": "h_c2",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 75,
+    "mark": "图形的变化"
+   }
+  },
+  {
+   "id": "h_c2u1s1",
+   "name": "图形的相似",
+   "level": "sec",
+   "parent": "h_c2u1",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 76,
+    "mark": "图形的相似"
+   }
+  },
+  {
+   "id": "h_c2u2",
+   "name": "图形与坐标",
+   "level": "unit",
+   "parent": "h_c2",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 77,
+    "mark": "图形与坐标"
+   }
+  },
+  {
+   "id": "h_c2u2s1",
+   "name": "图形的位置与坐标",
+   "level": "sec",
+   "parent": "h_c2u2",
+   "stage": "初中",
+   "src": {
+    "doc": "YW",
+    "page": 77,
+    "mark": "图形的位置与坐标"
+   }
+  },
+  {
+   "id": "h_g",
+   "name": "高中",
+   "level": "stage",
+   "parent": null,
+   "stage": "高中"
+  },
+  {
+   "id": "h_g1",
+   "name": "必修 · 预备知识",
+   "level": "area",
+   "parent": "h_g",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 22,
+    "mark": "主题一预备知识"
+   }
+  },
+  {
+   "id": "h_g1u1",
+   "name": "集合",
+   "level": "unit",
+   "parent": "h_g1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 23,
+    "mark": "集合"
+   }
+  },
+  {
+   "id": "h_g1u1s1",
+   "name": "集合的概念与表示",
+   "level": "sec",
+   "parent": "h_g1u1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 23,
+    "mark": "集合的概念与表示"
+   }
+  },
+  {
+   "id": "h_g1u2",
+   "name": "从函数观点看一元二次方程和一元二次不等式",
+   "level": "unit",
+   "parent": "h_g1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "mark": "从函数观点看一元二次方程和一元二次不等式"
+   }
+  },
+  {
+   "id": "h_g1u2s1",
+   "name": "从函数观点看一元二次方程",
+   "level": "sec",
+   "parent": "h_g1u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "mark": "从函数观点看一元二次方程"
+   }
+  },
+  {
+   "id": "h_g1u2s2",
+   "name": "从函数观点看一元二次不等式",
+   "level": "sec",
+   "parent": "h_g1u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 25,
+    "mark": "从函数观点看一元二次不等式"
+   }
+  },
+  {
+   "id": "h_g2",
+   "name": "必修 · 函数",
+   "level": "area",
+   "parent": "h_g",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 26,
+    "mark": "主题二函数"
+   }
+  },
+  {
+   "id": "h_g2u1",
+   "name": "函数概念与性质",
+   "level": "unit",
+   "parent": "h_g2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "mark": "函数概念与性质"
+   }
+  },
+  {
+   "id": "h_g2u1s1",
+   "name": "函数概念",
+   "level": "sec",
+   "parent": "h_g2u1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "mark": "函数概念"
+   }
+  },
+  {
+   "id": "h_g2u1s2",
+   "name": "函数性质",
+   "level": "sec",
+   "parent": "h_g2u1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 27,
+    "mark": "函数性质"
+   }
+  },
+  {
+   "id": "h_g2u2",
+   "name": "幂函数、指数函数、对数函数",
+   "level": "unit",
+   "parent": "h_g2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "mark": "幂函数、指数函数、对数函数"
+   }
+  },
+  {
+   "id": "h_g2u2s1",
+   "name": "幂函数",
+   "level": "sec",
+   "parent": "h_g2u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "mark": "幂函数"
+   }
+  },
+  {
+   "id": "h_g2u2s2",
+   "name": "指数函数",
+   "level": "sec",
+   "parent": "h_g2u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "mark": "指数函数"
+   }
+  },
+  {
+   "id": "h_g2u2s3",
+   "name": "对数函数",
+   "level": "sec",
+   "parent": "h_g2u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 28,
+    "mark": "对数函数"
+   }
+  },
+  {
+   "id": "h_g2u3",
+   "name": "三角函数",
+   "level": "unit",
+   "parent": "h_g2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "mark": "三角函数"
+   }
+  },
+  {
+   "id": "h_g2u3s1",
+   "name": "角与弧度",
+   "level": "sec",
+   "parent": "h_g2u3",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "mark": "角与弧度"
+   }
+  },
+  {
+   "id": "h_g2u3s2",
+   "name": "三角函数概念和性质",
+   "level": "sec",
+   "parent": "h_g2u3",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 29,
+    "mark": "三角函数概念和性质"
+   }
+  },
+  {
+   "id": "h_g2u3s3",
+   "name": "同角三角函数的基本关系式",
+   "level": "sec",
+   "parent": "h_g2u3",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "mark": "同角三角函数的基本关系式"
+   }
+  },
+  {
+   "id": "h_g2u3s4",
+   "name": "三角恒等变换",
+   "level": "sec",
+   "parent": "h_g2u3",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "mark": "三角恒等变换"
+   }
+  },
+  {
+   "id": "h_g2u4",
+   "name": "函数应用",
+   "level": "unit",
+   "parent": "h_g2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "mark": "函数应用"
+   }
+  },
+  {
+   "id": "h_g2u4s1",
+   "name": "二分法与求方程近似解",
+   "level": "sec",
+   "parent": "h_g2u4",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 30,
+    "mark": "二分法与求方程近似解"
+   }
+  },
+  {
+   "id": "h_g2u4s2",
+   "name": "函数与数学模型",
+   "level": "sec",
+   "parent": "h_g2u4",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 31,
+    "mark": "函数与数学模型"
+   }
+  },
+  {
+   "id": "h_g3",
+   "name": "选择性必修 · 函数",
+   "level": "area",
+   "parent": "h_g",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 45,
+    "mark": "主题一函数"
+   }
+  },
+  {
+   "id": "h_g3u1",
+   "name": "数列",
+   "level": "unit",
+   "parent": "h_g3",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "mark": "数列"
+   }
+  },
+  {
+   "id": "h_g3u1s1",
+   "name": "数列概念",
+   "level": "sec",
+   "parent": "h_g3u1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "mark": "数列概念"
+   }
+  },
+  {
+   "id": "h_g3u1s2",
+   "name": "等差数列",
+   "level": "sec",
+   "parent": "h_g3u1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "mark": "等差数列"
+   }
+  },
+  {
+   "id": "h_g3u1s3",
+   "name": "等比数列",
+   "level": "sec",
+   "parent": "h_g3u1",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 46,
+    "mark": "等比数列"
+   }
+  },
+  {
+   "id": "h_g3u2",
+   "name": "一元函数导数及其应用",
+   "level": "unit",
+   "parent": "h_g3",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "mark": "一元函数导数及其应用"
+   }
+  },
+  {
+   "id": "h_g3u2s1",
+   "name": "导数概念及其意义",
+   "level": "sec",
+   "parent": "h_g3u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "mark": "导数概念及其意义"
+   }
+  },
+  {
+   "id": "h_g3u2s2",
+   "name": "导数运算",
+   "level": "sec",
+   "parent": "h_g3u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "mark": "导数运算"
+   }
+  },
+  {
+   "id": "h_g3u2s3",
+   "name": "导数在研究函数中的应用",
+   "level": "sec",
+   "parent": "h_g3u2",
+   "stage": "高中",
+   "src": {
+    "doc": "GZ",
+    "page": 47,
+    "mark": "导数在研究函数中的应用"
+   }
+  }
+ ]
+}

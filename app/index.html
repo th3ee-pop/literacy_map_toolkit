@@ -1,0 +1,1803 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>数学素养图谱</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f5f3ec; --surface:#fcfbf7; --raised:#ffffff; --ink:#1b1a18; --ink2:#55534d; --ink3:#8b8880; --rule:#dcd8cc; --hover:#ece9df;
+  --k1:#8fa7c2; --k2:#46688e; --sn:#74a383; --sn-bg:#e4efe3;
+  --s-abs:#2a78d6; --s-int:#1baf7a; --s-inn:#e34948; --s-ope:#eb6834; --s-rea:#6250d6; --s-mod:#e87ba4; --s-dat:#eda100; --s-app:#008300;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark;
+    --bg:#141413; --surface:#1b1b19; --raised:#232321; --ink:#f0efea; --ink2:#c3c2b7; --ink3:#8e8c83; --rule:#35342f; --hover:#2a2a27;
+    --k1:#56708c; --k2:#a9c2dc; --sn:#5f9370; --sn-bg:#1e2c24;
+    --s-abs:#3987e5; --s-int:#199e70; --s-inn:#e66767; --s-ope:#d95926; --s-rea:#9085e9; --s-mod:#d55181; --s-dat:#c98500; --s-app:#0ca30c; }
+}
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#141413; --surface:#1b1b19; --raised:#232321; --ink:#f0efea; --ink2:#c3c2b7; --ink3:#8e8c83; --rule:#35342f; --hover:#2a2a27;
+  --k1:#56708c; --k2:#a9c2dc; --sn:#5f9370; --sn-bg:#1e2c24;
+  --s-abs:#3987e5; --s-int:#199e70; --s-inn:#e66767; --s-ope:#d95926; --s-rea:#9085e9; --s-mod:#d55181; --s-dat:#c98500; --s-app:#0ca30c; }
+/* 第二套节点配色：灰度（知识点和情境都不带色相，颜色只留给素养线） */
+:root[data-palette="mono"]{ --k1:#aaa69a; --k2:#3d3b36; --sn:#8b8880; --sn-bg:#fcfbf7; }
+@media (prefers-color-scheme: dark){
+  :root[data-palette="mono"]:not([data-theme="light"]){ --k1:#77756d; --k2:#e4e2d8; --sn:#8e8c83; --sn-bg:#1b1b19; }
+}
+:root[data-palette="mono"][data-theme="dark"]{ --k1:#77756d; --k2:#e4e2d8; --sn:#8e8c83; --sn-bg:#1b1b19; }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+
+/* 顶栏 */
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule);background:var(--surface)}
+.top h1{font:600 19px/1.2 var(--serif);margin:0;letter-spacing:.02em;white-space:nowrap}
+.top h1 small{font:400 12px var(--sans);color:var(--ink3);margin-left:10px;letter-spacing:0}
+.stats{color:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats b{font-weight:600;color:var(--ink)}
+.looks{display:flex;gap:8px;align-items:center;margin-left:auto}
+.looks .seg button{padding:3px 9px;font-size:12.5px}
+.looks .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:0}
+.search{position:relative;flex:0 1 280px;min-width:180px}
+.search input{width:100%;padding:7px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);outline:none}
+.search input:focus{border-color:var(--ink2)}
+.hits{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:340px;overflow:auto;background:var(--raised);border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:4px}
+.hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:4px;line-height:1.4}
+.hits button:hover,.hits button:focus{background:var(--hover);outline:none}
+.hits i{font-style:normal;color:var(--ink3);font-size:12px;margin-right:6px}
+.hits .none{padding:8px;color:var(--ink3)}
+
+/* 三栏 */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+@media (max-width:1240px){.main{grid-template-columns:226px minmax(0,1fr) 320px}}
+.side{overflow:auto;border-right:1px solid var(--rule);padding:14px 14px 20px max(16px,env(safe-area-inset-left,0px))}
+.right{display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--rule);background:var(--surface)}
+.detail{flex:1;min-height:0;overflow:auto;padding:14px max(18px,env(safe-area-inset-right,0px)) 28px 18px}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+#cy,#list,#g3wrap,#g3,#g3labels{position:absolute;inset:0}
+#g3wrap{overflow:hidden}
+#g3 canvas{display:block}
+#g3labels{pointer-events:none}
+#list{overflow:auto;padding:52px 16px 20px;background:var(--bg)}
+
+/* 筛选 */
+.side summary{display:none}
+#sideTabs{display:flex;margin-bottom:16px}
+#sideTabs button{flex:1}
+.side[data-tab="filters"] #treebox,.side[data-tab="treebox"] #filters{display:none}
+#treebox .grp{margin-top:0!important}
+.grp{margin-bottom:18px}
+.grp h2{font:600 12px var(--sans);color:var(--ink3);letter-spacing:.08em;margin:0 0 8px}
+.grp h3{font:400 11.5px var(--sans);color:var(--ink3);margin:10px 0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;line-height:1.5}
+.chip:hover{border-color:var(--ink3)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip:disabled{opacity:.4;cursor:default}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--ink3));flex:none}
+.chip .n{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.7}
+.chip.plain{padding-left:10px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:4px 12px;font-size:13px;border-left:1px solid var(--rule)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button:disabled{opacity:.4;cursor:default}
+.check{display:flex;align-items:center;gap:8px;font-size:13px}
+.link{border:0;background:none;padding:0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:12.5px}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;margin:6px 0 0}
+
+/* 知识层级树 */
+.tree{font-size:13px;line-height:1.45;margin-top:8px}
+.trow{display:flex;align-items:baseline;gap:2px;border-radius:4px}
+.trow:hover{background:var(--hover)}
+.trow.sel{background:var(--hover);box-shadow:inset 2px 0 0 var(--ink)}
+.trow.off .tn{color:var(--ink3)}
+.trow button{border:0;background:none;padding:2px 0}
+.trow .tc{flex:none;width:18px;color:var(--ink3);text-align:center}
+.trow .tn{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.trow.lv-stage .tn,.trow.lv-area .tn{font-weight:600}
+.trow .n{flex:none;font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;padding:0 2px}
+.trow .fold{flex:none;font-size:11px;color:var(--ink3);padding:2px 5px;border-radius:3px;white-space:nowrap}
+.trow .fold:hover{color:var(--ink);text-decoration:underline}
+.trow .fold.on{color:var(--bg);background:var(--ink2)}
+.trow .kdot{flex:none;width:18px;text-align:center;color:var(--k2);font-size:9px}
+
+/* 画布浮层 */
+.modebar{position:absolute;z-index:6000;top:48px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.modebar>span{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 8px 3px 10px;border-radius:6px;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button{border:0;background:none;color:inherit;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.modebar .warn{background:var(--surface);color:var(--ink2);border:1px solid var(--ink3)}
+.float{position:absolute;z-index:6000;display:flex;gap:8px;align-items:center}
+.float.tl{top:12px;left:12px}
+.float.tr{top:12px;right:12px}
+.float .seg,.float .btn{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.btn{border:1px solid var(--rule);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:13px}
+.btn:hover{border-color:var(--ink3)}
+.btn:disabled{opacity:.5;cursor:default}
+.legend{position:absolute;z-index:6000;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--ink2);background:color-mix(in srgb,var(--bg) 86%,transparent);padding:5px 8px;border-radius:6px;max-width:calc(100% - 24px);pointer-events:none}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend svg{flex:none}
+.legend .ball{width:10px;height:10px;border-radius:50%;flex:none}
+.legend .hint{color:var(--ink3);white-space:normal}
+.tip{position:absolute;z-index:6500;pointer-events:none;max-width:280px;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.tip b{font-weight:600}
+.empty{position:absolute;z-index:5500;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink3);pointer-events:none;text-align:center;padding:20px}
+
+/* 三维视图里的文字标签：用 HTML 叠在画布上，随节点的投影位置移动 */
+.l3{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.l3>span{position:absolute;display:block;white-space:nowrap;line-height:1.3;font-size:12.5px}
+.l3.k>span{transform:translate(-50%,0);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg),0 0 2px var(--bg)}
+.l3.s>span{transform:translate(-50%,-50%);padding:3px 8px;border:1.3px solid var(--sn);border-radius:7px;background:var(--sn-bg);pointer-events:auto;cursor:pointer}
+.l3.g>span{font-weight:600}
+.l3.k.g>span::before{content:"▸ ";color:var(--ink3);font-weight:400}
+.l3.s.g>span{border-style:double;border-width:4px}
+.l3.s.inf>span{border-style:dashed}
+.l3.s>span:hover{border-color:var(--ink)}
+.l3.e>span{transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;font-size:11px;padding:0 6px;border-radius:9px;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.l3.e>span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.l3.a>span{transform:translate(0,-50%);font-weight:600;font-size:12px;color:var(--ink3);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg)}
+.l3.dim{opacity:.14}
+.l3.sel>span{font-weight:700}
+.l3.s.sel>span{border-color:var(--ink);border-width:2.2px}
+
+/* 清单 */
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--surface);border:1px solid var(--rule)}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:12px;color:var(--ink3);position:sticky;top:-52px;background:var(--surface)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--hover)}
+tbody tr.on{background:var(--hover);box-shadow:inset 3px 0 0 var(--ink)}
+td.nw{white-space:nowrap}
+
+/* 右栏：详情 / AI 解读 */
+.tabs{flex:none;display:flex;gap:2px;padding:0 max(12px,env(safe-area-inset-right,0px)) 0 12px;border-bottom:1px solid var(--rule)}
+.tabs button{border:0;background:none;padding:9px 8px 7px;font-size:13px;color:var(--ink3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.dbar{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.detail h2{font:600 20px/1.35 var(--serif);margin:2px 0 4px}
+.kicker{font-size:12px;color:var(--ink3);letter-spacing:.04em}
+.desc{color:var(--ink2);margin:6px 0 0}
+.sec{margin-top:20px}
+.sec>h3{font:600 12px var(--sans);letter-spacing:.08em;color:var(--ink3);margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid var(--rule)}
+.quote{margin:0;padding:8px 12px;border-left:3px solid var(--rule);background:var(--bg);font-family:var(--serif);font-size:14px;line-height:1.7}
+.cite{font-size:12px;color:var(--ink3);margin-top:4px}
+.tag{display:inline-block;font-size:11px;line-height:1.5;padding:0 6px;border-radius:3px;border:1px solid var(--ink3);color:var(--ink2);white-space:nowrap;vertical-align:1px}
+.tag.std{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tag.inf{border-style:dashed}
+.lit{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.lit::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.go{border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:3px}
+.go:hover{text-decoration-color:var(--ink)}
+a.go{color:inherit;cursor:pointer}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{padding:7px 0;border-bottom:1px dashed var(--rule)}
+ul.items li:last-child{border-bottom:0}
+.perf{display:block;margin-top:1px}
+.meta{font-size:12px;color:var(--ink3)}
+.idea{margin:0 0 10px;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--raised)}
+.idea b{display:block;font-size:12.5px;margin-bottom:2px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;align-items:center;font-size:13px}
+.bars .bar{height:10px;border-radius:0 3px 3px 0;background:var(--c);min-width:2px}
+.bars .v{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:12px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.crumb{font-size:12px;color:var(--ink3);line-height:1.7;margin:2px 0 6px}
+.crumb .go{color:var(--ink2)}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--rule);margin-left:6px}
+.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps>li::before{content:"";position:absolute;left:-7px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--c,var(--ink3))}
+.steps>li.onmain::before{background:var(--c,var(--ink3))}
+.steps .lv{font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+.steps .kn{font-weight:600}
+.steps .pf{display:block;color:var(--ink2);margin-top:1px}
+.how{margin:0;padding-left:18px;color:var(--ink2)}
+.how li{margin-bottom:5px}
+
+.ai{flex:1;min-height:0;display:flex;flex-direction:column}
+.ainote{flex:none;margin:0;padding:8px max(18px,env(safe-area-inset-right,0px)) 8px 18px;font-size:12px;line-height:1.55;color:var(--ink2);background:var(--bg);border-bottom:1px solid var(--rule)}
+.aimsgs{flex:1;min-height:0;overflow:auto;padding:14px max(18px,env(safe-area-inset-right,0px)) 6px 18px}
+.aihint{color:var(--ink3);font-size:13px}
+.msg{margin:0 0 16px;overflow-wrap:anywhere}
+.msg.user{margin-left:32px;padding:7px 11px;border-radius:10px 10px 2px 10px;background:var(--hover);white-space:pre-wrap}
+.msg.bot p{margin:0 0 8px}
+.msg.bot ul,.msg.bot ol{margin:0 0 8px;padding-left:20px}
+.msg.bot li{margin-bottom:3px}
+.msg.bot .h{font-weight:600}
+.msg.bot .tw{overflow-x:auto;margin:0 0 8px}
+.msg.bot table{border-collapse:collapse;font-size:12.5px;min-width:100%}
+.msg.bot th,.msg.bot td{border:1px solid var(--rule);padding:4px 6px;text-align:left;vertical-align:top;min-width:64px}
+.msg.bot th{font-weight:600;background:var(--hover)}
+.step{font-size:12px;color:var(--ink3);line-height:1.7}
+.step::before{content:"› "}
+.err{margin:0 0 8px;padding:7px 10px;border:1px solid var(--ink3);border-radius:6px;font-size:12.5px;color:var(--ink2);white-space:pre-wrap}
+.cites{margin-top:4px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);padding:6px 10px}
+.cites summary{cursor:pointer;font-size:12.5px;color:var(--ink2)}
+.cites .quote{margin-top:5px;font-size:13px}
+.aictx{flex:none;padding:6px max(18px,env(safe-area-inset-right,0px)) 0 18px;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiquick{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:6px max(18px,env(safe-area-inset-right,0px)) 8px 18px}
+.aiform{flex:none;display:flex;gap:8px;align-items:flex-end;padding:0 max(18px,env(safe-area-inset-right,0px)) 6px 18px}
+.aiform textarea{flex:1;min-width:0;resize:none;height:62px;padding:7px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);outline:none;line-height:1.5}
+.aiform textarea:focus{border-color:var(--ink2)}
+.aiform .btn{padding:6px 12px;white-space:nowrap}
+.aifoot{flex:none;display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:0 max(18px,env(safe-area-inset-right,0px)) 12px 18px;font-size:12px;color:var(--ink3);line-height:1.55}
+.aifoot .link{white-space:nowrap;font-size:12px}
+.aifoot code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--bg);padding:0 4px;border-radius:3px}
+
+@media (max-width:900px){
+  html,body{height:auto}
+  .app{display:block;height:auto}
+  .main{display:block}
+  .top h1 small{display:none}
+  .search{flex:1 1 100%;margin-left:0}
+  .looks{margin-left:0}
+  #sideTabs{display:none}
+  .side[data-tab] #treebox,.side[data-tab] #filters{display:block}
+  #treebox{margin-top:10px}
+  .modebar{top:46px}
+  .side{border-right:0;border-bottom:1px solid var(--rule);padding-right:max(16px,env(safe-area-inset-right,0px));overflow:visible}
+  .side summary{display:block;font-weight:600;font-size:13px;cursor:pointer;padding:2px 0}
+  .side details[open] summary{margin-bottom:12px}
+  .stage{height:68vh;min-height:380px;max-height:620px}
+  .right{border-left:0;border-top:1px solid var(--rule)}
+  .tabs{padding-left:max(12px,env(safe-area-inset-left,0px))}
+  .detail{padding-left:max(16px,env(safe-area-inset-left,0px));overflow:visible}
+  .aimsgs{max-height:60vh;min-height:120px}
+  #list{padding-left:10px;padding-right:10px}
+  #list table,#list tbody,#list tr,#list td{display:block}
+  #list thead{display:none}
+  #list tr{border-bottom:1px solid var(--rule);padding:8px 10px}
+  #list td{border:0;padding:1px 0}
+  .legend{font-size:11px}
+  .legend .hint{display:none}
+}
+</style>
+
+<div class="app">
+  <header class="top">
+    <h1>数学素养图谱<small>函数主线试点 · 初中 → 高中</small></h1>
+    <div class="stats" id="stats"></div>
+    <div class="looks">
+      <div class="seg" id="themeSeg" role="group" aria-label="明暗模式"><button type="button" data-theme-v="auto" title="跟随系统设置">自动</button><button type="button" data-theme-v="light">浅色</button><button type="button" data-theme-v="dark">深色</button></div>
+      <div class="seg" id="palSeg" role="group" aria-label="节点配色"><button type="button" data-pal="bluegreen" title="知识点用低饱和蓝，情境用低饱和绿"><i class="sw" style="background:#46688e"></i><i class="sw" style="background:#74a383"></i>蓝绿</button><button type="button" data-pal="mono" title="知识点和情境都用灰度，颜色只留给素养线"><i class="sw" style="background:#8b8880"></i>灰度</button></div>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="搜索知识点、情境或表现描述" autocomplete="off" aria-label="搜索">
+      <div class="hits" id="hits" hidden></div>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="side" id="side" data-tab="filters">
+      <div class="seg" id="sideTabs" role="group" aria-label="左侧面板"><button type="button" data-side="filters" aria-pressed="true">筛选子图</button><button type="button" data-side="treebox" aria-pressed="false">知识层级</button></div>
+      <details id="filters" open>
+        <summary>筛选子图</summary>
+        <div class="grp">
+          <h2>素养维度</h2>
+          <div id="strands"></div>
+          <p class="note">可多选；不选即全部。同一条线在两个学段名称不同，如“抽象能力 / 数学抽象”。</p>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="prog"> 学习进阶链路</label>
+          <p class="note" id="prognote">只选一条素养线时可用：沿知识的先后关系，把承载这条素养的知识点连成由浅入深的链。</p>
+        </div>
+        <div class="grp">
+          <h2>学段</h2>
+          <div class="seg" id="stage"></div>
+        </div>
+        <div class="grp">
+          <h2>情境类型</h2>
+          <div class="chips" id="cats"></div>
+        </div>
+        <div class="grp">
+          <h2>认知边的依据</h2>
+          <div class="chips" id="kinds"></div>
+          <p class="note">明示：课标写明了知识、情境与素养；关联：课标写了知识与情境的联系，素养为推断；推断：模型补充，待审。</p>
+        </div>
+        <div class="grp">
+          <label class="check"><input type="checkbox" id="showP" checked> 显示知识的先后关系</label>
+        </div>
+        <button class="link" id="reset" type="button">重置筛选</button>
+      </details>
+      <details id="treebox" open>
+        <summary>知识层级</summary>
+        <div class="grp" style="margin-top:18px;margin-bottom:0">
+          <h2>图上的颗粒度</h2>
+          <div class="seg" id="lvl"></div>
+          <div class="tree" id="tree"></div>
+          <p class="note">层级照课标的标题排。点名称看这一层的汇总；“收起”把它在图上合成一个节点，边也随之合并。</p>
+        </div>
+      </details>
+    </aside>
+
+    <section class="stage" id="stagebox">
+      <div id="g3wrap"><div id="g3"></div><div id="g3labels"></div></div>
+      <div id="cy"></div>
+      <div id="list" hidden></div>
+      <div class="empty" id="empty" hidden>当前筛选下没有认知边，放宽条件试试。</div>
+      <div class="float tl"><div class="seg" id="view"><button type="button" data-v="3d">立体</button><button type="button" data-v="2d">平面</button><button type="button" data-v="list">清单</button></div></div>
+      <div class="modebar" id="modebar"></div>
+      <div class="float tr" id="zoomctl"><button class="btn" id="fit" type="button">适应窗口</button></div>
+      <div class="legend" id="legend3" hidden>
+        <span><i class="ball" style="background:var(--k1)"></i>初中知识（上层）</span>
+        <span><i class="ball" style="background:var(--k2)"></i>高中知识（下层）</span>
+        <span><svg width="16" height="12"><rect x="1" y="1.5" width="14" height="9" rx="2.5" fill="var(--sn-bg)" stroke="var(--sn)" stroke-width="1.3"/></svg>情境（虚线框为推断）</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="3.4"/></svg>明示</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="2"/></svg>关联</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width=".8"/></svg>推断</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="17" y2="4" stroke="currentColor" stroke-width="1" opacity=".6"/><path d="M16 1l5 3-5 3z" fill="currentColor" opacity=".6"/></svg>先序 → 后继</span>
+        <span class="lgx" id="lg3g" style="display:none"><b>▸</b> 收起的分组（数字是所含知识点数，再点一次展开）</span>
+        <span class="lgx" id="lg3p" style="display:none"><svg width="24" height="8"><line x1="0" y1="4" x2="18" y2="4" stroke="currentColor" stroke-width="2.6"/><path d="M17 0l7 4-7 4z" fill="currentColor"/></svg>进阶主线（细箭头为其余进阶关系）</span>
+        <span class="hint">球越大，联结的情境越多 · 拖动旋转，滚轮缩放，右键拖动平移</span>
+      </div>
+      <div class="legend" id="legend2" hidden>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--k2)" stroke-width="1.6"/></svg>初中知识</span>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--k2)"/></svg>高中知识</span>
+        <span><svg width="16" height="12"><rect x="1" y="1.5" width="14" height="9" rx="2.5" fill="var(--sn-bg)" stroke="var(--sn)" stroke-width="1.3"/></svg>情境（虚线框为推断）</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="3"/></svg>明示</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="1.6"/></svg>关联</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/></svg>推断</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="17" y2="4" stroke="currentColor" stroke-width="1" opacity=".6"/><path d="M16 1l5 3-5 3z" fill="currentColor" opacity=".6"/></svg>先序 → 后继</span>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+
+    <aside class="right">
+      <div class="tabs" id="rtabs"><button type="button" data-t="detail" aria-pressed="true">详情</button><button type="button" data-t="ai" aria-pressed="false">AI 解读</button></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="ai" id="ai" hidden>
+        <p class="ainote">这里的回答由大模型依据图谱数据生成，<b>未经审校</b>。课标原文、页码和出处等级请以点开条目后看到的图谱记录为准。</p>
+        <div class="aimsgs" id="aimsgs"></div>
+        <div class="aictx" id="aictx"></div>
+        <div class="aiquick" id="aiquick"></div>
+        <form class="aiform" id="aiform">
+          <textarea id="aiq" placeholder="就选中的内容或当前子图提问" aria-label="向 AI 提问"></textarea>
+          <button class="btn" id="aisend" type="submit">发送</button>
+        </form>
+        <div class="aifoot"><span id="aistate"></span><button type="button" class="link" id="ainew">新对话</button></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.2/dist/3d-force-graph.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T0 = performance.now();
+  var G = window.GRAPH, ROOT = document.documentElement;
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // ───── 明暗模式与节点配色（要在图形初始化之前定下来）─────
+  var LOOK = (function () {
+    var host = ROOT.getAttribute('data-theme');   // 宿主页面可能已经指定了主题，选“自动”时还给它
+    var rd = function (k) { try { return localStorage.getItem(k); } catch (err) { return null; } };
+    var wr = function (k, v) { try { localStorage.setItem(k, v); } catch (err) { /* 存不了就只在本次打开时生效 */ } };
+    var L = { theme: rd('litmap.theme'), pal: rd('litmap.palette') };
+    if (L.theme !== 'light' && L.theme !== 'dark') L.theme = 'auto';
+    if (L.pal !== 'mono') L.pal = 'bluegreen';
+    L.apply = function () {
+      if (L.theme !== 'auto') ROOT.setAttribute('data-theme', L.theme);
+      else if (host == null) ROOT.removeAttribute('data-theme'); else ROOT.setAttribute('data-theme', host);
+      if (L.pal === 'mono') ROOT.setAttribute('data-palette', 'mono'); else ROOT.removeAttribute('data-palette');
+      $('#themeSeg').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeV === L.theme); });
+      $('#palSeg').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pal === L.pal); });
+    };
+    $('#themeSeg').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { L.theme = b.dataset.themeV; wr('litmap.theme', L.theme); L.apply(); } });
+    $('#palSeg').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { L.pal = b.dataset.pal; wr('litmap.palette', L.pal); L.apply(); } });
+    L.apply();
+    return L;
+  })();
+
+  if (!G) { $('#detail').innerHTML = '<p>图谱数据没有加载成功，请检查网络后刷新。</p>'; return; }
+
+  // ───── 索引 ─────
+  var N = new Map(G.nodes.map(function (n, i) { n.i = i; return [n.id, n]; }));
+  var E = new Map(G.edges.map(function (e, i) { e.i = i; return [e.id, e]; }));
+  var STR = new Map(G.meta.strands.map(function (s) { return [s.id, s]; }));
+  var Cs = G.edges.filter(function (e) { return e.type === 'C'; });
+  var Ps = G.edges.filter(function (e) { return e.type === 'P'; });
+  function group(list, key) { var m = new Map(); list.forEach(function (x) { (m.get(x[key]) || m.set(x[key], []).get(x[key])).push(x); }); return m; }
+  var byK = group(Cs, 'source'), byS = group(Cs, 'target'), pre = group(Ps, 'target'), suc = group(Ps, 'source');
+  var get = function (m, k) { return m.get(k) || []; };
+  var KIND = G.meta.kinds, KR = { inf: 0, link: 1, std: 2 };
+  var SANHUI = ['数学眼光', '数学思维', '数学语言'];
+  var Kn = G.nodes.filter(function (n) { return n.type === 'K'; }), Sn = G.nodes.filter(function (n) { return n.type === 'S'; });
+  var deg = {}, cTotal = {};
+  Cs.forEach(function (e) { deg[e.source] = (deg[e.source] || 0) + 1; cTotal[e.strand] = (cTotal[e.strand] || 0) + 1; });
+
+  // 知识层级：学段 → 领域 → 单元 → 小节 → 知识点。分组只是知识点的容器，本身不带认知边。
+  var GR = new Map((G.groups || []).map(function (g, i) { g.i = i; g.kids = []; g.leaves = []; return [g.id, g]; }));
+  var LEVELS = G.meta.levels || [], LVN = {}, TOPS = [];
+  LEVELS.forEach(function (l) { LVN[l.id] = l.name; });
+  GR.forEach(function (g) { if (g.parent && GR.has(g.parent)) GR.get(g.parent).kids.push(g.id); else TOPS.push(g.id); });
+  Kn.forEach(function (n) {
+    var p = n.parent, first = true;
+    while (p && GR.has(p)) { var g = GR.get(p); if (first) { g.kids.push(n.id); first = false; } g.leaves.push(n.id); p = g.parent; }
+  });
+  function chain(id) { var out = [], x = N.get(id) || GR.get(id), p = x && x.parent; while (p && GR.has(p)) { out.unshift(p); p = GR.get(p).parent; } return out; }
+  // 分组收起后，只和分组相连的情境按类型并成一个节点
+  var SC = new Map(G.meta.cats.map(function (c, i) { return ['SC:' + c, { id: 'SC:' + c, cat: c, name: c + '情境', i: i }]; }));
+
+  var BUDGET = 260;   // 图上同时画出的节点数超过它就提示合并显示
+  var STEP = 12;      // 展开一个分组时，知识点多于这个数就先展开到下一层
+  var LINKS = 900;    // 合并之后连线仍多于它，就再往粗一层合并
+  var HARD = 1500;    // 一次操作会让图上超过这么多节点（或 4 倍的连线）时不照做，停在画得动的那一层
+  var st = { strands: new Set(), stage: 'all', cats: new Set(G.meta.cats), kinds: new Set(Object.keys(KIND)), showP: true, sel: null, view: 'list', tab: 'detail',
+    cut: new Set(), prog: false, scope: null, auto: '', capped: '', refused: '' };
+
+  // 知识点按先后关系分级（同一学段内），两种图形视图都用它决定左右次序
+  var rank = {}, topo = {}, units = [], unitIdx = {};
+  (function ranks() {
+    var indeg = {}, q = [], order = [];
+    Kn.forEach(function (n) { indeg[n.id] = get(pre, n.id).length; if (!indeg[n.id]) q.push(n.id); if (!(n.unit in unitIdx)) { unitIdx[n.unit] = units.length; units.push(n.unit); } });
+    for (var h = 0; h < q.length; h++) { var v = q[h]; order.push(v); get(suc, v).forEach(function (e) { if (--indeg[e.target] === 0) q.push(e.target); }); }
+    order.forEach(function (v, i) {
+      var stg = N.get(v).stage, r = 0; topo[v] = i;
+      get(pre, v).forEach(function (e) { if (N.get(e.source).stage === stg) r = Math.max(r, rank[e.source] + 1); });
+      rank[v] = r;
+    });
+    Kn.forEach(function (n) { if (rank[n.id] == null) rank[n.id] = 0; });
+  })();
+
+  function theme() {
+    var cs = getComputedStyle(ROOT), v = function (k) { return cs.getPropertyValue(k).trim(); };
+    var t = { bg: v('--bg'), surface: v('--surface'), ink: v('--ink'), ink2: v('--ink2'), ink3: v('--ink3'), rule: v('--rule'), k1: v('--k1'), k2: v('--k2'), sn: v('--sn'), snbg: v('--sn-bg'), s: {} };
+    STR.forEach(function (s, id) { t.s[id] = v('--s-' + id); });
+    return t;
+  }
+  function rgb(c) { c = c.replace('#', ''); if (c.length === 3) c = c.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t) { var x = rgb(a), y = rgb(b); return '#' + x.map(function (v, i) { return ('0' + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(''); }
+  function uniq(a) { return Array.from(new Set(a)); }
+  var sOrder = function (a, b) { return G.meta.strands.indexOf(STR.get(a.strand)) - G.meta.strands.indexOf(STR.get(b.strand)); };
+  var kOrder = function (a, b) { var x = N.get(a), y = N.get(b); return (x.stage === y.stage ? 0 : x.stage === '初中' ? -1 : 1) || rank[a] - rank[b] || x.i - y.i; };
+
+  // ───── 筛选逻辑 ─────
+  // vis 是筛选（以及邻域范围）之后剩下的原始节点和认知边；VG 是真正画到图上的“视图图”：
+  // 收起的分组在这里变成一个节点，穿过它的边按“分组—情境—素养线”合并。没有收起任何分组时，VG 与原图一一对应。
+  var vis = { C: [], Cset: new Set(), K: new Set(), S: new Set(), narrow: false };
+  var VG = { nodes: new Map(), links: new Map(), rep: new Map(), adj: new Map(), prog: null, groups: 0, scopeMore: 0, ms: 0 };
+  function cOk(e, skipStrand) {
+    return (skipStrand || !st.strands.size || st.strands.has(e.strand)) && st.kinds.has(e.kind) &&
+      (st.stage === 'all' || e.stage === st.stage) && st.cats.has(N.get(e.target).cat);
+  }
+  function stageOk(n) { return st.stage === 'all' || n.stage === st.stage; }
+  function progWanted() { return st.prog && st.strands.size === 1; }
+
+  // 邻域范围：从种子出发，沿当前可见的认知边和先后关系向外走 hops 步
+  function scopeSet(base, K, hops) {
+    var inBase = new Set(base), seen = new Set(), front = [];
+    st.scope.seeds.forEach(function (id) {
+      var n = N.get(id); if (!n) return;
+      if (n.type === 'K' ? K.has(id) : get(byS, id).some(function (e) { return inBase.has(e); })) { seen.add(id); front.push(id); }
+    });
+    for (var h = 0; h < hops && front.length; h++) {
+      var next = [], visit = function (id) { if (!seen.has(id)) { seen.add(id); next.push(id); } };
+      front.forEach(function (id) {
+        if (N.get(id).type === 'S') { get(byS, id).forEach(function (e) { if (inBase.has(e)) visit(e.source); }); return; }
+        get(byK, id).forEach(function (e) { if (inBase.has(e)) visit(e.target); });
+        if (st.showP) {
+          get(pre, id).forEach(function (e) { if (K.has(e.source)) visit(e.source); });
+          get(suc, id).forEach(function (e) { if (K.has(e.target)) visit(e.target); });
+        }
+      });
+      front = next;
+    }
+    return seen;
+  }
+
+  // 学习进阶：在承载这条素养线的知识点之间，沿先后关系连线（中间隔着的非承载知识点记在 via 里），
+  // 再做传递约简，得到一张由浅入深的有向图；“阶”是从起点到它的最长路径长度。
+  function buildProg(car, base) {
+    var list = Array.from(car).sort(kOrder), cand = new Map(), wt = {};
+    base.forEach(function (e) { wt[e.source] = (wt[e.source] || 0) + 1; });
+    list.forEach(function (a) {
+      var m = new Map(), seen = new Set([a]), q = get(suc, a).map(function (e) { return [e.target, [], [e.id]]; });
+      for (var h = 0; h < q.length; h++) {
+        var x = q[h], id = x[0];
+        if (seen.has(id)) continue; seen.add(id);
+        if (car.has(id)) { m.set(id, { via: x[1], ps: x[2] }); continue; }
+        if (!stageOk(N.get(id))) continue;
+        get(suc, id).forEach(function (e) { q.push([e.target, x[1].concat(id), x[2].concat(e.id)]); });
+      }
+      cand.set(a, m);
+    });
+    // 传递约简：按拓扑序倒着给每个承载点算“能走到谁”的位集；a 的候选后继 b 若能从别的候选后继走到，就不直接连
+    var out = new Map(), inn = new Map(), edges = [], n = list.length, W = (n + 31) >> 5, idx = new Map();
+    var tOf = function (id) { return topo[id] == null ? 1e9 : topo[id]; };
+    var byTopo = list.slice().sort(function (x, y) { return tOf(y) - tOf(x); }), reach = new Uint32Array(n * W), U = new Uint32Array(W);
+    list.forEach(function (a, i) { out.set(a, []); inn.set(a, []); idx.set(a, i); });
+    byTopo.forEach(function (a) {
+      var m = cand.get(a), ia = idx.get(a) * W, w; if (!m.size) return;
+      U.fill(0);
+      m.forEach(function (_, b) { var ib = idx.get(b) * W; for (w = 0; w < W; w++) U[w] |= reach[ib + w]; });
+      for (w = 0; w < W; w++) reach[ia + w] = U[w];
+      m.forEach(function (_, b) { var k = idx.get(b); reach[ia + (k >> 5)] |= 1 << (k & 31); });
+    });
+    list.forEach(function (a) {
+      var m = cand.get(a), ia = idx.get(a) * W, w; if (!m.size) return;
+      U.fill(0);
+      m.forEach(function (_, b) { var ib = idx.get(b) * W; for (w = 0; w < W; w++) U[w] |= reach[ib + w]; });
+      Array.from(m.keys()).sort(function (x, y) { return tOf(x) - tOf(y); }).forEach(function (b) {
+        var k = idx.get(b); if (U[k >> 5] & (1 << (k & 31))) return;
+        var info = m.get(b), ed = { id: 'G|' + a + '|' + b, a: a, b: b, via: info.via, ps: info.ps, main: false };
+        edges.push(ed); out.get(a).push(ed); inn.get(b).push(ed);
+      });
+    });
+    var dm = new Map();
+    var depth = function (b) { if (dm.has(b)) return dm.get(b); dm.set(b, 0); var d = 0; inn.get(b).forEach(function (e) { d = Math.max(d, depth(e.a) + 1); }); dm.set(b, d); return d; };
+    var maxDepth = 0; list.forEach(function (a) { maxDepth = Math.max(maxDepth, depth(a)); });
+    // 主线：最长的一条；一样长时取沿途认知边更多的
+    var bm = new Map();
+    var best = function (a) {
+      if (bm.has(a)) return bm.get(a);
+      var r = { len: 1, w: wt[a] || 0, next: null }; bm.set(a, r);
+      out.get(a).forEach(function (e) { var s = best(e.b), w = s.w + (wt[a] || 0); if (s.len + 1 > r.len || (s.len + 1 === r.len && w > r.w)) { r.len = s.len + 1; r.w = w; r.next = e; } });
+      return r;
+    };
+    var start = null;
+    list.forEach(function (a) { if (inn.get(a).length) return; var r = best(a), s = start && best(start); if (!s || r.len > s.len || (r.len === s.len && r.w > s.w)) start = a; });
+    var main = [];
+    for (var c = start; c;) { main.push(c); var nx = best(c).next; if (nx) { nx.main = true; c = nx.b; } else c = null; }
+    if (main.length < 2) main = [];
+    var iso = list.filter(function (a) { return !out.get(a).length && !inn.get(a).length; }), levels = [];
+    for (var d = 0; d <= maxDepth; d++) levels.push([]);
+    list.forEach(function (a) { levels[depth(a)].push(a); });
+    var used = uniq([].concat.apply([], edges.map(function (e) { return e.ps; })));
+    return { strand: Array.from(st.strands)[0], car: list, edges: edges, depth: dm, maxDepth: maxDepth, main: main, mainSet: new Set(main), iso: iso, isoSet: new Set(iso), levels: levels,
+      pUsed: used.length, pQuoted: used.filter(function (id) { return !!E.get(id).src; }).length };
+  }
+
+  function buildVG(prog) {
+    var nodes = new Map(), links = new Map(), rep = new Map(), adj = new Map(), groups = 0;
+    var cut = st.scope || prog || !st.cut.size ? null : st.cut;   // 邻域和进阶两种视图都按知识点显示
+    vis.K.forEach(function (id) {
+      var n = N.get(id), r = id, p = n.parent, v;
+      if (cut) while (p && GR.has(p)) { if (cut.has(p)) r = p; p = GR.get(p).parent; }
+      rep.set(id, r); v = nodes.get(r);
+      if (!v) {
+        var g = r === id ? null : GR.get(r);
+        v = g ? { id: r, type: 'K', group: true, name: g.name, stage: g.stage, level: g.level } : { id: id, type: 'K', group: false, name: n.name, stage: n.stage };
+        v.members = []; v.deg = 0; v.col = 0; v.ord = Infinity; v.i = Infinity;
+        nodes.set(r, v); if (g) groups++;
+      }
+      v.members.push(id); v.deg += deg[id] || 0; v.col += prog ? prog.depth.get(id) : rank[id];
+      v.ord = Math.min(v.ord, unitIdx[n.unit] * 1e5 + n.i); v.i = Math.min(v.i, n.i);
+    });
+    nodes.forEach(function (v) { v.col = Math.round(v.col / v.members.length); });
+    var sLeaf = null;
+    if (cut) { sLeaf = new Set(); vis.C.forEach(function (e) { if (rep.get(e.source) === e.source) sLeaf.add(e.target); }); }
+    if (!(prog && prog.lean)) vis.S.forEach(function (id) {
+      var n = N.get(id), r = !cut || sLeaf.has(id) ? id : 'SC:' + n.cat, v = nodes.get(r);
+      rep.set(id, r);
+      if (!v) {
+        v = r === id ? { id: id, type: 'S', group: false, name: n.name, cat: n.cat, kind: n.kind, i: n.i } : { id: r, type: 'S', group: true, name: SC.get(r).name, cat: n.cat, kind: 'std', i: 1e6 + SC.get(r).i };
+        v.members = []; nodes.set(r, v); if (v.group) groups++;
+      }
+      v.members.push(id);
+    });
+    if (!(prog && prog.lean)) vis.C.forEach(function (e) {
+      var a = rep.get(e.source), b = rep.get(e.target);
+      if (a === e.source && b === e.target) { links.set(e.id, { id: e.id, source: a, target: b, type: 'C', strand: e.strand, kind: e.kind, n: 1, i: e.i }); return; }
+      var id = 'A|' + a + '|' + b + '|' + e.strand, l = links.get(id);
+      if (!l) links.set(id, l = { id: id, source: a, target: b, type: 'C', strand: e.strand, kind: e.kind, n: 0, agg: true, members: [], i: e.i });
+      l.members.push(e.id); l.n++; if (KR[e.kind] > KR[l.kind]) l.kind = e.kind;
+    });
+    if (prog) prog.edges.forEach(function (g, i) { links.set(g.id, { id: g.id, source: g.a, target: g.b, type: 'G', main: g.main, via: g.via, ps: g.ps, n: 1, i: 1e7 + i }); });
+    else if (st.showP) Ps.forEach(function (e) {
+      var a = rep.get(e.source), b = rep.get(e.target);
+      if (a == null || b == null || a === b) return;
+      if (a === e.source && b === e.target) { links.set(e.id, { id: e.id, source: a, target: b, type: 'P', n: 1, i: e.i }); return; }
+      var id = 'Q|' + a + '|' + b, l = links.get(id);
+      if (!l) links.set(id, l = { id: id, source: a, target: b, type: 'P', n: 0, agg: true, members: [], i: e.i });
+      l.members.push(e.id); l.n++;
+    });
+    links.forEach(function (l) {
+      (adj.get(l.source) || adj.set(l.source, []).get(l.source)).push(l.id);
+      (adj.get(l.target) || adj.set(l.target, []).get(l.target)).push(l.id);
+    });
+    VG.nodes = nodes; VG.links = links; VG.rep = rep; VG.adj = adj; VG.prog = prog; VG.groups = groups;
+  }
+
+  function compute() {
+    var t0 = performance.now();
+    var narrow = st.strands.size > 0 || st.kinds.size < Object.keys(KIND).length || st.cats.size < G.meta.cats.length;
+    var base = Cs.filter(function (e) { return cOk(e); });
+    var kUsed = new Set(base.map(function (e) { return e.source; })), K = new Set();
+    Kn.forEach(function (n) { if (stageOk(n) && (!narrow || kUsed.has(n.id))) K.add(n.id); });
+    VG.scopeMore = 0;
+    if (st.scope) {
+      var sc = scopeSet(base, K, st.scope.hops);
+      if (!sc.size) st.scope = null;
+      else {
+        VG.scopeMore = scopeSet(base, K, st.scope.hops + 1).size - sc.size;
+        base = base.filter(function (e) { return sc.has(e.source) && sc.has(e.target); });
+        K = new Set(Array.from(K).filter(function (id) { return sc.has(id); }));
+      }
+    }
+    var prog = null;
+    if (!st.scope && progWanted()) { K = new Set(base.map(function (e) { return e.source; })); prog = buildProg(K, base); }
+    vis.C = base; vis.Cset = new Set(base); vis.K = K; vis.S = new Set(base.map(function (e) { return e.target; }));
+    // 进阶视图画不下时先不画情境，只留知识点和进阶关系（清单里仍然查得到）
+    if (prog) prog.lean = K.size + vis.S.size > BUDGET;
+    vis.narrow = narrow || st.stage !== 'all';
+    buildVG(prog);
+    VG.ms = performance.now() - t0;
+  }
+  // shown：这一条本身就画在图上；isOn：它在当前子图里（可能被合并进了某个分组节点）
+  function shown(id) { return VG.nodes.has(id) || VG.links.has(id) || (GR.has(id) && GR.get(id).leaves.some(function (k) { return vis.K.has(k); })); }
+  function isOn(id) {
+    if (shown(id) || VG.rep.has(id)) return true;
+    var e = E.get(id);
+    return !!e && (e.type === 'C' ? vis.Cset.has(e) : st.showP && !VG.prog && vis.K.has(e.source) && vis.K.has(e.target));
+  }
+  // 条目被合并时，图上代表它的那个节点或边
+  function mark(id) {
+    if (!id || VG.nodes.has(id) || VG.links.has(id)) return id || null;
+    if (VG.rep.has(id)) return VG.rep.get(id);
+    var e = E.get(id), a = e && VG.rep.get(e.source), b = e && VG.rep.get(e.target), lid;
+    if (!a || !b) return null;
+    lid = e.type === 'C' ? 'A|' + a + '|' + b + '|' + e.strand : 'Q|' + a + '|' + b;
+    return VG.links.has(lid) ? lid : null;
+  }
+  function known(id) { return N.has(id) || E.has(id) || GR.has(id) || VG.nodes.has(id) || VG.links.has(id); }
+  function nameOf(id) {
+    if (N.has(id)) return N.get(id).name;
+    if (GR.has(id)) return GR.get(id).name;
+    if (SC.has(id)) return SC.get(id).name;
+    var e = E.get(id); if (e) return N.get(e.source).name + ' → ' + N.get(e.target).name;
+    var l = VG.links.get(id); return l ? nameOf(l.source) + ' → ' + nameOf(l.target) : '';
+  }
+  // 选中后只突出它的邻域。选中的是一个展开着的分组时，突出它名下的所有节点
+  function hood(id) {
+    var keep = new Set();
+    var around = function (v) { keep.add(v); get(VG.adj, v).forEach(function (lid) { var l = VG.links.get(lid); keep.add(lid); keep.add(l.source); keep.add(l.target); }); };
+    if (VG.nodes.has(id)) around(id);
+    else if (VG.links.has(id)) { var l = VG.links.get(id); keep.add(id); keep.add(l.source); keep.add(l.target); }
+    else if (GR.has(id)) uniq(GR.get(id).leaves.map(function (k) { return VG.rep.get(k); })).forEach(function (r) { if (r) around(r); });
+    else if (VG.rep.has(id)) around(VG.rep.get(id));
+    else if (E.has(id)) { var e = E.get(id), m = mark(id); [m, VG.rep.get(e.source), VG.rep.get(e.target)].forEach(function (x) { if (x) keep.add(x); }); }
+    return keep;
+  }
+
+  // ───── 层级的收起与展开 ─────
+  function isFolded(gid) { return st.cut.has(gid) || chain(gid).some(function (a) { return st.cut.has(a); }); }
+  // 把 id 的各级祖先从“收起”里拿掉，沿途的旁支保持收起，这样只打开一条路径
+  function openPath(id) {
+    var p = chain(id);
+    p.forEach(function (a, i) {
+      if (!st.cut.has(a)) return;
+      st.cut.delete(a);
+      var next = p[i + 1] || id;
+      GR.get(a).kids.forEach(function (c) { if (c !== next && GR.has(c)) st.cut.add(c); });
+    });
+  }
+  function expand(gid) {
+    openPath(gid); st.cut.delete(gid);
+    var g = GR.get(gid), sub = g.kids.filter(function (c) { return GR.has(c); });
+    if (g.leaves.length > STEP && sub.length) sub.forEach(function (c) { st.cut.add(c); });   // 太大的分组先展开一层
+    else (function drop(x) { GR.get(x).kids.forEach(function (c) { if (GR.has(c)) { st.cut.delete(c); drop(c); } }); })(gid);
+  }
+  function setLevel(lv) { st.cut = new Set(); if (lv !== 'leaf') GR.forEach(function (g) { if (g.level === lv) st.cut.add(g.id); }); }
+  function curLevel() {
+    if (!st.cut.size) return 'leaf';
+    var lv = null, same = true, total = 0;
+    st.cut.forEach(function (id) { var l = GR.get(id).level; if (lv == null) lv = l; else if (l !== lv) same = false; });
+    GR.forEach(function (g) { if (g.level === lv) total++; });
+    return same && total === st.cut.size ? lv : '';
+  }
+  function exitModes() { st.scope = null; st.prog = false; }
+  function fits() { return VG.nodes.size <= BUDGET && VG.links.size <= LINKS; }
+  function tooBig() { return VG.nodes.size > HARD || VG.links.size > HARD * 4; }
+  // 从细到粗找到第一个画得下的层级
+  function autoLevel() { return LEVELS.slice().reverse().some(function (l) { setLevel(l.id); compute(); st.auto = l.id; return fits(); }); }
+  function act(a, id) {
+    if (a === 'scope') { if (!N.has(id) && !GR.has(id)) return; st.prog = false; st.scope = { seeds: GR.has(id) ? GR.get(id).leaves.slice() : [id], hops: 1, label: nameOf(id) }; }
+    else if (a === 'more') { if (st.scope && VG.nodes.size + VG.scopeMore <= HARD) st.scope.hops++; }
+    else if (a === 'unscope') st.scope = null;
+    else if (a === 'prog-on') { if (st.strands.size === 1) { st.scope = null; st.prog = true; st.sel = null; } }
+    else if (a === 'prog-off') st.prog = false;
+    else if (a === 'fold') { exitModes(); st.cut.add(id); st.auto = ''; st.capped = ''; }
+    else if (a === 'unfold') { exitModes(); expand(id); st.auto = ''; st.capped = ''; }
+    else if (a === 'level') {
+      exitModes(); setLevel(id); st.auto = ''; st.capped = '';
+      compute();
+      if (tooBig() && GR.size) {   // 这一层画不动：退到画得动的最细一层，并说明
+        var ls = LEVELS.map(function (l) { return l.id; }).reverse();
+        for (var i = ls.indexOf(id) + 1; i < ls.length; i++) { setLevel(ls[i]); compute(); if (!tooBig()) break; }
+        st.capped = id;
+      }
+    }
+    else return;
+    apply(true);
+  }
+  // 图上点一下：选中；已经选中的分组再点一下：展开
+  function tap(id, noFit) {
+    if (id && id === st.sel && GR.has(id) && VG.nodes.has(id)) { act('unfold', id); return; }
+    select(id, false);
+    if (!noFit && id && st.sel === id) fit(true, hood(id));
+  }
+
+  // ───── 悬停提示（两种图形视图共用）─────
+  var tip = $('#tip'), stageBox = $('#stagebox'), mouse = { x: 0, y: 0 };
+  function placeTip() {
+    var w = tip.offsetWidth, h = tip.offsetHeight, W = stageBox.clientWidth, H = stageBox.clientHeight;
+    tip.style.left = Math.max(6, Math.min(W - w - 6, mouse.x + 14)) + 'px';
+    tip.style.top = (mouse.y + 18 + h > H ? mouse.y - h - 10 : mouse.y + 18) + 'px';
+  }
+  function showTip(id) {
+    var h = '', n, e, v, l;
+    if (id && N.has(id)) { n = N.get(id); h = '<b>' + esc(n.name) + '</b><br>' + (n.type === 'K' ? n.stage + ' · ' + esc(n.unit) : n.cat + '情境 · ' + (n.src ? esc(n.src.ref) : '模型推断')); }
+    else if (id && E.has(id)) { e = E.get(id); h = e.type === 'C' ? '<b>' + esc(e.literacy) + '</b> · ' + KIND[e.kind] + '<br>' + esc(N.get(e.source).name) + ' → ' + esc(N.get(e.target).name) + '<br>' + esc(e.perf) : esc(N.get(e.source).name) + ' → ' + esc(N.get(e.target).name); }
+    else if (id && VG.nodes.has(id)) {
+      v = VG.nodes.get(id);
+      h = '<b>' + esc(v.name) + '</b><br>' + (v.type === 'K' ? LVN[v.level] + ' · ' + v.stage + ' · 合并了 ' + v.members.length + ' 个知识点<br>选中后再点一次展开' : '合并了 ' + v.members.length + ' 个情境');
+    } else if (id && VG.links.has(id)) {
+      l = VG.links.get(id);
+      if (l.type === 'C') h = '<b>' + esc(STR.get(l.strand).name) + '</b> · 合并了 ' + l.n + ' 条认知边<br>' + esc(nameOf(l.source)) + ' → ' + esc(nameOf(l.target));
+      else if (l.type === 'G') h = '<b>进阶</b> ' + esc(nameOf(l.source)) + ' → ' + esc(nameOf(l.target)) + (l.via.length ? '<br>中间经过 ' + l.via.map(function (k) { return esc(nameOf(k)); }).join('、') : '');
+      else h = esc(nameOf(l.source)) + ' → ' + esc(nameOf(l.target)) + '<br>合并了 ' + l.n + ' 条先后关系';
+    }
+    if (!h) { tip.hidden = true; return; }
+    tip.innerHTML = h; tip.hidden = false; placeTip();
+  }
+  stageBox.addEventListener('pointermove', function (ev) { var b = stageBox.getBoundingClientRect(); mouse.x = ev.clientX - b.left; mouse.y = ev.clientY - b.top; if (!tip.hidden) placeTip(); });
+  stageBox.addEventListener('pointerleave', function () { tip.hidden = true; });
+
+  // ───── 平面视图（Cytoscape）：初中在上、情境居中、高中在下，按先后关系从左到右 ─────
+  // 元素按视图图增量增删，只有切到平面视图时才真正建出来。
+  var R2 = (function () {
+    if (typeof window.cytoscape !== 'function') return null;
+    try {
+      var DX = 150, DY = 60, SDY = 62, SMIN = 124, dirty = true;
+      var place = function () {
+        var pos = {}, anno = {}, prog = VG.prog, ks = [], ss = [];
+        VG.nodes.forEach(function (v) { (v.type === 'K' ? ks : ss).push(v); });
+        function band(stage) {
+          var m = {};
+          ks.forEach(function (v) { if (v.stage === stage) (m[v.col] = m[v.col] || []).push(v); });
+          return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }).map(function (r) { var c = m[r].sort(function (a, b) { return a.ord - b.ord; }); c.col = r; return c; });
+        }
+        var top = band('初中'), bot = band('高中');
+        var rows = function (cols) { return cols.length ? Math.max.apply(null, cols.map(function (c) { return c.length; })) : 0; };
+        var maxCols = prog ? prog.maxDepth + 1 : Math.max(top.length, bot.length, 1);
+        var sRows = ss.length ? Math.max(1, Math.min(4, Math.round(ss.length / Math.max(4, maxCols + 1)))) : 0;
+        var sCols = sRows ? Math.ceil(ss.length / sRows) : 0;
+        var sSpan = sRows ? sCols - 1 + (sRows - 1) / sRows : 0;
+        var W = Math.max((maxCols - 1) * DX, sSpan * SMIN, DX);
+        var xOf = function (i, n) { return n > 1 ? i * W / (n - 1) : W / 2; };
+        // 进阶视图里两个学段共用同一把“阶”的横轴，其余时候各学段按自己的列数铺开
+        var xc = function (cols, r) { return prog ? xOf(cols[r].col, maxCols) : xOf(r, cols.length); };
+        var y = 0, tr = rows(top), kx = {};
+        if (tr) {
+          top.forEach(function (c, r) { c.forEach(function (v, i) { pos[v.id] = { x: xc(top, r), y: (tr - c.length + i) * DY }; }); });
+          anno._a1 = (tr - 1) * DY / 2; y = (tr - 1) * DY + 116;
+        }
+        bot.forEach(function (c, r) { c.forEach(function (v) { kx[v.id] = xc(bot, r); }); });
+        if (sRows) {
+          // 情境按它所联结的知识点的平均横坐标排序，再错位排成若干行
+          var sum = {}, cnt = {};
+          VG.links.forEach(function (l) { if (l.type !== 'C') return; var x = pos[l.source] ? pos[l.source].x : kx[l.source]; sum[l.target] = (sum[l.target] || 0) + x * l.n; cnt[l.target] = (cnt[l.target] || 0) + l.n; });
+          ss.sort(function (a, b) { return (sum[a.id] || 0) / (cnt[a.id] || 1) - (sum[b.id] || 0) / (cnt[b.id] || 1) || a.i - b.i; });
+          var SX = sSpan ? W / sSpan : 0;
+          ss.forEach(function (s, i) { var row = i % sRows, col = Math.floor(i / sRows); pos[s.id] = { x: sSpan ? col * SX + row * SX / sRows : W / 2, y: y + row * SDY }; });
+          anno._a2 = y + (sRows - 1) * SDY / 2; y += (sRows - 1) * SDY + 112;
+        }
+        var br = rows(bot);
+        if (br) {
+          bot.forEach(function (c, r) { c.forEach(function (v, i) { pos[v.id] = { x: kx[v.id], y: y + i * DY }; }); });
+          anno._a3 = y + Math.min(br - 1, 4) * DY / 2;
+        }
+        return { pos: pos, anno: anno };
+      };
+      var wrap = function (name, per) {
+        if (/[A-Za-z0-9]/.test(name) || name.length <= per) return name;
+        var lines = Math.ceil(name.length / per), each = Math.ceil(name.length / lines), out = [];
+        for (var i = 0; i < name.length; i += each) out.push(name.slice(i, i + each));
+        return out.join('\n');
+      };
+      var textW = function (s) { var w = 0; for (var i = 0; i < s.length; i++) w += s.charCodeAt(i) > 255 ? 13.4 : 7.4; return w; };
+      var nodeData = function (v) {
+        var d = { id: v.id, type: v.type, kind: v.kind || '', stage: v.stage || '', g: v.group ? 1 : 0 };
+        if (v.type === 'K') { d.label = wrap(v.name, 8) + (v.group ? '\n（' + v.members.length + '）' : ''); d.sz = v.group ? Math.min(40, 20 + Math.sqrt(v.members.length) * 3.2) : 15; }
+        else { d.label = wrap(v.name, 7) + (v.group ? ' ' + v.members.length : ''); var ls = d.label.split('\n'); d.w = Math.max.apply(null, ls.map(textW)) + 18; d.h = ls.length * 17 + 12; }
+        return d;
+      };
+      var linkData = function (l) {
+        var d = { id: l.id, source: l.source, target: l.target, type: l.type, strand: l.strand || '', kind: l.kind || '', agg: l.agg ? 1 : 0, main: l.main ? 1 : 0, short: '', literacy: '', w: 1 };
+        if (l.type === 'C') {
+          d.short = STR.get(l.strand).name + (l.agg ? ' ×' + l.n : ''); d.literacy = l.agg ? d.short : E.get(l.id).literacy;
+          d.w = (l.kind === 'std' ? 3 : l.kind === 'link' ? 1.7 : 1.4) + (l.agg ? Math.min(3, Math.log(l.n + 1) / Math.LN2 * .7) : 0);
+        } else if (l.type === 'G') d.w = l.main ? 3 : 1.3;
+        else d.w = l.agg ? 1 + Math.min(2, Math.log(l.n + 1) / Math.LN2 * .5) : 1;
+        return d;
+      };
+      var sheet = function () {
+        var T = theme(), font = getComputedStyle(document.body).fontFamily;
+        return [
+          { selector: 'node', style: { 'font-family': font, 'font-size': 13, 'color': T.ink, 'text-wrap': 'wrap', 'label': 'data(label)', 'line-height': 1.25, 'min-zoomed-font-size': 6 } },
+          { selector: 'node[type="K"]', style: { 'shape': 'ellipse', 'width': 'data(sz)', 'height': 'data(sz)', 'border-width': 2, 'border-color': T.k2, 'background-color': T.bg, 'text-valign': 'bottom', 'text-margin-y': 4, 'text-background-color': T.bg, 'text-background-opacity': .78, 'text-background-padding': 1 } },
+          { selector: 'node[type="K"][stage="高中"]', style: { 'background-color': T.k2 } },
+          { selector: 'node[type="K"][?g]', style: { 'border-width': 5, 'border-style': 'double', 'font-weight': 600 } },
+          { selector: 'node[type="S"]', style: { 'shape': 'round-rectangle', 'width': 'data(w)', 'height': 'data(h)', 'background-color': T.snbg, 'border-width': 1.3, 'border-color': T.sn, 'text-valign': 'center', 'text-halign': 'center' } },
+          { selector: 'node[type="S"][kind="inf"]', style: { 'border-style': 'dashed' } },
+          { selector: 'node[type="S"][?g]', style: { 'border-width': 4, 'border-style': 'double', 'font-weight': 600 } },
+          { selector: 'node[type="A"]', style: { 'background-opacity': 0, 'border-width': 0, 'width': 1, 'height': 1, 'font-size': 13, 'font-weight': 600, 'color': T.ink3, 'text-valign': 'center', 'text-halign': 'center', 'events': 'no', 'min-zoomed-font-size': 0 } },
+          { selector: 'edge', style: { 'curve-style': 'bezier', 'font-family': font } },
+          { selector: 'edge[type="P"]', style: { 'width': 'data(w)', 'line-color': T.ink3, 'opacity': .5, 'target-arrow-shape': 'triangle', 'target-arrow-color': T.ink3, 'arrow-scale': .8 } },
+          { selector: 'edge[type="G"]', style: { 'width': 'data(w)', 'line-color': T.ink3, 'opacity': .75, 'target-arrow-shape': 'triangle', 'target-arrow-color': T.ink3, 'arrow-scale': 1 } },
+          { selector: 'edge[type="G"][?main]', style: { 'line-color': T.ink, 'target-arrow-color': T.ink, 'opacity': 1, 'arrow-scale': 1.2, 'z-index': 8 } },
+          { selector: 'edge[type="C"]', style: { 'width': 'data(w)', 'opacity': .82, 'control-point-step-size': 26,
+              'line-color': function (e) { return T.s[e.data('strand')]; },
+              'label': 'data(short)', 'font-size': 9.5, 'color': T.ink2, 'min-zoomed-font-size': 8, 'text-background-color': T.bg, 'text-background-opacity': .9, 'text-background-padding': 1.5, 'text-background-shape': 'roundrectangle' } },
+          { selector: 'edge[type="C"][kind="inf"]', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4] } },
+          { selector: '.dim', style: { 'opacity': .1, 'text-opacity': .25 } },
+          { selector: 'edge.dim', style: { 'opacity': .05, 'text-opacity': 0 } },
+          { selector: 'edge.lab', style: { 'label': 'data(literacy)', 'font-size': 11, 'color': T.ink, 'min-zoomed-font-size': 5, 'opacity': 1, 'z-index': 9 } },
+          { selector: 'node.sel', style: { 'border-width': 3.5, 'border-color': T.ink, 'font-weight': 700, 'z-index': 10 } },
+          { selector: 'node[?g].sel', style: { 'border-width': 6 } },
+          { selector: 'edge.sel', style: { 'width': 4.5, 'opacity': 1, 'z-index': 10 } },
+          { selector: 'edge[type="P"].lab', style: { 'label': '', 'opacity': 1, 'width': 1.6, 'line-color': T.ink2, 'target-arrow-color': T.ink2 } },
+          { selector: 'edge[type="G"].lab', style: { 'label': '', 'opacity': 1 } }
+        ];
+      };
+      var annoEls = [['_a1', '初中知识'], ['_a2', '问题情境'], ['_a3', '高中知识']].map(function (a) { return { group: 'nodes', data: { id: a[0], type: 'A', label: a[1] }, position: { x: -100, y: 0 } }; });
+      var cy = cytoscape({ container: $('#cy'), elements: annoEls, layout: { name: 'preset' }, style: sheet(), minZoom: .15, maxZoom: 3, wheelSensitivity: .25, autoungrabify: true, autounselectify: true, boxSelectionEnabled: false });
+      var anno = cy.nodes('[type="A"]');
+      var focus = function () {
+        cy.elements().removeClass('dim sel lab');
+        if (!st.sel) return;
+        var keep = hood(st.sel);
+        cy.elements().not(anno).forEach(function (x) { if (!keep.has(x.id())) x.addClass('dim'); else if (x.isEdge()) x.addClass('lab'); });
+        var m = mark(st.sel); if (m) cy.getElementById(m).addClass('sel');
+      };
+      var sync = function () {
+        dirty = false;
+        cy.batch(function () {
+          var gone = cy.collection(), add = [];
+          cy.elements().not(anno).forEach(function (x) { if (!(x.isNode() ? VG.nodes : VG.links).has(x.id())) gone = gone.union(x); });
+          gone.remove();
+          VG.nodes.forEach(function (v) { var el = cy.getElementById(v.id), d = nodeData(v); if (el.nonempty()) el.data(d); else add.push({ group: 'nodes', data: d, position: { x: 0, y: 0 } }); });
+          cy.add(add); add = [];
+          VG.links.forEach(function (l) { var el = cy.getElementById(l.id), d = linkData(l); if (el.nonempty()) el.data(d); else add.push({ group: 'edges', data: d }); });
+          cy.add(add);
+          var L = place();
+          cy.nodes().not(anno).forEach(function (n) { var p = L.pos[n.id()]; if (p) n.position(p); });
+          anno.forEach(function (n) { var y = L.anno[n.id()]; n.style('display', y == null ? 'none' : 'element'); if (y != null) n.position({ x: -100, y: y }); });
+          focus();
+        });
+      };
+      cy.on('tap', function (ev) { if (ev.target === cy) select(null); else if (ev.target.data('type') !== 'A') tap(ev.target.id(), true); });
+      cy.on('mouseover', 'node[type!="A"], edge', function (ev) { showTip(ev.target.id()); $('#cy').style.cursor = 'pointer'; });
+      cy.on('mouseout', 'node, edge', function () { tip.hidden = true; $('#cy').style.cursor = ''; });
+      cy.on('pan zoom', function () { tip.hidden = true; });
+      return {
+        cy: cy,
+        apply: function () { if (st.view === '2d') sync(); else dirty = true; },
+        show: function () { cy.resize(); if (dirty) sync(); },
+        focus: function () { if (!dirty) cy.batch(focus); },
+        fit: function (anim, ids) {
+          var eles = cy.elements().filter(function (x) { return x.style('display') !== 'none'; });
+          if (ids) eles = eles.filter(function (x) { return ids.has(x.id()); });
+          if (!eles.nonempty()) return;
+          var pad = ids ? 70 : 46;
+          if (anim) cy.animate({ fit: { eles: eles, padding: pad } }, { duration: 280 }); else cy.fit(eles, pad);
+        },
+        resize: function () { cy.resize(); },
+        retheme: function () { cy.style(sheet()); }
+      };
+    } catch (err) { if (window.console) console.warn('平面视图不可用：', err); return null; }
+  })();
+
+  // ───── 立体视图（3d-force-graph）─────
+  // 三层：初中知识在上层、情境在中层、高中知识在下层（纵坐标固定）；知识点按先后关系从左到右，
+  // 其余由力导向决定。认知边因此都是连接“知识层”和“情境层”的竖向连线。
+  // 传给图形库的是节点和边的副本——库会往对象上写坐标并改写边的端点，不能直接用 GRAPH 里的对象。
+  // 副本按需创建并一直留着：分组收起、展开时，新出现的节点从原来的位置长出来，而不是重新排布。
+  var R3 = (function () {
+    if (typeof window.ForceGraph3D !== 'function') return null;
+    try {
+      var probe = document.createElement('canvas');
+      if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return null;
+      var box = $('#g3'), lay = $('#g3labels');
+      var LY = 165, SPAN = 380, REL = 3.4, REF = 600, NEAR = .98, span = SPAN;
+      var maxRank = { '初中': 1, '高中': 1 };
+      Kn.forEach(function (n) { maxRank[n.stage] = Math.max(maxRank[n.stage], rank[n.id]); });
+      // 联结情境最多的十来个知识点，远看时也标出名称，方便定位
+      var hub = new Set(Kn.slice().sort(function (a, b) { return (deg[b.id] || 0) - (deg[a.id] || 0); }).slice(0, 10).map(function (n) { return n.id; }));
+      var nodes = new Map(), links = new Map();
+      var hash = function (i) { return ((i * 9301 + 49297) % 233280 / 233280 - .5) * 180; };
+      var txOf = function (id) {
+        var p = VG.prog;
+        return p && p.depth.has(id) ? (p.depth.get(id) / Math.max(1, p.maxDepth) - .5) * span : (rank[id] / maxRank[N.get(id).stage] - .5) * span;
+      };
+      var seed = function (o, v, fresh, prev) {
+        var src = null, k;
+        if (v.type === 'K' && v.group) {          // 刚收起：落在成员原来位置的中心
+          var sx = 0, sz = 0, c = 0;
+          v.members.forEach(function (id) { var m = nodes.get(id); if (m && prev.has(id) && m.x != null) { sx += m.x; sz += m.z; c++; } });
+          if (c) src = { x: sx / c, z: sz / c };
+        } else if (v.type === 'K') {              // 刚展开：从原来那个分组节点的位置散开
+          var p = chain(v.id);
+          for (k = p.length - 1; k >= 0 && !src; k--) { var g = nodes.get(p[k]); if (g && prev.has(p[k]) && g.x != null) src = { x: g.x + hash(v.i) * .3, z: g.z + hash(v.i + 7) * .3 }; }
+        }
+        if (src) { o.x = src.x; o.z = src.z; o.vx = 0; o.vz = 0; return; }
+        if (!fresh) return;
+        o.z = hash(v.type === 'S' && v.group ? v.i % 97 : v.i);
+        if (v.type === 'K') o.x = o.tx;
+        else if (v.group) o.x = 0;
+        else { var xs = get(byS, v.id).map(function (e) { return txOf(e.source); }); o.x = xs.reduce(function (a, b) { return a + b; }, 0) / (xs.length || 1); }
+      };
+      var copy = function (v, prev) {
+        var o = nodes.get(v.id), fresh = !o;
+        if (fresh) { o = { id: v.id }; nodes.set(v.id, o); }
+        o.type = v.type; o.group = v.group; o.kind = v.kind; o.i = v.i;
+        o.name = v.group ? v.name + ' · ' + v.members.length : v.name;
+        o.layer = v.type === 'S' ? 0 : v.stage === '初中' ? 1 : -1;
+        o.val = v.type !== 'K' ? 1 : v.group ? Math.min(60, 3 + v.members.length * 1.1 + v.deg * .1) : Math.min(60, 1 + v.deg * .55);
+        if (v.type === 'K') { var s = 0; v.members.forEach(function (k) { s += txOf(k); }); o.tx = s / v.members.length; }
+        if (fresh || !prev.has(v.id)) seed(o, v, fresh, prev);
+        o.y = o.fy = o.layer * LY;
+        return o;
+      };
+
+      var T = theme(), keep = null, hoverId = null, cur = [], curL = [], lastSig = null, first = true, fitIds = null, moved = false, fitTimer = 0, on = false, raf = 0, kCount = 0, cCount = 0, selId = null;
+      var dimmed = function (id) { return keep && !keep.has(id); };
+      var nodeVal = function (n) { return n.val * (n.id === selId ? (n.group ? 1.25 : 1.7) : 1); };
+      var nodeColor = function (n) { var c = n.id === selId ? T.ink : n.layer > 0 ? T.k1 : T.k2; return dimmed(n.id) ? mix(c, T.bg, .84) : c; };
+      var linkColor = function (l) {
+        if (l.type === 'G') return dimmed(l.id) ? mix(T.ink3, T.bg, .86) : l.main ? T.ink : T.ink3;
+        if (l.type === 'P') return dimmed(l.id) ? mix(T.ink3, T.bg, .86) : keep ? T.ink2 : mix(T.ink3, T.bg, .3);
+        return dimmed(l.id) ? mix(T.s[l.strand], T.bg, .88) : T.s[l.strand];
+      };
+      var linkWidth = function (l) {
+        if (dimmed(l.id)) return 0;
+        if (l.type === 'G') return l.main ? 1.5 : .4;
+        if (l.type === 'P') return keep && keep.has(l.id) ? .5 : 0;
+        var w = (l.kind === 'std' ? 1.7 : l.kind === 'link' ? .8 : 0) + (l.agg ? Math.min(2.2, Math.log(l.n + 1) / Math.LN2 * .5) : 0);
+        return l.id === selId ? w + 1.3 : keep && keep.has(l.id) ? w + .35 : w;
+      };
+      var particles = function (l) { return l.type === 'C' ? (keep && keep.has(l.id) ? 2 : 0) : l.type === 'G' && l.main && !dimmed(l.id) ? 2 : 0; };
+
+      var fg = new ForceGraph3D(box, { controlType: 'orbit' })
+        .width(box.clientWidth || 600).height(box.clientHeight || 400)
+        .showNavInfo(false).backgroundColor(T.bg).enableNodeDrag(false)
+        .nodeLabel(function () { return ''; }).linkLabel(function () { return ''; })
+        .nodeRelSize(REL).nodeOpacity(1).nodeResolution(16)
+        .nodeVisibility(function (n) { return n.type === 'K'; })
+        .nodeVal(nodeVal).nodeColor(nodeColor)
+        .linkColor(linkColor).linkWidth(linkWidth).linkOpacity(.9)
+        .linkDirectionalArrowLength(function (l) { return l.type === 'P' ? 3.4 : l.type === 'G' ? (l.main ? 6 : 4) : 0; }).linkDirectionalArrowRelPos(1).linkDirectionalArrowColor(linkColor)
+        .linkDirectionalParticles(particles).linkDirectionalParticleWidth(1.9).linkDirectionalParticleSpeed(.008).linkDirectionalParticleColor(linkColor)
+        .linkHoverPrecision(5)
+        .onNodeClick(function (n) { tap(n.id); })
+        .onLinkClick(function (l) { tap(l.id); })
+        .onBackgroundClick(function () { select(null); })
+        .onNodeHover(function (n) { hoverId = n ? n.id : null; showTip(hoverId); })
+        .onLinkHover(function (l) { showTip(l ? l.id : null); })
+        .warmupTicks(90).cooldownTime(3200)
+        .onEngineStop(function () { if (!moved) doFit(true); });
+      fg.d3Force('center', null);
+      fg.d3Force('charge').strength(function (n) { return n.type === 'S' ? -140 : n.group ? -80 - Math.min(160, n.val * 3) : -80; }).distanceMax(400);
+      fg.d3Force('link').distance(function (l) { return l.type === 'P' ? 36 : l.type === 'G' ? 46 : LY + 12; }).strength(function (l) { return l.type === 'C' ? .09 : .32; });
+      fg.d3Force('shape', function (alpha) {
+        for (var i = 0; i < cur.length; i++) { var n = cur[i]; if (n.tx != null) n.vx += (n.tx - n.x) * .16 * alpha; n.vz -= n.z * (n.type === 'S' ? .03 : .028) * alpha; }
+      });
+      fg.cameraPosition({ x: -240, y: 300, z: 720 }, { x: 0, y: 0, z: 0 });
+      try { fg.controls().addEventListener('start', function () { moved = true; tip.hidden = true; }); } catch (err) { /* 控件不支持事件时，自动适应窗口只在布局结束时做一次 */ }
+
+      // 文字标签（按需创建）
+      var mk = function (cls, text) { var d = document.createElement('div'), s = document.createElement('span'); d.className = 'l3 ' + cls; d.style.display = 'none'; s.textContent = text; d.appendChild(s); lay.appendChild(d); d._txt = text; return d; };
+      var nEl = new Map(), eEl = new Map(), activeE = [];
+      var label = function (o) {
+        var d = nEl.get(o.id);
+        if (!d) {
+          d = mk(o.type === 'K' ? 'k' + (o.group ? ' g' : '') : 's' + (o.group ? ' g' : '') + (o.kind === 'inf' ? ' inf' : ''), o.name);
+          if (o.type === 'S') {
+            d.firstChild.addEventListener('click', function () { tap(o.id); });
+            d.firstChild.addEventListener('pointerenter', function () { showTip(o.id); });
+            d.firstChild.addEventListener('pointerleave', function () { tip.hidden = true; });
+          }
+          nEl.set(o.id, d);
+        } else if (d._txt !== o.name) { d.firstChild.textContent = o.name; d._txt = o.name; }
+        return d;
+      };
+      var aEl = [[1, '初中知识'], [0, '问题情境'], [-1, '高中知识']].map(function (a) { return { layer: a[0], el: mk('a', a[1]) }; });
+      var hide = function (el) { if (el._on) { el.style.display = 'none'; el._on = false; } };
+      var put = function (el, x, y, sc, depth) {
+        if (!el._on) { el.style.display = ''; el._on = true; }
+        el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+        el.style.zIndex = Math.max(1, 5000 - Math.round(depth));
+      };
+      var clamp = function (x, lo, hi) { return x < lo ? lo : x > hi ? hi : x; };
+      var labelW = function (t) { var w = 0; for (var i = 0; i < t.length; i++) w += t.charCodeAt(i) > 255 ? 12.6 : 7; return w; };
+      var syncLabels = function () {
+        var inCur = new Set();
+        cur.forEach(function (o) { inCur.add(o.id); o.el = label(o); });
+        nEl.forEach(function (el, id) {
+          if (!inCur.has(id)) { hide(el); if (nEl.size > 1500) { el.remove(); nEl.delete(id); } return; }
+          el.classList.toggle('dim', !!dimmed(id)); el.classList.toggle('sel', id === selId);
+        });
+        // 素养名称标在边上：选中某项时标它的邻域；子图较小时全部标出，不只靠颜色区分
+        activeE = curL.filter(function (l) { return l.type === 'C' && (keep ? keep.has(l.id) : cCount <= 34); });
+        var act = new Set(activeE.map(function (l) { return l.id; }));
+        eEl.forEach(function (el, id) { if (!act.has(id)) { hide(el); if (eEl.size > 1500) { el.remove(); eEl.delete(id); } } });
+        activeE.forEach(function (l) {
+          var text = l.agg ? STR.get(l.strand).name + ' ×' + l.n : E.get(l.id).literacy, d = eEl.get(l.id);
+          if (!d) { d = mk('e', text); d.style.setProperty('--c', 'var(--s-' + l.strand + ')'); eEl.set(l.id, d); }
+          else if (d._txt !== text) { d.firstChild.textContent = text; d._txt = text; }
+        });
+      };
+      var V = fg.camera().position.constructor, v = new V(), frameMs = 0;
+      var frame = function () {
+        raf = requestAnimationFrame(frame);
+        var w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+        var t0 = performance.now();
+        var cam = fg.camera(), f = h / (2 * Math.tan(cam.fov * Math.PI / 360)), sumY = {}, cnt = {}, cand = [], placed = [];
+        var proj = function (x, y, z) {
+          v.set(x, y, z); var d = cam.position.distanceTo(v); v.project(cam);
+          if (v.z > 1 || v.z < -1 || Math.abs(v.x) > 1.25 || Math.abs(v.y) > 1.25) return null;
+          return { x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, d: d, r: REF / d };
+        };
+        var allK = kCount <= 24;
+        for (var i = 0; i < cur.length; i++) {
+          var n = cur[i]; if (n.x == null || !n.el) continue;
+          var p = proj(n.x, n.y, n.z), el = n.el;
+          if (p) { sumY[n.layer] = (sumY[n.layer] || 0) + p.y; cnt[n.layer] = (cnt[n.layer] || 0) + 1; }
+          if (!p) { hide(el); continue; }
+          if (n.type === 'S') {
+            var ss = clamp(p.r, .66, 1.15), sw = (labelW(n.name) + 18) * ss / 2;
+            put(el, p.x, p.y, ss, p.d);
+            if (!dimmed(n.id)) placed.push([p.x - sw, p.y - 12 * ss, p.x + sw, p.y + 12 * ss]);
+            continue;
+          }
+          // 知识点名称：选中、悬停、邻域内的优先；其余只标分组、枢纽和离镜头近的。互相压住时让优先级低的让位
+          var pr = n.id === selId ? 4 : n.id === hoverId ? 3 : keep ? (keep.has(n.id) ? 2 : 0) : (n.group || allK || hub.has(n.id) || p.r >= NEAR) ? 1 : 0;
+          if (!pr) { hide(el); continue; }
+          cand.push({ el: el, p: p, pr: pr + (n.group ? .5 : 0) + n.val / 1000 + p.r / 1000, dy: REL * Math.cbrt(nodeVal(n)) * f / p.d + 2, name: n.name });
+        }
+        cand.sort(function (a, b) { return b.pr - a.pr; });
+        for (var c = 0; c < cand.length; c++) {
+          var o = cand[c], sc = clamp(o.p.r, .74, 1.1), hw = labelW(o.name) * sc / 2 + 3, x0 = o.p.x - hw, x1 = o.p.x + hw, y0 = o.p.y + o.dy, y1 = y0 + 17 * sc, hit = false;
+          if (o.pr < 3) for (var q = 0; q < placed.length; q++) { var b = placed[q]; if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) { hit = true; break; } }
+          if (hit) { hide(o.el); continue; }
+          placed.push([x0, y0, x1, y1]);
+          put(o.el, o.p.x, y0, sc, o.p.d);
+        }
+        for (var j = 0; j < activeE.length; j++) {
+          var l = activeE[j], a = nodes.get(l.s), b2 = nodes.get(l.t), pe = !a || !b2 || a.x == null || b2.x == null ? null : proj((a.x + b2.x) / 2, (a.y + b2.y) / 2, (a.z + b2.z) / 2);
+          if (pe) put(eEl.get(l.id), pe.x, pe.y, clamp(pe.r, .72, 1), pe.d); else hide(eEl.get(l.id));
+        }
+        // 三层的名称固定在画布左缘，纵向跟着该层节点的平均位置走
+        aEl.forEach(function (o) {
+          var y = cnt[o.layer] ? sumY[o.layer] / cnt[o.layer] : -1;
+          if (y > 56 && y < h - 70) put(o.el, 14, y, 1, 0); else hide(o.el);
+        });
+        frameMs = frameMs * .9 + (performance.now() - t0) * .1;
+      };
+      // 适应窗口：保持当前视线方向，把镜头对准这批节点的中心，并退到刚好能把它们全部收进画面的距离
+      var doFit = function (anim) {
+        var list = fitIds ? cur.filter(function (n) { return fitIds.has(n.id); }) : cur;
+        list = list.filter(function (n) { return n.x != null; });
+        var w = box.clientWidth, h = box.clientHeight; if (!list.length || !w || !h) return;
+        var cam = fg.camera(), tg = fg.controls().target || { x: 0, y: 0, z: 0 };
+        var lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+        list.forEach(function (n) { [n.x, n.y, n.z].forEach(function (c, i) { lo[i] = Math.min(lo[i], c); hi[i] = Math.max(hi[i], c); }); });
+        var c = lo.map(function (c0, i) { return (c0 + hi[i]) / 2; });
+        var d = [cam.position.x - tg.x, cam.position.y - tg.y, cam.position.z - tg.z], dl = Math.hypot(d[0], d[1], d[2]) || 1;
+        d = d.map(function (x) { return x / dl; });
+        var rl = Math.hypot(d[2], d[0]) || 1, r = [d[2] / rl, 0, -d[0] / rl];
+        var u = [d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0]];
+        var tv = Math.tan(cam.fov * Math.PI / 360), tV = tv * Math.max(.3, 1 - (fitIds ? 230 : 140) / h), tH = tv * w / h * Math.max(.3, 1 - (fitIds ? 200 : 170) / w), dist = fitIds ? 190 : 260;
+        list.forEach(function (n) {
+          var p = [n.x - c[0], n.y - c[1], n.z - c[2]], dot = function (a) { return p[0] * a[0] + p[1] * a[1] + p[2] * a[2]; };
+          dist = Math.max(dist, Math.abs(dot(u)) / tV + dot(d), Math.abs(dot(r)) / tH + dot(d));
+        });
+        fg.cameraPosition({ x: c[0] + d[0] * dist, y: c[1] + d[1] * dist, z: c[2] + d[2] * dist }, { x: c[0], y: c[1], z: c[2] }, anim ? 520 : 0);
+      };
+      var refresh = function () {
+        keep = st.sel ? hood(st.sel) : null; selId = mark(st.sel);
+        fg.nodeColor(fg.nodeColor()).nodeVal(fg.nodeVal()).linkColor(fg.linkColor()).linkWidth(fg.linkWidth())
+          .linkDirectionalParticles(fg.linkDirectionalParticles()).linkDirectionalArrowColor(fg.linkDirectionalArrowColor());
+        syncLabels();
+      };
+      return {
+        fg: fg, nodes: nodes,
+        apply: function () {
+          var prev = new Set(cur.map(function (o) { return o.id; })), ns = [], vl = [];
+          kCount = 0; cCount = 0;
+          VG.nodes.forEach(function (v) { if (v.type === 'K') kCount++; });
+          span = SPAN * Math.max(1, Math.sqrt(kCount / 60));
+          VG.nodes.forEach(function (v) { ns.push(copy(v, prev)); });
+          VG.links.forEach(function (l) { vl.push(l); if (l.type === 'C') cCount++; });
+          ns.sort(function (a, b) { return a.i - b.i; }); vl.sort(function (a, b) { return a.i - b.i; });
+          var ls = vl.map(function (v) {
+            var l = links.get(v.id); if (!l) { l = { id: v.id }; links.set(v.id, l); }
+            l.s = v.source; l.t = v.target; l.type = v.type; l.strand = v.strand; l.kind = v.kind; l.n = v.n; l.agg = !!v.agg; l.main = !!v.main;
+            return l;
+          });
+          var sig = ns.map(function (o) { return o.id; }).join() + '|' + ls.map(function (l) { return l.id; }).join();
+          if (sig !== lastSig) {
+            lastSig = sig; cur = ns; curL = ls; fitIds = null; moved = false;
+            ls.forEach(function (l) { l.source = l.s; l.target = l.t; });
+            if (links.size > 4000) { var live = new Set(ls.map(function (l) { return l.id; })); links.forEach(function (_, id) { if (!live.has(id)) links.delete(id); }); }
+            fg.graphData({ nodes: ns, links: ls });
+            var instant = first; first = false;
+            if (instant) doFit(false);
+            clearTimeout(fitTimer); fitTimer = setTimeout(function () { if (!moved) doFit(!instant); }, 420);
+          }
+          refresh();
+        },
+        focus: refresh,
+        fit: function (anim, ids) { fitIds = ids || null; moved = false; doFit(anim); },
+        resize: function () { var w = box.clientWidth, h = box.clientHeight; if (w && h) fg.width(w).height(h); },
+        retheme: function () { T = theme(); fg.backgroundColor(T.bg); refresh(); },
+        active: function (yes) {
+          if (yes === on) return; on = yes;
+          if (yes) { fg.resumeAnimation(); raf = requestAnimationFrame(frame); } else { fg.pauseAnimation(); cancelAnimationFrame(raf); }
+        },
+        stat: function () { return { nodes: cur.length, links: curL.length, labels: nEl.size + eEl.size, labelMs: +frameMs.toFixed(3) }; }
+      };
+    } catch (err) { if (window.console) console.warn('三维视图不可用，改用平面视图：', err); $('#g3').innerHTML = ''; $('#g3labels').innerHTML = ''; return null; }
+  })();
+
+  function retheme() { if (R2) R2.retheme(); if (R3) R3.retheme(); }
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+    new MutationObserver(retheme).observe(ROOT, { attributes: true, attributeFilter: ['data-theme', 'data-palette', 'class', 'style'] });
+  } catch (err) { /* 主题监听不可用时保持当前配色 */ }
+
+  // ───── 应用筛选 / 选中 ─────
+  var stale3 = true;   // 立体视图没显示时不更新它，切过去再补
+  function apply(refit) {
+    if (st.strands.size !== 1) st.prog = false;
+    compute();
+    st.refused = '';
+    if (tooBig() && (VG.prog || st.scope)) {   // 进阶和邻域两种视图按知识点画，不受层级收起的约束；画不动时不进入，并说明原因
+      st.refused = VG.prog ? '“' + STR.get(VG.prog.strand).name + '”这条线有 ' + VG.prog.car.length + ' 个承载知识点，进阶链路画不动。先选一个学段缩小范围再试。'
+        : '“' + st.scope.label + '”的邻域有 ' + VG.nodes.size + ' 个节点，画不动。换一个更小的分组或单个知识点再试。';
+      if (VG.prog) st.prog = false; else st.scope = null;
+      compute();
+    }
+    if (st.sel && !isOn(st.sel)) st.sel = null;
+    if (R2) R2.apply();
+    if (R3) { if (st.view === '3d') { stale3 = false; R3.apply(); } else stale3 = true; }
+    $('#empty').hidden = vis.C.length > 0 || st.view === 'list';
+    renderControls(); renderTree(); renderModes(); renderStats(); renderDetail(); if (st.view === 'list') renderList();
+    if (refit) fit(false);
+    aiSync();
+  }
+  function fit(anim, ids) {
+    if (st.view === '2d' && R2) R2.fit(anim, ids);
+    else if (st.view === '3d' && R3) R3.fit(true, ids);
+  }
+  // 为了让某一条本身出现在图上，把收着它的那些分组打开（只开它所在的那条路径）
+  function unfoldFor(id) {
+    if (!st.cut.size || st.scope || progWanted()) return false;
+    var before = Array.from(st.cut).join(), ks = [], e;
+    if (GR.has(id)) ks = [id];
+    else if (N.has(id)) {
+      if (N.get(id).type === 'K') ks = [id];
+      else { e = get(byS, id).filter(function (x) { return vis.Cset.has(x); })[0]; if (e) ks = [e.source]; }
+    } else if (E.has(id)) { e = E.get(id); ks = e.type === 'C' ? [e.source] : [e.source, e.target]; }
+    ks.forEach(openPath);
+    return Array.from(st.cut).join() !== before;
+  }
+  function select(id, reveal) {
+    var redo = false, note = '';
+    if (id && !known(id)) return;
+    if (id && reveal && !shown(id)) {
+      if (unfoldFor(id)) { compute(); redo = true; }
+      if (!shown(id) && (st.scope || st.prog)) {
+        note = st.scope ? '这一条不在刚才的邻域范围内，已退出“只看邻域”。' : '这一条不在进阶链路上，已退出学习进阶视图。';
+        exitModes(); compute(); if (unfoldFor(id)) compute(); redo = true;
+      }
+      if (!shown(id)) { resetFilters(); compute(); if (unfoldFor(id)) compute(); redo = true; note = '这一条不在刚才的筛选范围内，已恢复显示全部。'; }
+    }
+    st.sel = id || null;
+    if (redo) apply(false); else { if (R2) R2.focus(); if (R3) R3.focus(); renderDetail(); markTree(); aiSync(); }
+    if (note) $('#detail').insertAdjacentHTML('afterbegin', '<p class="note" style="margin:0 0 10px">' + note + '</p>');
+    if (st.view === 'list') markRow();
+    if (id && reveal) fit(true, hood(id));
+  }
+  function resetFilters() { st.strands.clear(); st.stage = 'all'; st.cats = new Set(G.meta.cats); st.kinds = new Set(Object.keys(KIND)); st.showP = true; $('#showP').checked = true; exitModes(); }
+
+  // ───── 左侧控件 ─────
+  function renderControls() {
+    var counts = {}; Cs.forEach(function (e) { if (cOk(e, true)) counts[e.strand] = (counts[e.strand] || 0) + 1; });
+    $('#strands').innerHTML = SANHUI.map(function (h) {
+      return '<h3>' + h + '</h3><div class="chips">' + G.meta.strands.filter(function (s) { return s.sanhui === h; }).map(function (s) {
+        var n = counts[s.id] || 0, total = cTotal[s.id] || 0;
+        return '<button type="button" class="chip" data-strand="' + s.id + '" style="--c:var(--s-' + s.id + ')" aria-pressed="' + st.strands.has(s.id) + '"' + (total ? '' : ' disabled') +
+          ' title="初中：' + s.c + (s.g ? '；高中：' + s.g : '；高中课标无此项') + (total ? '' : '（试点中暂无）') + '"><span class="dot"></span>' + s.name + '<span class="n">' + n + '</span></button>';
+      }).join('') + '</div>';
+    }).join('');
+    $('#stage').innerHTML = [['all', '全部'], ['初中', '初中'], ['高中', '高中']].map(function (o) { return '<button type="button" data-stage="' + o[0] + '" aria-pressed="' + (st.stage === o[0]) + '">' + o[1] + '</button>'; }).join('');
+    $('#cats').innerHTML = G.meta.cats.map(function (c) { return '<button type="button" class="chip plain" data-cat="' + c + '" aria-pressed="' + st.cats.has(c) + '">' + c + '情境</button>'; }).join('');
+    $('#kinds').innerHTML = Object.keys(KIND).map(function (k) { return '<button type="button" class="chip plain" data-kind="' + k + '" aria-pressed="' + st.kinds.has(k) + '">' + KIND[k] + '</button>'; }).join('');
+    var one = st.strands.size === 1, p = VG.prog, box = $('#prog');
+    box.disabled = !one; box.checked = one && st.prog;
+    $('#prognote').textContent = p
+      ? '承载“' + STR.get(p.strand).name + '”的知识点 ' + p.car.length + ' 个，进阶关系 ' + p.edges.length + ' 条' + (p.main.length ? '，主线 ' + p.main.length + ' 阶' : '，没有连成链') + (p.iso.length ? '，' + p.iso.length + ' 个没有连进来' : '') + '。再点别的素养可直接切换。'
+      : one ? '勾选后：沿知识的先后关系，把承载“' + STR.get(Array.from(st.strands)[0]).name + '”的知识点连成由浅入深的链。'
+        : '只选一条素养线时可用：沿知识的先后关系，把承载这条素养的知识点连成由浅入深的链。';
+  }
+  function toggle(set, v, all) { if (set.has(v)) { if (set.size > 1 || !all) set.delete(v); } else set.add(v); }
+  $('#filters').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.strand) {
+      // 进阶视图里素养线是单选：点另一条就换过去
+      if (st.prog && !st.strands.has(b.dataset.strand)) { st.strands = new Set([b.dataset.strand]); st.sel = null; }
+      else toggle(st.strands, b.dataset.strand);
+    }
+    else if (b.dataset.stage) st.stage = b.dataset.stage;
+    else if (b.dataset.cat) toggle(st.cats, b.dataset.cat, true);
+    else if (b.dataset.kind) toggle(st.kinds, b.dataset.kind, true);
+    else if (b.id === 'reset') resetFilters();
+    else return;
+    apply(true);
+  });
+  $('#showP').addEventListener('change', function () { st.showP = this.checked; apply(false); });
+  $('#prog').addEventListener('change', function () { act(this.checked ? 'prog-on' : 'prog-off'); });
+
+  // ───── 知识层级树 ─────
+  var treeOpen = new Set();
+  GR.forEach(function (g) { if (g.level === 'stage' || g.level === 'area') treeOpen.add(g.id); });
+  // 选中知识点或分组时，把树上通往它的那条路径打开
+  var treeSel = null;
+  function syncTreeSel() {
+    var id = st.sel && ((N.has(st.sel) && N.get(st.sel).type === 'K') || GR.has(st.sel)) ? st.sel : null, changed = false;
+    if (id && id !== treeSel) chain(id).forEach(function (g) { if (!treeOpen.has(g)) { treeOpen.add(g); changed = true; } });
+    treeSel = id;
+    return changed;
+  }
+  function renderTree() {
+    if (!GR.size) { $('#treebox').hidden = true; $('#sideTabs').hidden = true; return; }
+    syncTreeSel();
+    var modes = !!(st.scope || VG.prog), lv = modes ? 'leaf' : curLevel();
+    $('#lvl').innerHTML = [['leaf', '知识点']].concat(LEVELS.slice(1).reverse().map(function (l) { return [l.id, l.name]; })).map(function (o) {
+      return '<button type="button" data-level="' + o[0] + '" aria-pressed="' + (lv === o[0]) + '" title="图上按' + o[1] + '显示">' + o[1] + '</button>';
+    }).join('');
+    var onN = {};
+    vis.K.forEach(function (k) { chain(k).forEach(function (g) { onN[g] = (onN[g] || 0) + 1; }); });
+    var row = function (id, depth, under) {
+      var pad = ' style="padding-left:' + depth * 11 + 'px"', g = GR.get(id);
+      if (!g) return '<div class="trow lv-k' + (vis.K.has(id) ? '' : ' off') + '" data-row="' + id + '"' + pad + '><span class="kdot">●</span><button type="button" class="tn" data-go="' + id + '">' + esc(N.get(id).name) + '</button></div>';
+      var n = onN[id] || 0, open = treeOpen.has(id), f = !modes && (under || st.cut.has(id));
+      var h = '<div class="trow lv-' + g.level + (n ? '' : ' off') + '" data-row="' + id + '"' + pad + '>' +
+        '<button type="button" class="tc" data-topen="' + id + '" aria-expanded="' + open + '" aria-label="' + (open ? '收拢' : '列出') + esc(g.name) + '的下一层">' + (open ? '▾' : '▸') + '</button>' +
+        '<button type="button" class="tn" data-go="' + id + '">' + esc(g.name) + '</button><span class="n">' + (n === g.leaves.length ? n : n + '/' + g.leaves.length) + '</span>' +
+        '<button type="button" class="fold' + (f ? ' on' : '') + '" data-fold="' + id + '" title="' + (f ? '在图上展开这个分组' : '在图上把它合成一个节点') + '">' + (f ? '已收起' : '收起') + '</button></div>';
+      if (open) g.kids.forEach(function (c) { h += row(c, depth + 1, f); });
+      return h;
+    };
+    $('#tree').innerHTML = TOPS.map(function (id) { return row(id, 0, false); }).join('');
+    markTree();
+  }
+  function markTree() {
+    if (syncTreeSel()) return renderTree();
+    var t = $('#tree'), old = t.querySelector('.trow.sel'), now = st.sel && (N.has(st.sel) || GR.has(st.sel)) ? t.querySelector('[data-row="' + st.sel + '"]') : null;
+    if (old && old !== now) old.classList.remove('sel');
+    if (now) { now.classList.add('sel'); if (old !== now && now.scrollIntoView && $('#side').dataset.tab === 'treebox') now.scrollIntoView({ block: 'nearest' }); }
+  }
+  $('#sideTabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    $('#side').dataset.tab = b.dataset.side;
+    $('#sideTabs').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+  $('#treebox').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.level) return act('level', b.dataset.level);
+    if (b.dataset.topen) { if (!treeOpen.delete(b.dataset.topen)) treeOpen.add(b.dataset.topen); return renderTree(); }
+    if (b.dataset.fold) return act(!(st.scope || VG.prog) && isFolded(b.dataset.fold) ? 'unfold' : 'fold', b.dataset.fold);
+    var id = b.dataset.go; if (!id) return;
+    if (isOn(id)) { select(id, false); fit(true, hood(id)); } else select(id, true);
+  });
+
+  // ───── 画布上方的状态条 ─────
+  function renderModes() {
+    var h = '', p = VG.prog, n = VG.nodes.size;
+    if (p) h += '<span>学习进阶 · ' + esc(STR.get(p.strand).name) + '：' + (p.main.length ? '主线 ' + p.main.length + ' 阶' : '没有连成链') + '，共 ' + p.car.length + ' 个知识点' + (p.lean ? '（节点较多，情境未画出）' : '') + '<button type="button" data-act="prog-off">退出</button></span>';
+    if (st.scope) h += '<span>只看邻域 · “' + esc(st.scope.label) + '”周围 ' + st.scope.hops + ' 步，' + n + ' 个节点' +
+      (!VG.scopeMore ? '' : n + VG.scopeMore > HARD ? '（再扩一圈要加 ' + VG.scopeMore + ' 个，画不动）' : '<button type="button" data-act="more">再扩一圈（+' + VG.scopeMore + '）</button>') + '<button type="button" data-act="unscope">退出</button></span>';
+    if (st.auto && !p && !st.scope && curLevel() === st.auto) h += '<span class="warn">节点较多，先按“' + LVN[st.auto] + '”合并显示。选中一个分组后再点一次可展开。</span>';
+    if (st.refused) h += '<span class="warn">' + esc(st.refused) + '</span>';
+    if (st.capped && !p && !st.scope) h += '<span class="warn">按“' + (LVN[st.capped] || '知识点') + '”全部展开节点太多，先停在“' + (LVN[curLevel()] || '当前层级') + '”。可以先筛选，或只展开要看的分组。</span>';
+    if (n > BUDGET || VG.links.size > LINKS) h += '<span class="warn">图上有 ' + n + ' 个节点、' + VG.links.size + ' 条连线，操作可能变慢：可以按层级收起、加筛选，或只看某个节点的邻域。</span>';
+    $('#modebar').innerHTML = h;
+    $('#lg3g').style.display = VG.groups ? '' : 'none';
+    $('#lg3p').style.display = p ? '' : 'none';
+  }
+  $('#modebar').addEventListener('click', function (ev) { var b = ev.target.closest('[data-act]'); if (b) act(b.dataset.act, b.dataset.id); });
+
+  function renderStats() {
+    var kT = Kn.length, sT = Sn.length;
+    var f = function (a, b) { return a === b ? '<b>' + b + '</b>' : '<b>' + a + '</b>/' + b; };
+    $('#stats').innerHTML = '知识 ' + f(vis.K.size, kT) + ' · 情境 ' + f(vis.S.size, sT) + ' · 认知边 ' + f(vis.C.length, Cs.length) +
+      (VG.groups ? ' · 图上合并为 <b>' + VG.nodes.size + '</b> 个节点' : '');
+  }
+
+  // ───── 详情 ─────
+  function lit(e) { return '<span class="lit" style="--c:var(--s-' + e.strand + ')">' + esc(e.literacy) + '</span>'; }
+  function tag(kind) { return '<span class="tag ' + kind + '">' + KIND[kind] + (kind === 'inf' ? ' · 待审' : '') + '</span>'; }
+  function go(id, text) { return '<button type="button" class="go" data-go="' + id + '">' + esc(text || nameOf(id)) + '</button>'; }
+  function src(x, fallback) {
+    if (!x.src) return '<p class="meta">' + fallback + '</p>';
+    var d = G.meta.docs[x.src.doc];
+    return '<blockquote class="quote">' + esc(x.src.quote) + '</blockquote><div class="cite">《' + esc(d.name) + '》' + (x.src.ref ? esc(x.src.ref) + '，' : '') + 'PDF 第 ' + x.src.page + ' 页</div>';
+  }
+  function sec(title, body) { return body ? '<div class="sec"><h3>' + title + '</h3>' + body + '</div>' : ''; }
+  function idea(title, body) { return '<div class="idea"><b>' + title + '</b>' + body + '</div>'; }
+  function names(ids) { return ids.map(function (id) { return go(id); }).join('、'); }
+  function crumb(id) { var p = chain(id); return p.length ? '<div class="crumb">' + p.map(function (g) { return go(g); }).join(' › ') + '</div>' : ''; }
+  function btn(a, id, text) { return '<button type="button" class="btn" data-act="' + a + '" data-id="' + id + '">' + text + '</button>'; }
+  function scopeBtn(id) {
+    var mine = st.scope && st.scope.label === nameOf(id);
+    return mine ? (VG.scopeMore && VG.nodes.size + VG.scopeMore <= HARD ? btn('more', id, '再扩一圈（+' + VG.scopeMore + '）') : '') + btn('unscope', id, '退出邻域视图') : btn('scope', id, '只看它的邻域');
+  }
+  function strandBars(list) {
+    var max = 0, rows = G.meta.strands.map(function (s) { var a = list.filter(function (e) { return e.strand === s.id; }).length; max = Math.max(max, a); return [s, a]; });
+    return '<div class="bars">' + rows.map(function (r) {
+      return '<span class="lit" style="--c:var(--s-' + r[0].id + ');font-weight:400">' + r[0].name + '</span><span><span class="bar" style="display:block;--c:var(--s-' + r[0].id + ');width:' + (max ? r[1] / max * 100 : 0) + '%"></span></span><span class="v">' + r[1] + '</span>';
+    }).join('') + '</div>';
+  }
+  function more(list, n, f, sep) { return list.slice(0, n).map(f).join(sep == null ? '' : sep) + (list.length > n ? '<span class="meta"> 等 ' + list.length + ' 项</span>' : ''); }
+
+  function detailK(n) {
+    var cs = get(byK, n.id).slice().sort(sOrder), h = '';
+    h += '<div class="kicker">知识点 · ' + n.stage + ' · ' + esc(n.unit) + '</div><h2>' + esc(n.name) + '</h2>' + crumb(n.id) + '<p class="desc">' + esc(n.desc) + '</p>';
+    h += '<div class="acts">' + scopeBtn(n.id) + '</div>';
+    h += sec('课标内容要求', src(n));
+    var ps = get(pre, n.id).map(function (e) { return e.source; }), ss = get(suc, n.id).map(function (e) { return e.target; });
+    h += sec('知识的先后', (ps.length ? '<div><span class="meta">先序　</span>' + names(ps) + '</div>' : '') + (ss.length ? '<div><span class="meta">后继　</span>' + names(ss) + '</div>' : ''));
+    h += sec('在情境中表现为哪些素养（' + cs.length + '）', cs.length ? '<ul class="items">' + cs.map(function (e) {
+      return '<li>' + lit(e) + ' <span class="meta">于</span> ' + go(e.target) + ' ' + tag(e.kind) + '<button type="button" class="go perf" data-go="' + e.id + '">' + esc(e.perf) + '</button></li>';
+    }).join('') + '</ul>' : '<p class="meta">试点中还没有为它配置情境。</p>');
+    var ideas = '';
+    var bySt = group(cs, 'strand');
+    bySt.forEach(function (list) {
+      if (list.length > 1) ideas += idea('一题多境 · ' + esc(list[0].literacy), '同一个知识点、同一条素养线，可以换用 ' + names(list.map(function (e) { return e.target; })) + ' 做变式，考查迁移。');
+    });
+    var co = new Map();
+    cs.forEach(function (e) { get(byS, e.target).forEach(function (o) { if (o.source !== n.id) (co.get(o.source) || co.set(o.source, new Set()).get(o.source)).add(e.target); }); });
+    var same = [], cross = [];
+    Array.from(co.keys()).sort(kOrder).forEach(function (k) { (N.get(k).stage === n.stage ? same : cross).push(k); });
+    var coLine = function (k) { return '<li>' + go(k) + ' <span class="meta">— 共用情境：' + Array.from(co.get(k)).map(function (s) { return esc(N.get(s).name); }).join('、') + '</span></li>'; };
+    if (same.length) ideas += idea('综合命题线索', '这些知识点与它出现在同一情境里，可以在一道题中串联：<ul class="items">' + same.map(coLine).join('') + '</ul>');
+    if (cross.length) ideas += idea(n.stage === '初中' ? '向高中延伸' : '从初中接续', '同一情境在另一学段对应的知识，可用于衔接教学或分层设问：<ul class="items">' + cross.map(coLine).join('') + '</ul>');
+    h += sec('出题与备课启发', ideas);
+    return h;
+  }
+  function detailS(n) {
+    var cs = get(byS, n.id).slice().sort(function (a, b) { return kOrder(a.source, b.source) || sOrder(a, b); }), h = '';
+    h += '<div class="kicker">问题情境 · ' + n.cat + '情境 ' + tag(n.kind) + '</div><h2>' + esc(n.name) + '</h2><p class="desc">' + esc(n.desc) + '</p>';
+    h += '<div class="acts">' + scopeBtn(n.id) + '</div>';
+    h += sec('课标出处', src(n, '课标中没有这个情境，由模型依据常见教学素材补充，需人工审校。'));
+    h += sec('围绕这个情境的设问阶梯（' + cs.length + '）', '<ul class="items">' + cs.map(function (e) {
+      return '<li><span class="meta">' + N.get(e.source).stage + '</span> ' + go(e.source) + ' ' + lit(e) + ' ' + tag(e.kind) + '<button type="button" class="go perf" data-go="' + e.id + '">' + esc(e.perf) + '</button></li>';
+    }).join('') + '</ul>');
+    var ks = uniq(cs.map(function (e) { return e.source; })), strs = uniq(cs.map(function (e) { return e.literacy; })), stages = uniq(cs.map(function (e) { return e.stage; }));
+    var ideas = idea('一境多问', '这个情境联结了 ' + ks.length + ' 个知识点、' + strs.length + ' 种素养表现（' + strs.map(esc).join('、') + '）。上面的表现描述按学习顺序排列，可直接改写成由浅入深的小问。');
+    if (stages.length > 1) ideas += idea('初高中衔接', '初中和高中的知识都落在这个情境上，适合做“同一情境、不同学段”的对比设计。');
+    if (ks.length > 1) ideas += idea('知识之间的关联', names(ks) + ' 通过这个情境联系在一起——素养体现在把它们关联起来的能力上。');
+    h += sec('出题与备课启发', ideas);
+    return h;
+  }
+  function detailC(e) {
+    var k = N.get(e.source), s = N.get(e.target), sd = STR.get(e.strand), h = '';
+    h += '<div class="kicker">认知关系 · ' + sd.sanhui + ' · ' + tag(e.kind) + '</div><h2>' + esc(e.perf) + '</h2>';
+    h += '<p class="desc">' + go(k.id) + ' <span class="meta">—</span> ' + lit(e) + ' <span class="meta">→</span> ' + go(s.id) + '</p>';
+    h += sec('依据', src(e, '课标没有直接写到这条联系，由模型依据素养内涵推断，需人工审校。') +
+      (e.kind === 'link' ? '<p class="meta">课标写明了这个知识与情境的联系；归入“' + esc(e.literacy) + '”是依据素养内涵作的推断。</p>' : ''));
+    var ideas = '';
+    var a = get(byK, k.id).filter(function (o) { return o.strand === e.strand && o.id !== e.id; });
+    if (a.length) ideas += idea('换情境（变式）', '同样考查“' + esc(k.name) + '”的' + esc(e.literacy) + '，还可以用 ' + names(a.map(function (o) { return o.target; })) + '。');
+    var b = get(byS, s.id).filter(function (o) { return o.strand === e.strand && o.source !== k.id; });
+    if (b.length) ideas += idea('换知识（同一素养线）', '在这个情境里，同一条素养线还落在 ' + names(uniq(b.map(function (o) { return o.source; })).sort(kOrder)) + ' 上。');
+    var c = get(byK, k.id).filter(function (o) { return o.target === s.id && o.id !== e.id; });
+    if (c.length) ideas += idea('换角度（同一知识与情境）', '<ul class="items">' + c.map(function (o) { return '<li>' + lit(o) + '<button type="button" class="go perf" data-go="' + o.id + '">' + esc(o.perf) + '</button></li>'; }).join('') + '</ul>');
+    h += sec('出题与备课启发', ideas);
+    return h;
+  }
+  function detailP(e) {
+    return '<div class="kicker">结构关系 · 先序 → 后继</div><h2>' + esc(N.get(e.source).name) + ' → ' + esc(N.get(e.target).name) + '</h2>' +
+      '<p class="desc">' + go(e.source) + ' 是 ' + go(e.target) + ' 的先序知识。结构关系只表达课程内容的先后，不带素养维度。</p>' +
+      sec('依据', src(e, '按课标内容的编排顺序推断，课标没有逐条写明。'));
+  }
+  // 分组（学段、领域、单元、小节）：这一层的汇总
+  function detailG(g) {
+    var inG = new Set(g.leaves), on = g.leaves.filter(function (k) { return vis.K.has(k); }), cs = vis.C.filter(function (e) { return inG.has(e.source); });
+    var modes = !!(st.scope || VG.prog), folded = !modes && isFolded(g.id), h = '';
+    h += '<div class="kicker">' + LVN[g.level] + ' · ' + g.stage + (folded ? ' · 图上已收起' : '') + '</div><h2>' + esc(g.name) + '</h2>' + crumb(g.id);
+    h += '<p class="desc">含 ' + g.leaves.length + ' 个知识点' + (on.length < g.leaves.length ? '（当前筛选下可见 ' + on.length + ' 个）' : '') + '，当前子图里它们通过 ' + cs.length + ' 条认知边联结 ' + uniq(cs.map(function (e) { return e.target; })).length + ' 个情境。</p>';
+    h += '<div class="acts">' + (modes ? '' : folded ? btn('unfold', g.id, '在图上展开') : btn('fold', g.id, '在图上收成一个节点')) + scopeBtn(g.id) + '</div>';
+    if (g.src) h += sec('课标位置', '<div class="cite">《' + esc(G.meta.docs[g.src.doc].name) + '》“' + esc(g.src.mark) + '”，PDF 第 ' + g.src.page + ' 页</div>');
+    if (cs.length) h += sec('素养分布', strandBars(cs));
+    h += sec(g.kids.length && GR.has(g.kids[0]) ? '下一层（' + g.kids.length + '）' : '知识点（' + g.kids.length + '）', '<ul class="items">' + g.kids.map(function (c) {
+      return '<li>' + go(c) + (GR.has(c) ? ' <span class="meta">' + GR.get(c).leaves.length + ' 个知识点</span>' : '') + '</li>';
+    }).join('') + '</ul>');
+    var sc = new Map(); cs.forEach(function (e) { sc.set(e.target, (sc.get(e.target) || 0) + 1); });
+    var top = Array.from(sc.keys()).sort(function (a, b) { return sc.get(b) - sc.get(a) || N.get(a).i - N.get(b).i; });
+    if (top.length) h += sec('联结最多的情境', '<ul class="items">' + more(top, 8, function (s) { return '<li>' + go(s) + ' <span class="meta">' + sc.get(s) + ' 条认知边</span></li>'; }) + '</ul>');
+    var before = [], after = [];
+    g.leaves.forEach(function (k) {
+      get(pre, k).forEach(function (e) { if (!inG.has(e.source)) before.push(e.source); });
+      get(suc, k).forEach(function (e) { if (!inG.has(e.target)) after.push(e.target); });
+    });
+    before = uniq(before).sort(kOrder); after = uniq(after).sort(kOrder);
+    h += sec('与外部知识的先后', (before.length ? '<div><span class="meta">先修　</span>' + more(before, 10, function (k) { return go(k); }, '、') + '</div>' : '') + (after.length ? '<div><span class="meta">后续　</span>' + more(after, 10, function (k) { return go(k); }, '、') + '</div>' : ''));
+    return h;
+  }
+  function detailSC(v) {
+    return '<div class="kicker">问题情境 · 按类型合并</div><h2>' + esc(v.name) + '（' + v.members.length + '）</h2>' +
+      '<p class="desc">这些情境目前只和收起的分组相连，所以先并成一个节点。展开任何一个与它相连的分组，相关的情境就会单独显示。</p>' +
+      sec('包含的情境', '<ul class="items">' + v.members.slice().sort(function (a, b) { return N.get(a).i - N.get(b).i; }).map(function (s) { return '<li>' + go(s) + ' ' + tag(N.get(s).kind) + '</li>'; }).join('') + '</ul>');
+  }
+  function detailA(l) {
+    var es = l.members.map(function (id) { return E.get(id); }).sort(function (a, b) { return kOrder(a.source, b.source) || N.get(a.target).i - N.get(b.target).i; }), sd = STR.get(l.strand);
+    return '<div class="kicker">合并的认知边 · ' + sd.sanhui + '</div><h2>' + esc(nameOf(l.source)) + ' → ' + esc(nameOf(l.target)) + '</h2>' +
+      '<p class="desc">这条边合并了 ' + l.n + ' 条“' + esc(sd.name) + '”认知边。线的粗细按其中依据最强的一条画，越粗表示条数越多。</p>' +
+      (GR.has(l.source) ? '<div class="acts">' + btn('unfold', l.source, '展开“' + esc(nameOf(l.source)) + '”') + '</div>' : '') +
+      sec('其中的认知边（' + l.n + '）', '<ul class="items">' + more(es, 30, function (e) {
+        return '<li>' + go(e.source) + ' ' + lit(e) + ' <span class="meta">于</span> ' + go(e.target) + ' ' + tag(e.kind) + '<button type="button" class="go perf" data-go="' + e.id + '">' + esc(e.perf) + '</button></li>';
+      }) + '</ul>');
+  }
+  function detailQ(l) {
+    return '<div class="kicker">合并的先后关系</div><h2>' + esc(nameOf(l.source)) + ' → ' + esc(nameOf(l.target)) + '</h2>' +
+      '<p class="desc">“' + esc(nameOf(l.source)) + '”里有知识点是“' + esc(nameOf(l.target)) + '”里某些知识点的先序，共 ' + l.n + ' 条。</p>' +
+      sec('其中的先后关系', '<ul class="items">' + more(l.members, 30, function (id) { var e = E.get(id); return '<li>' + go(e.source) + ' <span class="meta">→</span> ' + go(e.target) + (e.src ? ' <span class="tag std">课标有据</span>' : '') + '</li>'; }) + '</ul>');
+  }
+  function perfOf(k, strand) { return get(byK, k).filter(function (e) { return e.strand === strand && vis.Cset.has(e); }); }
+  // 进阶视图里的一条箭头
+  function detailGp(l) {
+    var p = VG.prog, sd = STR.get(p.strand), h = '';
+    var side = function (k) {
+      return '<div class="idea"><b>' + go(k) + ' <span class="meta">' + N.get(k).stage + ' · 第 ' + (p.depth.get(k) + 1) + ' 阶</span></b><ul class="items">' + perfOf(k, p.strand).map(function (e) {
+        return '<li><span class="meta">于</span> ' + go(e.target) + ' ' + tag(e.kind) + '<button type="button" class="go perf" data-go="' + e.id + '">' + esc(e.perf) + '</button></li>';
+      }).join('') + '</ul></div>';
+    };
+    h += '<div class="kicker">进阶关系 · ' + esc(sd.name) + (l.main ? ' · 主线' : '') + '</div><h2>' + esc(nameOf(l.source)) + ' → ' + esc(nameOf(l.target)) + '</h2>';
+    h += '<p class="desc">两个知识点都承载“' + esc(sd.name) + '”，并且在知识的先后关系上前者在先' + (l.via.length ? '，中间隔着 ' + names(l.via) + '（不承载这条素养线，图上略去）' : '') + '。</p>';
+    h += sec('这条素养线在两端的表现', side(l.source) + side(l.target));
+    h += sec('所依据的先后关系', '<ul class="items">' + l.ps.map(function (id) {
+      var e = E.get(id);
+      return '<li>' + esc(N.get(e.source).name) + ' <span class="meta">→</span> ' + esc(N.get(e.target).name) + ' ' + (e.src ? '<span class="tag std">课标有据</span>' + src(e) : '<span class="tag inf">按编排顺序推断</span>') + '</li>';
+    }).join('') + '</ul>');
+    return h;
+  }
+  // 进阶视图的总览：逐阶列出知识点和这条素养线在它上面的表现
+  function detailProg(p) {
+    var sd = STR.get(p.strand), h = '', line = function (k, main) {
+      var es = perfOf(k, p.strand);
+      return '<div style="margin-top:4px"><span class="kn">' + go(k) + '</span> <span class="meta">' + N.get(k).stage + (main ? ' · 主线' : '') + '</span>' +
+        more(es, 2, function (e) { return '<button type="button" class="go perf pf" data-go="' + e.id + '">' + esc(e.perf) + '</button>'; }) + '</div>';
+    };
+    h += '<div class="kicker">学习进阶 · ' + sd.sanhui + '</div><h2>“' + esc(sd.name) + '”沿知识先后的进阶链路</h2>';
+    h += '<p class="desc">初中称“' + esc(sd.c) + '”' + (sd.g ? '，高中称“' + esc(sd.g) + '”' : '，高中课标没有对应的素养') + '。图上只留下承载这条素养线的知识点，箭头从先学的指向后学的；粗箭头是其中最长的一条主线。</p>';
+    h += '<p class="note" style="margin:0 0 4px">承载知识点 ' + p.car.length + ' 个 · 进阶关系 ' + p.edges.length + ' 条 · ' + (p.main.length ? '主线 ' + p.main.length + ' 阶' : '没有连成链') + (p.iso.length ? ' · ' + p.iso.length + ' 个没有连进来' : '') +
+      '<br>用到先后关系 ' + p.pUsed + ' 条，其中 ' + p.pQuoted + ' 条有课标原文，其余按课标编排顺序推断。</p>';
+    h += '<div class="acts">' + btn('prog-off', '', '退出进阶视图') + '</div>';
+    var body = '';
+    p.levels.forEach(function (ks, d) {
+      ks = ks.filter(function (k) { return !p.isoSet.has(k); }).sort(function (a, b) { return (p.mainSet.has(b) ? 1 : 0) - (p.mainSet.has(a) ? 1 : 0) || kOrder(a, b); });
+      if (ks.length) body += '<li' + (ks.some(function (k) { return p.mainSet.has(k); }) ? ' class="onmain"' : '') + '><span class="lv">第 ' + (d + 1) + ' 阶</span>' + ks.map(function (k) { return line(k, p.mainSet.has(k)); }).join('') + '</li>';
+    });
+    h += sec('由浅入深', body ? '<ol class="steps" style="--c:var(--s-' + p.strand + ')">' + body + '</ol>' : '<p class="meta">承载这条素养线的知识点之间没有先后关系，连不成链。</p>');
+    if (p.iso.length) h += sec('没有连进链路的知识点（' + p.iso.length + '）', '<p class="meta" style="margin:0 0 4px">它们承载这条素养线，但和其他承载点之间没有先后关系。</p>' + p.iso.map(function (k) { return line(k, false); }).join(''));
+    h += sec('怎么读', '<p class="desc" style="margin:0">“阶”是按知识的先后关系排出来的：一个知识点排在第几阶，取决于它前面最长要先学几个承载点。它不是课标对素养水平的划分，同一阶之内也不分先后。备课时可以顺着主线看这条素养在不同知识上的表现怎样变化。</p>');
+    return h;
+  }
+  function detailHome() {
+    var kinds = Object.keys(KIND).map(function (k) { return KIND[k] + ' ' + vis.C.filter(function (e) { return e.kind === k; }).length; }).join(' · ');
+    return '<div class="kicker">' + esc(G.meta.title) + '</div><h2>素养长在知识与情境的联系上</h2>' +
+      '<p class="desc">圆球是知识点，方框是问题情境。每条彩色的边表示“这个知识在这个情境中的运用，体现了哪种素养”，并配有一句可观测的表现描述。立体视图里，初中知识在上层、情境在中层、高中知识在下层。</p>' +
+      sec('怎么用', '<ol class="how"><li>在左侧选一个素养维度，只看这条线上的子图；再勾选“学习进阶链路”，看它沿知识先后怎样由浅入深。</li><li>点知识点：看它在哪些情境里、以哪些素养出现，以及可与哪些知识综合命题。</li><li>点情境：得到一组由浅入深的设问线索。</li><li>点一条边：看课标依据和变式方向。</li><li>左侧的“知识层级”可以把单元、领域收成一个节点，先看大结构再逐层展开。</li><li>切到“AI 解读”，可以就选中的内容或当前子图提问。</li></ol>') +
+      sec('当前子图的素养分布', strandBars(vis.C) + '<p class="note">认知边 ' + vis.C.length + ' 条：' + kinds + '</p>') +
+      sec('关于可信度', '<p class="desc" style="margin:0">知识点全部取自课标“内容要求”原文。标为“课标明示”“课标关联”的条目可在详情里看到原文与页码；“模型推断”是为了让网络完整而补充的，尚未经人审校，使用时请自行判断。两个学段素养名称的对应（如“模型观念”与“数学建模”归为一条线）也是本图谱的处理方式，课标没有逐条写明。</p>');
+  }
+  function renderDetail() {
+    var id = st.sel, h, l;
+    if (!id) h = VG.prog ? detailProg(VG.prog) : detailHome();
+    else if (N.has(id)) h = N.get(id).type === 'K' ? detailK(N.get(id)) : detailS(N.get(id));
+    else if (E.has(id)) h = E.get(id).type === 'C' ? detailC(E.get(id)) : detailP(E.get(id));
+    else if (GR.has(id)) h = detailG(GR.get(id));
+    else if (VG.nodes.has(id)) h = detailSC(VG.nodes.get(id));
+    else if (VG.links.has(id)) { l = VG.links.get(id); h = l.type === 'G' ? detailGp(l) : l.type === 'C' ? detailA(l) : detailQ(l); }
+    else h = detailHome();
+    $('#detail').innerHTML = (id ? '<div class="dbar"><button type="button" class="link" data-go="">← ' + (VG.prog ? '返回进阶总览' : '返回总览') + '</button><button type="button" class="link" data-ask="1">让 AI 解读 →</button></div>' : '') + h;
+    $('#detail').scrollTop = 0;
+  }
+  $('#detail').addEventListener('click', function (ev) {
+    if (ev.target.closest('[data-ask]')) { setTab('ai'); var q0 = quick()[0]; if (ai.state === 'ready' && !ai.busy) ask(q0[1]); return; }
+    var a = ev.target.closest('[data-act]'); if (a) return act(a.dataset.act, a.dataset.id);
+    var b = ev.target.closest('[data-go]'); if (b) select(b.dataset.go || null, true);
+  });
+  function setTab(t) {
+    st.tab = t;
+    $('#rtabs').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.t === t); });
+    $('#detail').hidden = t !== 'detail'; $('#ai').hidden = t !== 'ai';
+    if (t === 'ai') { if (ai.state === 'off' || ai.state === 'nokey') aiProbe(0); else aiSync(); var box = $('#aimsgs'); box.scrollTop = box.scrollHeight; }
+  }
+  $('#rtabs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) setTab(b.dataset.t); });
+
+  // ───── 清单视图 ─────
+  var LIST_MAX = 400;
+  function renderList() {
+    var rows = vis.C.slice().sort(function (a, b) { return kOrder(a.source, b.source) || sOrder(a, b); }), rest = Math.max(0, rows.length - LIST_MAX);
+    $('#list').innerHTML = rows.length ? '<table><thead><tr><th>知识点</th><th>素养</th><th>情境</th><th>表现描述</th><th>依据</th></tr></thead><tbody>' + rows.slice(0, LIST_MAX).map(function (e) {
+      return '<tr data-id="' + e.id + '"><td>' + esc(N.get(e.source).name) + ' <span class="meta">' + e.stage + '</span></td><td class="nw">' + lit(e) + '</td><td>' + esc(N.get(e.target).name) + '</td><td>' + esc(e.perf) + '</td><td class="nw">' + tag(e.kind) + '</td></tr>';
+    }).join('') + '</tbody></table>' + (rest ? '<p class="note" style="padding:0 14px 14px">只列出前 ' + LIST_MAX + ' 条，还有 ' + rest + ' 条。加上筛选条件可以缩小范围。</p>' : '') : '';
+    markRow();
+  }
+  function markRow() { $('#list').querySelectorAll('tr.on').forEach(function (r) { r.classList.remove('on'); }); if (st.sel && E.has(st.sel)) { var r = $('#list').querySelector('tr[data-id="' + st.sel + '"]'); if (r) r.classList.add('on'); } }
+  $('#list').addEventListener('click', function (ev) { var r = ev.target.closest('tr[data-id]'); if (r) select(r.dataset.id, false); });
+
+  function setView(v) {
+    if ((v === '3d' && !R3) || (v === '2d' && !R2)) return;
+    st.view = v; tip.hidden = true;
+    $('#view').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === v); });
+    $('#list').hidden = v !== 'list';
+    $('#cy').style.visibility = v === '2d' ? '' : 'hidden';
+    $('#g3wrap').style.visibility = v === '3d' ? '' : 'hidden';
+    $('#legend3').hidden = v !== '3d'; $('#legend2').hidden = v !== '2d'; $('#zoomctl').hidden = v === 'list';
+    $('#empty').hidden = vis.C.length > 0 || v === 'list';
+    if (R3) R3.active(v === '3d');
+    if (v === '3d') { R3.resize(); if (stale3) { stale3 = false; R3.apply(); } }
+    else if (v === '2d') { R2.show(); R2.fit(false, st.sel ? hood(st.sel) : null); }
+    else renderList();
+  }
+  $('#view').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b && !b.disabled) setView(b.dataset.v); });
+  $('#fit').addEventListener('click', function () { fit(true); });
+
+  // ───── 搜索 ─────
+  var q = $('#q'), hits = $('#hits');
+  function search() {
+    var t = q.value.trim().toLowerCase(); if (!t) { hits.hidden = true; return; }
+    var out = [];
+    G.nodes.forEach(function (n) { if ((n.name + ' ' + (n.unit || '') + ' ' + n.desc).toLowerCase().indexOf(t) >= 0) out.push([n.name.toLowerCase().indexOf(t) >= 0 ? 0 : 1, n.id, n.type === 'K' ? n.stage + '知识' : '情境', n.name]); });
+    GR.forEach(function (g) { if (g.name.toLowerCase().indexOf(t) >= 0) out.push([1, g.id, g.stage + LVN[g.level], g.name]); });
+    Cs.forEach(function (e) { if (e.perf.toLowerCase().indexOf(t) >= 0 || e.literacy.indexOf(t) >= 0) out.push([2, e.id, e.literacy, e.perf]); });
+    out.sort(function (a, b) { return a[0] - b[0]; });
+    hits.innerHTML = out.length ? out.slice(0, 14).map(function (o) { return '<button type="button" data-go="' + o[1] + '"><i>' + esc(o[2]) + '</i>' + esc(o[3]) + '</button>'; }).join('') : '<div class="none">没有找到匹配的内容</div>';
+    hits.hidden = false;
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('focus', search);
+  q.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { hits.hidden = true; q.blur(); } if (ev.key === 'Enter' && !ev.isComposing) { var b = hits.querySelector('button'); if (b) b.click(); } });
+  hits.addEventListener('click', function (ev) { var b = ev.target.closest('[data-go]'); if (!b) return; hits.hidden = true; select(b.dataset.go, true); });
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('.search')) hits.hidden = true; });
+
+  // ───── AI 解读 ─────
+  // 提问发给本地的 server.py，由它带着查图谱的工具去调用大模型；密钥只在本地服务里。
+  // 回答里的 [[id]] 在这里换成图谱条目：名称、原文、页码和出处等级都取自图谱数据，不取模型写的文字。
+  var ai = { state: 'checking', model: '', busy: false, ctrl: null, session: '', msgs: [] };
+  function newSession() { ai.session = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); ai.msgs = []; $('#aimsgs').innerHTML = '<p class="aihint">可以问：某个知识点联结了哪些情境和素养、两个知识点之间有什么联系、围绕某个情境怎样设问……助手会先查图谱再回答，回答中带下划线的条目可以点开核对。</p>'; }
+  function refHtml(id, seen) {
+    if (N.has(id)) return go(id);
+    var e = E.get(id); if (!e) return null;
+    var a = esc(N.get(e.source).name), b = esc(N.get(e.target).name), full = N.get(e.source).name + (e.type === 'C' ? ' · ' + e.literacy + ' · ' : ' → ') + N.get(e.target).name, label;
+    if (e.type === 'C') {
+      // 同一段里已经出现过的知识点或情境名不再重复，回答才读得下去；完整名称放在悬停提示和下方的条目清单里
+      var parts = []; seen = seen || '';
+      if (seen.indexOf(a) < 0) parts.push(a); parts.push(lit(e)); if (seen.indexOf(b) < 0) parts.push(b);
+      label = parts.join(' · ');
+    } else label = a + ' → ' + b;
+    return '<a href="#" role="button" class="go" data-go="' + id + '" title="' + esc(full) + '">' + label + '</a>';  // 用 a：长条目要能在行内折行
+  }
+  function inline(s, cited, seen) {
+    seen = seen || { t: '' };
+    s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '$1');
+    s = s.replace(/(\[\[\s*)?\b([a-z]_[a-z0-9]+)\b/g, function (all, open, id) { return open || !N.has(id) ? all : '[[' + id + ']]'; });  // 模型偶尔漏写方括号
+    s = s.replace(/(\[\[\s*)?\b([cp]\d+)\b/g, function (all, open, id) { return open || !E.has(id) || cited.indexOf(id) < 0 ? all : '[[' + id + ']]'; });  // 裸写的边编号：只认这次回答里已经引用过的，免得把算式里的 c1 当成边
+    var out = '', last = 0, m, re = /([（(])?\[\[\s*([A-Za-z0-9_]+)\s*\]\]([）)])?/g;
+    var rx = function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+    while ((m = re.exec(s))) {
+      var before = s.slice(last, m.index), id = m[2], lp = m[1] || '', rp = m[3] || '', h = refHtml(id, seen.t + out + before);
+      last = re.lastIndex;
+      if (!h) { out += before + lp + '<span class="meta">' + id + '</span>' + rp; continue; }
+      if (cited.indexOf(id) < 0) cited.push(id);
+      // 模型把名称和 id 都写了时只留一个：前面的“名称（[[id]]）”连括号一起收掉，后面紧跟的名称（边则是素养名）跳过
+      var nm = N.has(id) ? esc(N.get(id).name) : esc(E.get(id).literacy || ''), dup = false;
+      if (N.has(id)) { var t = before.replace(/\s+$/, ''), tail = new RegExp('(?:<b>)?[“"「『]?' + rx(nm) + '[”"」』]?(?:</b>)?$').exec(t); if (tail) { before = t.slice(0, tail.index); dup = true; } }
+      if (dup && lp && rp) lp = rp = '';
+      if (lp && !rp) { out += before + lp + h; }               // “（[[a]] 说明、[[b]] 说明）”这类，括号是原文的一部分
+      else if (!lp && rp) { out += before + h; last -= rp.length; re.lastIndex = last; }
+      else out += before + lp + h + rp;
+      if (nm) { var after = new RegExp('^\\s*(?:<b>)?' + rx(nm) + '(?:</b>)?').exec(s.slice(last)); if (after) { last += after[0].length; re.lastIndex = last; } }
+    }
+    out += s.slice(last); seen.t += out + ' ';
+    return out;
+  }
+  function md(text, cited) {
+    var out = [], items = null, kind = null, rows = null;
+    var flush = function () {
+      if (items) { out.push('<' + kind + '>' + items.join('') + '</' + kind + '>'); items = null; }
+      if (rows) {
+        var body = rows.filter(function (r) { return !r.every(function (c) { return /^:?-{2,}:?$/.test(c); }); });
+        out.push('<div class="tw"><table>' + body.map(function (r, i) { var t = i ? 'td' : 'th'; var seen = { t: '' }; return '<tr>' + r.map(function (c) { return '<' + t + '>' + inline(c, cited, seen) + '</' + t + '>'; }).join('') + '</tr>'; }).join('') + '</table></div>');
+        rows = null;
+      }
+    };
+    esc(text).split('\n').forEach(function (line) {
+      if (/^\s*\|.*\|\s*$/.test(line)) { if (items) flush(); (rows = rows || []).push(line.trim().slice(1, -1).split('|').map(function (c) { return c.trim(); })); return; }
+      var m = /^\s*(?:([-*•])|(\d+)[.、)）])\s+(.*)$/.exec(line);
+      if (m) { var k = m[1] ? 'ul' : 'ol'; if (items && kind !== k) flush(); if (!items) { items = []; kind = k; } items.push('<li>' + inline(m[3], cited) + '</li>'); return; }
+      if (!line.trim()) return;
+      flush();
+      m = /^\s*#{1,4}\s+(.*)$/.exec(line);
+      out.push(m ? '<p class="h">' + inline(m[1], cited) + '</p>' : '<p>' + inline(line, cited) + '</p>');
+    });
+    flush();
+    return out.join('');
+  }
+  function citeBlock(ids) {
+    return '<details class="cites"><summary>涉及的图谱条目（' + ids.length + '）</summary><p class="meta" style="margin:6px 0 0">以下名称、原文、页码和出处等级取自图谱记录，不是 AI 写的。</p><ul class="items">' + ids.map(function (id) {
+      var h;
+      if (N.has(id)) { var n = N.get(id); h = go(id) + ' ' + (n.type === 'K' ? '<span class="tag">' + n.stage + '知识</span>' : '<span class="tag">情境</span> ' + tag(n.kind)) + src(n, '模型补充的情境，课标中没有，未经审校。'); }
+      else { var e = E.get(id); h = refHtml(id) + ' ' + (e.type === 'C' ? tag(e.kind) + '<span class="perf">' + esc(e.perf) + '</span>' + src(e, '课标没有直接写到这条联系，由模型推断，未经审校。') : '<span class="tag">先后关系</span>' + src(e, '按课标内容的编排顺序推断。')); }
+      return '<li>' + h + '</li>';
+    }).join('') + '</ul></details>';
+  }
+  function paint(m) {
+    if (m.role === 'user') { m.el.textContent = m.text; return; }
+    var cited = [], h = m.steps.map(function (s) { return '<div class="step">' + esc(s) + '</div>'; }).join('');
+    h += md(m.text, cited);
+    if (!m.done && !m.text) h += '<div class="step">' + (m.steps.length ? '正在整理回答…' : '正在查图谱…') + '</div>';
+    if (m.err) h += '<p class="err">' + esc(m.err) + '</p>';
+    if (m.stopped) h += '<p class="meta">已停止。</p>';
+    if (m.done && cited.length) h += citeBlock(cited);
+    var box = $('#aimsgs'), stick = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+    m.el.innerHTML = h;
+    if (stick) box.scrollTop = box.scrollHeight;
+  }
+  function addMsg(role, text) {
+    var box = $('#aimsgs'), hint = box.querySelector('.aihint'); if (hint) hint.remove();
+    var m = { role: role, text: text || '', steps: [], el: document.createElement('div') };
+    m.el.className = 'msg ' + role; box.appendChild(m.el); ai.msgs.push(m); paint(m); box.scrollTop = box.scrollHeight;
+    return m;
+  }
+  function ctx() {
+    var id = st.sel, p = VG.prog, cap = function (a) { return a.slice(0, 40); };
+    var c = { sel: id && (N.has(id) || E.has(id)) ? id : null, filters: { strands: Array.from(st.strands), stage: st.stage, cats: Array.from(st.cats), kinds: Array.from(st.kinds) },
+      edges: vis.C.slice(0, 2000).map(function (e) { return e.id; }) };
+    if (id && !c.sel) {
+      // 选中的是分组或合并出来的节点、边：图谱数据里没有这个 id，把它包含的条目交给助手
+      var f = { label: nameOf(id), nodes: [], edges: [] }, l = VG.links.get(id), g = GR.get(id), ks;
+      if (g) { ks = new Set(g.leaves); f.kind = '知识分组（' + LVN[g.level] + '）'; f.path = chain(id).map(nameOf); f.count = g.leaves.length; f.nodes = cap(g.leaves); f.edges = cap(vis.C.filter(function (e) { return ks.has(e.source); }).map(function (e) { return e.id; })); }
+      else if (VG.nodes.has(id)) { f.kind = '按类型合并的情境'; f.count = VG.nodes.get(id).members.length; f.nodes = cap(VG.nodes.get(id).members); }
+      else if (l && l.type === 'G') { f.kind = '学习进阶关系'; f.nodes = [l.source].concat(l.via, [l.target]); f.edges = l.ps.slice(); }
+      else if (l) { f.kind = l.type === 'C' ? '合并的认知边' : '合并的先后关系'; f.count = l.n; f.edges = cap(l.members); }
+      c.focus = f;
+    }
+    if (p) c.prog = { strand: p.strand, main: p.main.slice(0, 60), levels: p.levels.slice(0, 30).map(function (ks) { return cap(ks.filter(function (k) { return !p.isoSet.has(k); })); }), iso: cap(p.iso), edges: p.edges.length, carriers: p.car.length, mainLen: p.main.length };
+    if (st.scope) c.scope = { label: st.scope.label, hops: st.scope.hops };
+    return c;
+  }
+  function quick() {
+    var id = st.sel, l;
+    if (!id && VG.prog) return [['解读这条进阶链路', '请解读我当前看到的学习进阶链路：这条素养线沿知识的先后是怎样由浅入深的？各阶的表现有什么变化？'], ['设计进阶教学', '依据当前的学习进阶链路，给出一个跨年级培养这条素养的教学安排建议，指出关键的衔接点。']];
+    if (!id) return [['解读当前子图', '请解读我当前筛选出的这张子图：它反映了哪些知识与素养的联系，备课时值得注意什么？'], ['找初高中衔接点', '在当前子图里，哪些情境同时联结了初中和高中的知识？可以怎样用于衔接教学？']];
+    if (N.has(id)) return N.get(id).type === 'K'
+      ? [['解读这个知识点', '请解读我选中的这个知识点：它在哪些情境中、以哪些素养出现？这对教学意味着什么？'], ['给出命题思路', '围绕我选中的这个知识点，结合图谱中与它相连的情境和素养，给出两三个命题思路。']]
+      : [['解读这个情境', '请解读我选中的这个情境：它联结了哪些知识和素养？'], ['设计设问阶梯', '围绕我选中的这个情境，按图谱中的表现描述设计一组由浅入深的设问。']];
+    if (E.has(id)) return E.get(id).type === 'C'
+      ? [['解释这条联系', '请解释我选中的这条认知边：为什么说这个知识在这个情境中体现了这种素养？依据可靠吗？'], ['给出变式方向', '基于我选中的这条认知边，给出几个变式方向：换情境、换知识、换素养角度。']]
+      : [['解释这个先后关系', '请解释我选中的这条先序—后继关系，以及教学上可以怎样衔接。']];
+    if (GR.has(id)) return [['解读这个分组', '请解读我选中的这个知识分组：它里面的知识点主要承载哪些素养、联结哪些情境？'], ['单元整体设计', '围绕我选中的这个知识分组，从核心素养的角度给出单元整体教学或单元测评的设计思路。']];
+    l = VG.links.get(id);
+    if (l && l.type === 'G') return [['解释这一步进阶', '请解释我选中的这条进阶关系：同一条素养线在前后两个知识点上的表现有什么不同？教学上怎样衔接？']];
+    return [['解读选中的内容', '请解读我选中的这一项合并内容：它包含哪些知识、情境和认知边，说明了什么？']];
+  }
+  function aiSync() {
+    if (st.tab !== 'ai') return;
+    var id = st.sel, ready = ai.state === 'ready';
+    $('#aictx').textContent = '当前：' + (id ? nameOf(id) : VG.prog ? '“' + STR.get(VG.prog.strand).name + '”的学习进阶链路' : '子图（认知边 ' + vis.C.length + ' 条）');
+    $('#aiquick').innerHTML = quick().map(function (p, i) { return '<button type="button" class="chip plain" data-q="' + i + '"' + (ready && !ai.busy ? '' : ' disabled') + '>' + p[0] + '</button>'; }).join('');
+    $('#aiq').disabled = !ready;
+    $('#aisend').disabled = !ready;
+    $('#aisend').textContent = ai.busy ? '停止' : '发送';
+    $('#aistate').innerHTML = ai.state === 'checking' ? '正在检查 AI 服务…'
+      : ai.state === 'ready' ? (ai.model ? '模型 ' + esc(ai.model) + ' · ' : '') + '提问和相关图谱内容会发送到 DeepSeek'
+      : ai.state === 'nokey' ? '本地服务已启动，但还没有配置密钥：在项目根目录的 <code>.env</code> 里写入 <code>DEEPSEEK_API_KEY=…</code>，保存后 <button type="button" class="link" id="airetry">重新检查</button>'
+      : 'AI 解读需要本地服务：在项目目录运行 <code>python3 server.py</code>，再从 <code>http://localhost:8765</code> 打开本页。图谱的其他功能不受影响。';
+  }
+  function aiProbe(tries) {
+    var h = location.hostname, local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(h) || /\.(localhost|test)$/.test(h) || /[?&]ai=1/.test(location.search);
+    if (!local || !window.fetch || !window.AbortController) { ai.state = 'off'; return aiSync(); }
+    tries = tries == null ? 2 : tries;
+    if (ai.state !== 'ready') { ai.state = 'checking'; aiSync(); }
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 6000);
+    fetch('api/status', { signal: c.signal, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (j) { ai.state = j && j.server ? (j.ai ? 'ready' : 'nokey') : 'off'; ai.model = (j && j.model) || ai.model || ''; clearTimeout(t); aiSync(); })
+      .catch(function () {
+        clearTimeout(t);
+        // 页面刚打开时主线程忙着排布三维图，探测可能被自己的超时掐掉，所以失败后再试两次
+        if (tries > 0) return setTimeout(function () { aiProbe(tries - 1); }, 1500);
+        ai.state = 'off'; aiSync();
+      });
+  }
+  function ask(text) {
+    text = (text || '').trim();
+    if (!text || ai.busy || ai.state !== 'ready') return;
+    addMsg('user', text);
+    var m = addMsg('bot'), dirty = false, buf = '', dec = new TextDecoder();
+    var repaint = function () { if (dirty) return; dirty = true; requestAnimationFrame(function () { dirty = false; paint(m); }); };
+    var handle = function (ev) {
+      if (ev.type === 'delta') m.text += ev.text;
+      else if (ev.type === 'tool') m.steps.push(ev.label);
+      else if (ev.type === 'meta') { if (ev.model && ev.model !== ai.model) { ai.model = ev.model; aiSync(); } }
+      else if (ev.type === 'error') m.err = ev.message;
+      repaint();
+    };
+    ai.busy = true; ai.ctrl = new AbortController(); aiSync();
+    fetch('api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ai.ctrl.signal, body: JSON.stringify({ session: ai.session, message: text, context: ctx() }) })
+      .then(function (r) {
+        if (!r.ok || !r.body) return r.text().then(function (t) { var msg = t; try { msg = JSON.parse(t).error || t; } catch (err) { /* 不是 JSON 就原样显示 */ } throw new Error(msg || ('HTTP ' + r.status)); });
+        var reader = r.body.getReader();
+        var pump = function () {
+          return reader.read().then(function (x) {
+            if (x.done) return;
+            buf += dec.decode(x.value, { stream: true });
+            var parts = buf.split('\n\n'); buf = parts.pop();
+            parts.forEach(function (p) { p.split('\n').forEach(function (line) { if (line.indexOf('data:') === 0) { try { handle(JSON.parse(line.slice(5))); } catch (err) { /* 忽略不完整的片段 */ } } }); });
+            return pump();
+          });
+        };
+        return pump();
+      })
+      .catch(function (err) { if (err && err.name === 'AbortError') m.stopped = true; else m.err = String((err && err.message) || err); })
+      .then(function () { ai.busy = false; ai.ctrl = null; m.done = true; paint(m); aiSync(); });
+  }
+  $('#aiform').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (ai.busy) { if (ai.ctrl) ai.ctrl.abort(); return; }
+    var t = $('#aiq').value; if (!t.trim()) return; $('#aiq').value = ''; ask(t);
+  });
+  $('#aiq').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); if (!ai.busy) $('#aiform').requestSubmit(); } });
+  $('#aiquick').addEventListener('click', function (ev) { var b = ev.target.closest('[data-q]'); if (b && !b.disabled) ask(quick()[+b.dataset.q][1]); });
+  $('#aimsgs').addEventListener('click', function (ev) { var b = ev.target.closest('[data-go]'); if (b) { ev.preventDefault(); select(b.dataset.go, true); } });
+  $('#ainew').addEventListener('click', function () { if (ai.ctrl) ai.ctrl.abort(); newSession(); });
+  $('#aistate').addEventListener('click', function (ev) { if (ev.target.id === 'airetry') aiProbe(); });
+
+  // ───── 启动 ─────
+  var mq = window.matchMedia('(max-width:900px)');
+  var syncFilters = function () { $('#filters').open = !mq.matches; $('#treebox').open = !mq.matches; };
+  syncFilters();
+  try { mq.addEventListener('change', syncFilters); } catch (err) { /* 旧浏览器忽略 */ }
+  $('#view').querySelector('[data-v="3d"]').disabled = !R3;
+  $('#view').querySelector('[data-v="2d"]').disabled = !R2;
+  newSession();
+  compute();
+  // 节点太多时不一上来全画：从细到粗找到第一个画得下的层级，先按它合并显示
+  if (!fits() && GR.size) autoLevel();
+  setView(R3 ? '3d' : R2 ? '2d' : 'list');
+  apply(false);
+  if (R2) R2.fit(false);
+  aiProbe();
+  // 画布尺寸变化（窗口缩放、面板切换）后重新适应
+  var rt, lastW = 0, lastH = 0;
+  var onSize = function () {
+    var b = stageBox.getBoundingClientRect();
+    if (Math.abs(b.width - lastW) < 2 && Math.abs(b.height - lastH) < 2) return;
+    lastW = b.width; lastH = b.height;
+    clearTimeout(rt); rt = setTimeout(function () {
+      if (R3) R3.resize();
+      if (R2) { R2.resize(); if (st.view === '2d' && !st.sel) R2.fit(false); }
+    }, 80);
+  };
+  if (window.ResizeObserver) new ResizeObserver(onSize).observe(stageBox); else window.addEventListener('resize', onSize);
+  window.MAP = { state: st, view2d: R2, view3d: R3, select: select, setView: setView, act: act, apply: apply, look: LOOK,
+    graph: function () { return VG; }, perf: function () { return { bootMs: Math.round(BOOT), computeMs: +VG.ms.toFixed(2), nodes: VG.nodes.size, links: VG.links.size, r3: R3 ? R3.stat() : null }; } };
+  var BOOT = performance.now() - T0;
+})();
+</script>
