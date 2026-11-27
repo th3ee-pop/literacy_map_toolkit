@@ -82,7 +82,10 @@ def resolve_model(cfg):
     if cfg["model"]:
         return cfg["model"]
     ck = (cfg["base"], cfg["key"])
-    if ck not in _model_cache:
+    hit = _model_cache.get(ck)
+    if hit and not hit[0] and time.time() - hit[1] < 300:  # 刚失败过（比如密钥不对）就先不再问，免得每次探测都往外发请求
+        return "deepseek-flash"
+    if not (hit and hit[0]):
         ids = []
         try:
             req = urllib.request.Request(cfg["base"] + "/models", headers={"Authorization": "Bearer " + cfg["key"]})
@@ -91,10 +94,10 @@ def resolve_model(cfg):
         except Exception:  # 列表拿不到就用文档示例里的名字，真正的错误留给对话请求去报
             pass
         pick = next((i for i in ids if "flash" in i), None) or next((i for i in ids if "chat" in i), None) or (ids[0] if ids else None)
+        _model_cache[ck] = (pick, time.time())
         if not pick:
             return "deepseek-flash"
-        _model_cache[ck] = pick
-    return _model_cache[ck]
+    return _model_cache[ck][0]
 
 
 # ───────── 图谱 ─────────
