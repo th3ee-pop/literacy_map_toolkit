@@ -638,7 +638,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not self.allowed(cfg):
                 return self.json(403, {"error": "forbidden"})
             return self.json(200, {"server": True, "ai": bool(cfg["key"]), "public": bool(cfg["origins"]),
-                                   "model": cfg["model"] or _model_cache.get((cfg["base"], cfg["key"]), "")})
+                                   "model": cfg["model"] or (_model_cache.get((cfg["base"], cfg["key"])) or ("",))[0] or ""})
         if self.path.startswith("/api/") or cfg["origins"]:  # 公网模式不提供页面文件
             return self.json(404, {"error": "not found"})
         super().do_GET()
